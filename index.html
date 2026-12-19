@@ -325,6 +325,62 @@
       .back-btn.show { display:block; }
       tr.flash td, .card.flash { outline:3px solid var(--kelly); outline-offset:-3px; }
       .cc-table td:first-child { white-space:nowrap; font-weight:700; }
+
+      .note-form label { display:block; font-size:11px; font-weight:800; letter-spacing:.12em;
+        text-transform:uppercase; color:var(--kelly-soft); margin-top:14px; }
+      .note-form select, .note-form input, .note-form textarea { width:100%; margin-top:5px;
+        min-height:50px; padding:11px 12px; border-radius:12px; border:1.5px solid var(--line);
+        background:var(--card); color:var(--ink); font:inherit; font-size:16px; }
+      .note-form textarea { min-height:96px; resize:vertical; }
+      .note-add { width:100%; min-height:54px; margin-top:16px; border:none; border-radius:12px;
+        background:var(--kelly); color:#0c2605; font-weight:800; font-size:16px; }
+      .note-card { border-top:1px solid var(--line); padding:14px 0 4px; }
+      .note-when { font-size:12.5px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+      .note-head { font-size:17px; font-weight:800; margin:3px 0 2px; }
+      .note-game { font-weight:700; color:var(--kelly-soft); }
+      .note-body { margin:6px 0 8px; white-space:pre-wrap; }
+      .note-del { border:1.5px solid var(--line); background:transparent; color:var(--muted);
+        border-radius:9px; padding:7px 12px; font-weight:700; font-size:13px; }
+      .notes-tools { display:flex; gap:8px; margin-top:14px; }
+      .notes-tools button, .notes-tools a { flex:1; text-align:center; text-decoration:none;
+        border:2px solid var(--kelly); border-radius:11px; padding:11px 6px; font-weight:800;
+        font-size:13.5px; color:var(--ink); background:transparent; }
+
+      .sum-tools { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+      .sum-tools label, .sum-sort label { display:block; font-size:11px; font-weight:800;
+        letter-spacing:.12em; text-transform:uppercase; color:var(--kelly-soft); margin-top:12px; }
+      .sum-tools input, .sum-sort select, .sum-pass input { width:100%; margin-top:5px; min-height:50px;
+        padding:11px 12px; border-radius:12px; border:1.5px solid var(--line);
+        background:var(--card); color:var(--ink); font:inherit; font-size:16px; }
+      .sum-load { width:100%; min-height:54px; margin-top:14px; border:none; border-radius:12px;
+        background:var(--kelly); color:#0c2605; font-weight:800; font-size:16px; }
+      .sum-total { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:14px; }
+      .sum-total div { text-align:center; border:1px solid var(--line); border-radius:12px; padding:10px 4px; }
+      .sum-total b { display:block; font-size:21px; }
+      .sum-total span { font-size:11px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+      .rank-row { display:grid; grid-template-columns:42px 1fr auto; gap:10px; align-items:start;
+        border-top:1px solid var(--line); padding:14px 0 12px; }
+      .rank-num { width:38px; height:38px; border-radius:50%; display:flex; align-items:center;
+        justify-content:center; font-weight:800; background:var(--navy-2); color:#fff; }
+      .rank-name { font-weight:800; font-size:16.5px; }
+      .rank-days { color:var(--muted); font-size:13px; font-weight:700; }
+      .rank-avg { text-align:right; }
+      .rank-avg b { display:block; font-size:24px; line-height:1; }
+      .rank-avg span { font-size:10.5px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+      .pct-green { color:#2e9e0e; } .pct-yellow { color:#b8860b; } .pct-red { color:#d92b2b; }
+      @media (prefers-color-scheme: dark){ .pct-green{color:#7ee787;} .pct-yellow{color:#f6d365;} .pct-red{color:#ff8a8a;} }
+      .rank-chips { grid-column:2 / 4; display:flex; flex-wrap:wrap; gap:6px; }
+      .chip { font-size:12.5px; font-weight:800; padding:6px 9px; border-radius:999px; border:1.5px solid var(--line); }
+      .chip.g { border-color:#2e9e0e; } .chip.y { border-color:#b8860b; } .chip.r { border-color:#d92b2b; }
+      .chip .dot { display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:5px; }
+      .dot.g{background:#35c759;} .dot.y{background:#f2b705;} .dot.r{background:#d92b2b;}
+
+      .ag-tabs { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:14px 0 4px; }
+      .ag-tabs button { min-height:52px; border-radius:12px; border:2px solid var(--kelly);
+        background:transparent; color:var(--ink); font-weight:800; font-size:14.5px; padding:8px 4px; }
+      .ag-tabs button.active { background:var(--kelly); color:#0c2605; }
+      .score-good { color:#2e9e0e; } .score-improve { color:#b8860b; } .score-bad { color:#d92b2b; }
+      @media (prefers-color-scheme: dark){ .score-good{color:#7ee787;} .score-improve{color:#f6d365;} .score-bad{color:#ff8a8a;} }
       @media (max-width:420px){ .cc-controls{grid-template-columns:1fr 1fr;} .cc-table{font-size:13.5px;} }
 
 </style>
@@ -337,9 +393,9 @@
     </header>
     <div class="wrap">
       <nav class="hub-nav" aria-label="Lady Gyrene app">
-        <a href="https://jelaniakil21.github.io/ladygyrene/">Check-In</a>
-        <a href="https://jelaniakil21.github.io/ladygyrene/film-study/">Film Study</a>
-        <a href="https://jelaniakil21.github.io/ladygyrene/scorecard/">Scorecard</a>
+        <a href="https://jelaniakil21.github.io/ladygyrene/" id="checkinSwitch">Check-In</a>
+        <a href="https://jelaniakil21.github.io/ladygyrene/film-study/" id="filmStudySwitch">Film Study</a>
+        <a href="https://jelaniakil21.github.io/ladygyrene/scorecard/" id="scorecardSwitch">Scorecard</a>
         <a class="active" href="./" aria-current="page">Coaches Corner</a>
       </nav>
       <div id="sessionBar" class="sessionbar hidden">
@@ -388,6 +444,9 @@
               <option value="workouts">Workouts by Need / Role</option>
               <option value="recovery">Recovery</option>
               <option value="reference">Reference — Drills &amp; Quick Hitters</option>
+              <option value="notes">Film Study Notes — by Player</option>
+              <option value="summary">Check-In Summary — Rankings</option>
+              <option value="rankings">Scorecard Rankings — AG</option>
             </select>
           </label>
           <label>Date
@@ -545,6 +604,103 @@
         </div>
 
       
+
+        <div class="cc-section" id="sec-notes">
+          <div class="card">
+            <h2>Film Study Notes</h2>
+            <p class="muted">Coach notes by player, newest first. Date and time added are stamped automatically.</p>
+            <div class="note-form">
+              <label>Player
+                <select id="notePlayer"><option value="#1 Juliette Nichols">#1 Juliette Nichols — Combo / Wing Guard</option><option value="#2 Madison Leo">#2 Madison Leo — Scoring Forward</option><option value="#3 Giavanna Rogers">#3 Giavanna Rogers — Lead Guard</option><option value="#4 Mylee Van De Wouw">#4 Mylee Van De Wouw — Scoring Forward</option><option value="#5 Juliette Sigurnjak">#5 Juliette Sigurnjak — Combo / Wing Guard</option><option value="#6 Lacey Dauses">#6 Lacey Dauses — Scoring Forward</option><option value="#8 Amelia Benjamin">#8 Amelia Benjamin — Combo / Wing Guard</option><option value="#10 Ava Zucco">#10 Ava Zucco — Scoring Forward</option><option value="#11 Elena Snyder">#11 Elena Snyder — Lead Guard</option><option value="#14 Francesca Santacroce">#14 Francesca Santacroce — Scoring Forward</option><option value="#15 Parker Straub">#15 Parker Straub — Combo / Wing Guard</option><option value="#21 Ashley Chilson">#21 Ashley Chilson — Scoring Forward</option><option value="#22 Claire Brugger">#22 Claire Brugger — Scoring Forward</option><option value="#25 Talia Pellegrini">#25 Talia Pellegrini — Combo / Wing Guard</option><option value="#31 Madelyn Laird">#31 Madelyn Laird — Post / Stretch 4</option></select>
+              </label>
+              <label>Game
+                <select id="noteGame"><option>General / Practice</option><option>vs. Georgetown — Dec 18, 2026</option><option>vs. GSU East — Dec 17, 2026</option><option>vs. Rollins — Dec 15, 2026</option><option>vs. FLL — Dec 12, 2026</option><option>vs. Warner — Dec 5, 2026</option><option>vs. New College — Dec 2, 2026</option><option>vs. Flo Mo — Nov 21, 2026</option><option>vs. FGCU — Nov 11, 2026</option><option>vs. Tampa — Nov 9, 2026</option><option>vs. FNU — Nov 7, 2026</option><option>vs. FLL — Nov 2, 2026</option><option>vs. Florida National — Dec 22, 2026</option><option>vs. Webber — Jan 2, 2027</option></select>
+              </label>
+              <label>Timestamp in game
+                <input id="noteStamp" type="text" inputmode="text" placeholder="e.g. Q3 4:12 — or leave blank" autocomplete="off">
+              </label>
+              <label>General notes
+                <textarea id="noteText" placeholder="What did you see? What do we tell her / work on next?"></textarea>
+              </label>
+              <button type="button" class="note-add" id="noteAdd">Add note</button>
+              <p class="muted small" id="noteMsg"></p>
+            </div>
+            <div class="notes-tools">
+              <a href="https://jelaniakil21.github.io/ladygyrene/film-study/">Player Film Study ↗</a>
+              <button type="button" id="noteExport">Export notes (CSV)</button>
+            </div>
+            <p class="muted small">Notes save on this device. Export before switching phones; a shared coach-to-coach version needs one backend flow.</p>
+          </div>
+          <div class="card">
+            <h2 id="noteListTitle">All players — newest first</h2>
+            <div class="note-form" style="margin-bottom:6px;">
+              <label>Show
+                <select id="noteFilter"><option value="">All players</option><option value="#1 Juliette Nichols">#1 Juliette Nichols — Combo / Wing Guard</option><option value="#2 Madison Leo">#2 Madison Leo — Scoring Forward</option><option value="#3 Giavanna Rogers">#3 Giavanna Rogers — Lead Guard</option><option value="#4 Mylee Van De Wouw">#4 Mylee Van De Wouw — Scoring Forward</option><option value="#5 Juliette Sigurnjak">#5 Juliette Sigurnjak — Combo / Wing Guard</option><option value="#6 Lacey Dauses">#6 Lacey Dauses — Scoring Forward</option><option value="#8 Amelia Benjamin">#8 Amelia Benjamin — Combo / Wing Guard</option><option value="#10 Ava Zucco">#10 Ava Zucco — Scoring Forward</option><option value="#11 Elena Snyder">#11 Elena Snyder — Lead Guard</option><option value="#14 Francesca Santacroce">#14 Francesca Santacroce — Scoring Forward</option><option value="#15 Parker Straub">#15 Parker Straub — Combo / Wing Guard</option><option value="#21 Ashley Chilson">#21 Ashley Chilson — Scoring Forward</option><option value="#22 Claire Brugger">#22 Claire Brugger — Scoring Forward</option><option value="#25 Talia Pellegrini">#25 Talia Pellegrini — Combo / Wing Guard</option><option value="#31 Madelyn Laird">#31 Madelyn Laird — Post / Stretch 4</option></select>
+              </label>
+            </div>
+            <div id="noteList"></div>
+          </div>
+        </div>
+
+
+        <div class="cc-section" id="sec-summary">
+          <div class="card">
+            <h2>Check-In Summary</h2>
+            <p class="muted">Total submissions by player. <b>Ultimate Avg</b> = average of Mood Avg (Green 100 · Yellow 50 · Red 0), SW %, and DW %. Percentages: <span class="pct-green"><b>green 80%+</b></span> · <span class="pct-yellow"><b>yellow 50–79%</b></span> · <span class="pct-red"><b>red under 50%</b></span>.</p>
+            <div class="sum-pass" id="sumPassWrap">
+              <label style="display:block;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--kelly-soft);margin-top:12px;">Coach passcode (once per visit)
+                <input id="sumPass" type="password" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="off">
+              </label>
+            </div>
+            <div class="sum-tools">
+              <label>From <input id="sumFrom" type="date"></label>
+              <label>To <input id="sumTo" type="date"></label>
+            </div>
+            <button type="button" class="sum-load" id="sumLoad">Load total submissions</button>
+            <p class="muted small" id="sumMsg"></p>
+            <div class="sum-total hidden" id="sumTotals"></div>
+            <div class="notes-tools">
+              <a href="https://jelaniakil21.github.io/ladygyrene/">Player Check-In ↗</a>
+            </div>
+          </div>
+          <div class="card">
+            <h2>Ultimate player ranking</h2>
+            <div class="sum-sort">
+              <label>Sort by
+                <select id="sumSort">
+                  <option value="avg">Ultimate Avg (ranking)</option>
+                  <option value="green">Green ratio</option>
+                  <option value="days">Most days submitted</option>
+                  <option value="player">Player (jersey)</option>
+                </select>
+              </label>
+            </div>
+            <div id="sumList"><p class="muted">Enter your coach passcode and tap Load.</p></div>
+          </div>
+        </div>
+
+
+        <div class="cc-section" id="sec-rankings">
+          <div class="card">
+            <h2>Scorecard Rankings</h2>
+            <p class="muted">Ranked by <b>AVG Score</b> = (OFF + DEF) ÷ 2. <span class="score-good"><b>Good 70+</b></span> · <span class="score-improve"><b>Improve 45–69.9</b></span> · <span class="score-bad"><b>Bad under 45</b></span>. * Under 60 minutes.</p>
+            <div class="ag-tabs" id="agTabs">
+              <button type="button" data-ag="AG_OPPONENT" class="active">AG/OPPONENT</button>
+              <button type="button" data-ag="AG_CONF">AG/CONFERENCE</button>
+              <button type="button" data-ag="AG_TOTAL">AG/TOTAL</button>
+              <button type="button" data-ag="AG_IS">AG/INTERSQUAD</button>
+            </div>
+            <p class="muted small" id="agSub"></p>
+            <div class="notes-tools">
+              <a href="https://jelaniakil21.github.io/ladygyrene/scorecard/">Game Scorecard ↗</a>
+            </div>
+          </div>
+          <div class="card">
+            <h2 id="agTitle">AG/OPPONENT</h2>
+            <div id="agList"></div>
+          </div>
+        </div>
+
         <div class="cc-section" id="sec-reference">
         <div class="ref-picker"><label>Drill / quick hitter<select id="refSelect" aria-label="Drill or quick hitter"><option value="">Pick a drill / quick hitter…</option><optgroup label="Transition Drills"><option value="ref-weave">Continuous Full-Court Weave to Get-Back</option><option value="ref-progtrans">Progressive Transition 5-on-0 → 5-on-5</option><option value="ref-closeout">Closeout Conditioning 2-on-1 / 3-on-2 Continuous</option><option value="ref-constrained">Constrained Scrimmage — 12-Second Clock</option></optgroup><optgroup label="Transition Quick Hitters"><option value="ref-pushpitch">Push-Pitch</option><option value="ref-trail3">Trail 3</option><option value="ref-drag">Drag (Early Ball Screen)</option></optgroup><optgroup label="Man Quick Hitters — Read &amp; React"><option value="ref-laker">Laker Cut</option><option value="ref-passcut">Pass &amp; Cut</option><option value="ref-handoff">Dribble Handoff</option></optgroup><optgroup label="Man Quick Hitters — Scripted Sets"><option value="ref-horns">Horns / 1-4 High</option><option value="ref-fist">Fist / Elbow Actions</option><option value="ref-spain">Spain / Flare Actions</option></optgroup><optgroup label="Zone Offense vs 2-3"><option value="ref-highpost">1-3-1 High-Post Flash</option><option value="ref-shortcorner">Short-Corner Occupation + High-Low</option><option value="ref-swingskip">Swing + Skip Over the Shift</option><option value="ref-gapdrive">Gap Drive</option><option value="ref-overload">Overload + Reverse</option><option value="ref-zonescreen">Screen the Zone (Top / Back Line)</option><option value="ref-stackzipper">Stack / Zipper Entries</option><option value="ref-pinnskip">Pin-and-Skip</option></optgroup><optgroup label="Defense — 2-3 Zone + Man"><option value="ref-shell">2-3 Shell Slides + Recovery Sprints</option><option value="ref-highpostd">High-Post Entry Defense</option><option value="ref-manhelp">Man Defense — MIG Help + Peel Switch</option><option value="ref-pressure">Full-Court Pressure + Conversion</option></optgroup><optgroup label="Individual / Small Group"><option value="ref-creators">Decision-Speed Transition Finishing (Creators)</option><option value="ref-bigs">Early Rim Runs + Contact Finishing (Bigs)</option></optgroup></select></label></div><button type="button" class="back-btn" id="refBack">← Back</button>
         <div class="card" id="ref-index"><h2>Reference — tap a name</h2>
@@ -764,6 +920,312 @@
           var span = document.createElement("span"); span.textContent = item;
           label.appendChild(box); label.appendChild(span); list.appendChild(label);
         });
+
+        /* ---------- Film Study Notes ---------- */
+        var NOTES_KEY = "gyrene_coach_notes_v1";
+        function loadNotes() {
+          try { return JSON.parse(localStorage.getItem(NOTES_KEY) || "[]"); } catch (e) { return []; }
+        }
+        function saveNotes(n) { try { localStorage.setItem(NOTES_KEY, JSON.stringify(n)); } catch (e) {} }
+        function fmtWhen(ts) {
+          var d = new Date(ts);
+          return d.toLocaleDateString([], { weekday: "short", month: "short", day: "numeric", year: "numeric" }) +
+            " \u00b7 " + d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+        }
+        function renderNotes() {
+          var filter = $("noteFilter").value;
+          var notes = loadNotes().slice().sort(function (a, b) { return b.addedAt - a.addedAt; });
+          if (filter) notes = notes.filter(function (n) { return n.player === filter; });
+          $("noteListTitle").textContent = (filter || "All players") + " \u2014 newest first (" + notes.length + ")";
+          var list = $("noteList"); list.innerHTML = "";
+          if (!notes.length) {
+            var empty = document.createElement("p"); empty.className = "muted";
+            empty.textContent = "No notes yet. Add the first one above.";
+            list.appendChild(empty); return;
+          }
+          notes.forEach(function (n) {
+            var card = document.createElement("div"); card.className = "note-card";
+            var when = document.createElement("div"); when.className = "note-when";
+            when.textContent = fmtWhen(n.addedAt) + (n.coach ? " \u00b7 " + n.coach : "");
+            var head = document.createElement("div"); head.className = "note-head";
+            head.textContent = n.player;
+            var game = document.createElement("div"); game.className = "note-game";
+            game.textContent = n.game + (n.stamp ? " \u00b7 " + n.stamp : "");
+            var body = document.createElement("p"); body.className = "note-body";
+            body.textContent = n.text;
+            var del = document.createElement("button"); del.type = "button"; del.className = "note-del";
+            del.textContent = "Delete";
+            del.addEventListener("click", function () {
+              if (!confirm("Delete this note on " + n.player + "?")) return;
+              saveNotes(loadNotes().filter(function (x) { return x.id !== n.id; }));
+              renderNotes();
+            });
+            card.appendChild(when); card.appendChild(head); card.appendChild(game);
+            card.appendChild(body); card.appendChild(del);
+            list.appendChild(card);
+          });
+        }
+        $("noteAdd").addEventListener("click", function () {
+          var text = $("noteText").value.trim();
+          if (!text) { $("noteMsg").textContent = "Write the note first, then tap Add note."; return; }
+          var notes = loadNotes();
+          notes.push({ id: Date.now() + "-" + Math.random().toString(36).slice(2, 8),
+            addedAt: Date.now(), coach: (session && session.name) || "Coach",
+            player: $("notePlayer").value, game: $("noteGame").value,
+            stamp: $("noteStamp").value.trim(), text: text });
+          saveNotes(notes);
+          $("noteFilter").value = $("notePlayer").value;
+          $("noteText").value = ""; $("noteStamp").value = "";
+          $("noteMsg").textContent = "Saved \u00b7 " + fmtWhen(Date.now());
+          renderNotes();
+        });
+        $("noteFilter").addEventListener("change", renderNotes);
+        $("noteExport").addEventListener("click", function () {
+          var notes = loadNotes().slice().sort(function (a, b) { return b.addedAt - a.addedAt; });
+          function esc(v) { return '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"'; }
+          var rows = [["Date added", "Time added", "Coach", "Player", "Game", "Timestamp", "General notes"]];
+          notes.forEach(function (n) {
+            var d = new Date(n.addedAt);
+            rows.push([d.toLocaleDateString(), d.toLocaleTimeString(), n.coach, n.player, n.game, n.stamp, n.text]);
+          });
+          var blob = new Blob([rows.map(function (r) { return r.map(esc).join(","); }).join("\n")],
+            { type: "text/csv" });
+          var a = document.createElement("a");
+          a.href = URL.createObjectURL(blob); a.download = "coaches-corner-film-notes.csv";
+          document.body.appendChild(a); a.click(); a.remove();
+        });
+        $("filmStudySwitch").addEventListener("click", function (e) {
+          e.preventDefault();
+          if (!isCoach(session)) { window.scrollTo(0, 0); return; }
+          showSection("notes"); renderNotes(); window.scrollTo(0, 0);
+        });
+        renderNotes();
+
+        /* ---------- Check-In Summary ---------- */
+        var FLOW_COACH = "https://default7f4bc07bd9b543c4a1d6bce6601879.73.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/14/workflows/6723db8c7b5b458fb536a916f98da524/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=pxjc5Ct8NCHcTCEMxK54e-qsty_Zx1OcdzbstKgx5yk";
+        var ROSTER = [
+          [1,"Juliette Nichols"],[2,"Madison Leo"],[3,"Giavanna Rogers"],[4,"Mylee Van De Wouw"],
+          [5,"Juliette Sigurnjak"],[6,"Lacey Dauses"],[8,"Amelia Benjamin"],[10,"Ava Zucco"],
+          [11,"Elena Snyder"],[14,"Francesca Santacroce"],[15,"Parker Straub"],[21,"Ashley Chilson"],
+          [22,"Claire Brugger"],[25,"Talia Pellegrini"],[31,"Madelyn Laird"]];
+        var sumPasscode = "", sumRows = null;
+        function dateStr(d) {
+          return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+        }
+        (function initSumDates(){
+          var to = new Date(), from = new Date(); from.setDate(from.getDate() - 29);
+          var start = new Date(2026, 11, 1); if (from < start) from = start;
+          $("sumFrom").value = dateStr(from); $("sumTo").value = dateStr(to);
+        })();
+        function pctClass(v) { return v == null ? "" : (v >= 80 ? "pct-green" : (v >= 50 ? "pct-yellow" : "pct-red")); }
+        function pctText(v) { return v == null ? "\u2013" : Math.round(v) + "%"; }
+        function aggregate(rows) {
+          var by = {};
+          ROSTER.forEach(function (r) { by[r[0]] = { jersey:r[0], name:r[1], days:0, g:0, y:0, r:0, sw:0, dw:0 }; });
+          rows.forEach(function (row) {
+            var j = parseInt(row["Jersey"], 10);
+            var p = by[j];
+            if (!p) { /* match by name */
+              for (var k in by) if (by[k].name.toLowerCase() === String(row["Player Name"]||"").toLowerCase()) p = by[k];
+            }
+            if (!p) return;
+            p.days++;
+            var m = String(row["How is today?"] || "").toLowerCase();
+            if (m === "green") p.g++; else if (m === "yellow") p.y++; else if (m === "red") p.r++;
+            if (String(row["Skill Work?"] || "").toLowerCase() === "yes") p.sw++;
+            if (String(row["Done Wells?"] || "").toLowerCase() === "yes") p.dw++;
+          });
+          return Object.keys(by).map(function (k) {
+            var p = by[k];
+            p.moodAvg = p.days ? (p.g*100 + p.y*50) / p.days : null;
+            p.gPct = p.days ? p.g/p.days*100 : null;
+            p.yPct = p.days ? p.y/p.days*100 : null;
+            p.rPct = p.days ? p.r/p.days*100 : null;
+            p.swPct = p.days ? p.sw/p.days*100 : null;
+            p.dwPct = p.days ? p.dw/p.days*100 : null;
+            p.avg = p.days ? (p.moodAvg + p.swPct + p.dwPct) / 3 : null;
+            return p;
+          });
+        }
+        function renderSummary() {
+          if (!sumRows) return;
+          var players = aggregate(sumRows);
+          var mode = $("sumSort").value;
+          var ranked = players.slice().sort(function (a,b) {
+            if ((b.avg==null) !== (a.avg==null)) return a.avg==null ? 1 : -1;
+            return (b.avg||0)-(a.avg||0) || (b.moodAvg||0)-(a.moodAvg||0) ||
+                   (b.dwPct||0)-(a.dwPct||0) || (b.swPct||0)-(a.swPct||0) || a.jersey-b.jersey;
+          });
+          var rankOf = {};
+          ranked.forEach(function (p,i) { rankOf[p.jersey] = p.days ? i+1 : null; });
+          var list = players.slice();
+          if (mode === "avg") list = ranked;
+          else if (mode === "green") list.sort(function(a,b){ return (b.gPct||-1)-(a.gPct||-1) || (b.avg||0)-(a.avg||0); });
+          else if (mode === "days") list.sort(function(a,b){ return b.days-a.days || (b.avg||0)-(a.avg||0); });
+          else list.sort(function(a,b){ return a.jersey-b.jersey; });
+          var total = sumRows.length;
+          var tg=0,ty=0,tr=0,tsw=0,tdw=0;
+          players.forEach(function(p){ tg+=p.g; ty+=p.y; tr+=p.r; tsw+=p.sw; tdw+=p.dw; });
+          var T = $("sumTotals"); T.classList.remove("hidden"); T.innerHTML = "";
+          [[total,"Total submissions"],[pctText(total?tg/total*100:null),"Green days"],
+           [pctText(total?ty/total*100:null),"Yellow days"],[pctText(total?tr/total*100:null),"Red days"],
+           [pctText(total?tsw/total*100:null),"SW Yes"],[pctText(total?tdw/total*100:null),"DW Yes"]
+          ].forEach(function (pair) {
+            var d=document.createElement("div");
+            var b=document.createElement("b"); b.textContent=pair[0];
+            var sp=document.createElement("span"); sp.textContent=pair[1];
+            d.appendChild(b); d.appendChild(sp); T.appendChild(d);
+          });
+          var wrap = $("sumList"); wrap.innerHTML = "";
+          list.forEach(function (p) {
+            var row = document.createElement("div"); row.className = "rank-row";
+            var num = document.createElement("div"); num.className = "rank-num";
+            num.textContent = rankOf[p.jersey] || "\u2013";
+            var mid = document.createElement("div");
+            var nm = document.createElement("div"); nm.className = "rank-name";
+            nm.textContent = "#" + p.jersey + " " + p.name;
+            var dy = document.createElement("div"); dy.className = "rank-days";
+            dy.textContent = p.days + (p.days === 1 ? " day submitted" : " days submitted");
+            mid.appendChild(nm); mid.appendChild(dy);
+            var avg = document.createElement("div"); avg.className = "rank-avg";
+            var ab = document.createElement("b"); ab.className = pctClass(p.avg); ab.textContent = pctText(p.avg);
+            var al = document.createElement("span"); al.textContent = "Ultimate Avg";
+            avg.appendChild(ab); avg.appendChild(al);
+            var chips = document.createElement("div"); chips.className = "rank-chips";
+            function chip(cls, dot, label) {
+              var c=document.createElement("span"); c.className="chip "+cls;
+              if (dot) { var d=document.createElement("span"); d.className="dot "+dot; c.appendChild(d); }
+              c.appendChild(document.createTextNode(label)); return c;
+            }
+            chips.appendChild(chip("g","g","G " + p.g + " \u00b7 " + pctText(p.gPct)));
+            chips.appendChild(chip("y","y","Y " + p.y + " \u00b7 " + pctText(p.yPct)));
+            chips.appendChild(chip("r","r","R " + p.r + " \u00b7 " + pctText(p.rPct)));
+            var swc = chip("", null, "SW " + pctText(p.swPct)); swc.classList.add(pctClass(p.swPct));
+            var dwc = chip("", null, "DW " + pctText(p.dwPct)); dwc.classList.add(pctClass(p.dwPct));
+            chips.appendChild(swc); chips.appendChild(dwc);
+            row.appendChild(num); row.appendChild(mid); row.appendChild(avg); row.appendChild(chips);
+            wrap.appendChild(row);
+          });
+        }
+        $("sumSort").addEventListener("change", renderSummary);
+        $("sumLoad").addEventListener("click", function () {
+          var code = $("sumPass").value.replace(/\D/g, "") || sumPasscode;
+          if (code.length !== 4) { $("sumMsg").textContent = "Enter your 4-digit coach passcode first."; return; }
+          var from = new Date($("sumFrom").value + "T12:00:00");
+          var to = new Date($("sumTo").value + "T12:00:00");
+          if (isNaN(from) || isNaN(to) || to < from) { $("sumMsg").textContent = "Check the dates."; return; }
+          var dates = [];
+          for (var d = new Date(from); d <= to; d.setDate(d.getDate()+1)) dates.push(dateStr(d));
+          if (dates.length > 92) { $("sumMsg").textContent = "Pick a range of 92 days or less."; return; }
+          $("sumLoad").disabled = true;
+          $("sumMsg").textContent = "Loading " + dates.length + " days\u2026";
+          var all = [], i = 0, failed = false;
+          function batch() {
+            var slice = dates.slice(i, i+5); i += 5;
+            Promise.all(slice.map(function (date) {
+              return postJson(FLOW_COACH, { passcode: code, date: date }).then(function (data) {
+                if (!data || !data.found) { failed = true; return; }
+                var byPlayer = {};
+                (data.checkins || []).forEach(function (row) {
+                  byPlayer[parseInt(row["Jersey"],10) || row["Player Name"]] = row;
+                });
+                Object.keys(byPlayer).forEach(function (k) { all.push(byPlayer[k]); });
+              });
+            })).then(function () {
+              if (failed) {
+                $("sumLoad").disabled = false; sumPasscode = "";
+                $("sumMsg").textContent = "That passcode isn't a coach passcode.";
+                return;
+              }
+              if (i < dates.length) { batch(); return; }
+              sumPasscode = code; $("sumPass").value = "";
+              $("sumPassWrap").style.display = "none";
+              sumRows = all;
+              $("sumLoad").disabled = false;
+              $("sumMsg").textContent = "Loaded \u00b7 " + all.length + " submissions \u00b7 " +
+                $("sumFrom").value + " to " + $("sumTo").value;
+              renderSummary();
+            }).catch(function () {
+              $("sumLoad").disabled = false;
+              $("sumMsg").textContent = "Couldn't load check-ins. Check connection and tap Load again.";
+            });
+          }
+          batch();
+        });
+        $("checkinSwitch").addEventListener("click", function (e) {
+          e.preventDefault();
+          if (!isCoach(session)) { window.scrollTo(0, 0); return; }
+          showSection("summary"); window.scrollTo(0, 0);
+        });
+
+        /* ---------- Scorecard Rankings (AG) ---------- */
+        var FLOW_SCORECARD = "https://default7f4bc07bd9b543c4a1d6bce6601879.73.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/30/workflows/517c638950bc429bbf5a0367e85fda2f/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=0X_CDKcz3rTbsf857E3cgEuHQrV1wRX3iUg5S6oiHTk";
+        var AG_DATA = {"AG_OPPONENT": {"label": "AG/OPPONENT", "sub": "14 opponent games \u00b7 through Georgetown, Dec 18, 2026", "rows": [{"jersey": 21, "player": "Ashley Chilson", "role": "Scoring Forward", "gp": 13, "avg": 77.5, "avgRating": "Good", "off": 70.3, "offRating": "Good", "def": 84.7, "defRating": "Good"}, {"jersey": 11, "player": "Elena Snyder", "role": "Lead Guard", "gp": 14, "avg": 69.9, "avgRating": "Improve", "off": 71, "offRating": "Good", "def": 68.8, "defRating": "Improve"}, {"jersey": 1, "player": "Juliette Nichols", "role": "Combo / Wing Guard", "gp": 8, "avg": 56, "avgRating": "Improve*", "off": 38, "offRating": "Bad", "def": 74, "defRating": "Good*"}, {"jersey": 3, "player": "Giavanna Rogers", "role": "Lead Guard", "gp": 5, "avg": 54.6, "avgRating": "Improve", "off": 70.3, "offRating": "Good", "def": 39, "defRating": "Bad"}, {"jersey": 25, "player": "Talia Pellegrini", "role": "Combo / Wing Guard", "gp": 12, "avg": 53.1, "avgRating": "Improve", "off": 50.6, "offRating": "Improve", "def": 55.6, "defRating": "Improve"}, {"jersey": 5, "player": "Juliette Sigurnjak", "role": "Combo / Wing Guard", "gp": 13, "avg": 52.9, "avgRating": "Improve", "off": 36.8, "offRating": "Bad", "def": 68.9, "defRating": "Improve"}, {"jersey": 2, "player": "Madison Leo", "role": "Scoring Forward", "gp": 8, "avg": 50.8, "avgRating": "Improve", "off": 57.3, "offRating": "Improve", "def": 44.4, "defRating": "Bad"}, {"jersey": 10, "player": "Ava Zucco", "role": "Scoring Forward", "gp": 14, "avg": 49.2, "avgRating": "Improve", "off": 46.6, "offRating": "Improve", "def": 51.9, "defRating": "Improve"}, {"jersey": 4, "player": "Mylee Van De Wouw", "role": "Scoring Forward", "gp": 14, "avg": 49.1, "avgRating": "Improve", "off": 46.8, "offRating": "Improve", "def": 51.4, "defRating": "Improve"}, {"jersey": 15, "player": "Parker Straub", "role": "Combo / Wing Guard", "gp": 14, "avg": 48.8, "avgRating": "Improve", "off": 51.9, "offRating": "Improve", "def": 45.8, "defRating": "Improve"}, {"jersey": 14, "player": "Francesca Santacroce", "role": "Scoring Forward", "gp": 11, "avg": 40.8, "avgRating": "Bad", "off": 28.9, "offRating": "Bad", "def": 52.6, "defRating": "Improve"}, {"jersey": 22, "player": "Claire Brugger", "role": "Scoring Forward", "gp": 6, "avg": 39.7, "avgRating": "Bad*", "off": 24.1, "offRating": "Bad", "def": 55.3, "defRating": "Improve*"}, {"jersey": 8, "player": "Amelia Benjamin", "role": "Combo / Wing Guard", "gp": 3, "avg": 37.5, "avgRating": "Bad*", "off": 40.2, "offRating": "Bad", "def": 34.7, "defRating": "Bad*"}, {"jersey": 31, "player": "Madelyn Laird", "role": "Post / Stretch 4", "gp": 9, "avg": 34.5, "avgRating": "Bad", "off": 26.9, "offRating": "Bad", "def": 42, "defRating": "Bad"}, {"jersey": 6, "player": "Lacey Dauses", "role": "Scoring Forward", "gp": 10, "avg": 28.5, "avgRating": "Bad", "off": 26.4, "offRating": "Bad", "def": 30.6, "defRating": "Bad"}]}, "AG_CONF": {"label": "AG/CONFERENCE", "sub": "Conference: Flo Mo, New College, Warner", "rows": [{"jersey": 21, "player": "Ashley Chilson", "role": "Scoring Forward", "gp": 3, "avg": 69.9, "avgRating": "Improve", "off": 71.3, "offRating": "Good", "def": 68.6, "defRating": "Improve"}, {"jersey": 11, "player": "Elena Snyder", "role": "Lead Guard", "gp": 3, "avg": 64.8, "avgRating": "Improve", "off": 65.5, "offRating": "Improve", "def": 64.1, "defRating": "Improve"}, {"jersey": 15, "player": "Parker Straub", "role": "Combo / Wing Guard", "gp": 3, "avg": 57.9, "avgRating": "Improve", "off": 73.4, "offRating": "Good", "def": 42.3, "defRating": "Bad"}, {"jersey": 2, "player": "Madison Leo", "role": "Scoring Forward", "gp": 1, "avg": 55, "avgRating": "Improve*", "off": 65, "offRating": "Improve", "def": 45, "defRating": "Improve*"}, {"jersey": 14, "player": "Francesca Santacroce", "role": "Scoring Forward", "gp": 2, "avg": 51.9, "avgRating": "Improve*", "off": 60.5, "offRating": "Improve", "def": 43.2, "defRating": "Bad*"}, {"jersey": 10, "player": "Ava Zucco", "role": "Scoring Forward", "gp": 3, "avg": 49.1, "avgRating": "Improve*", "off": 46.2, "offRating": "Improve", "def": 52, "defRating": "Improve*"}, {"jersey": 3, "player": "Giavanna Rogers", "role": "Lead Guard", "gp": 1, "avg": 48.2, "avgRating": "Improve*", "off": 60.8, "offRating": "Improve", "def": 35.6, "defRating": "Bad*"}, {"jersey": 25, "player": "Talia Pellegrini", "role": "Combo / Wing Guard", "gp": 3, "avg": 40.5, "avgRating": "Bad", "off": 40.1, "offRating": "Bad", "def": 40.9, "defRating": "Bad"}, {"jersey": 4, "player": "Mylee Van De Wouw", "role": "Scoring Forward", "gp": 3, "avg": 39, "avgRating": "Bad", "off": 30.1, "offRating": "Bad", "def": 47.9, "defRating": "Improve"}, {"jersey": 5, "player": "Juliette Sigurnjak", "role": "Combo / Wing Guard", "gp": 2, "avg": 31.9, "avgRating": "Bad*", "off": 43.7, "offRating": "Bad", "def": 20, "defRating": "Bad*"}]}, "AG_TOTAL": {"label": "AG/TOTAL", "sub": "Intersquad 1\u20134 + 14 opponent games \u00b7 through Georgetown, Dec 18, 2026", "rows": [{"jersey": 21, "player": "Ashley Chilson", "role": "Scoring Forward", "gp": 17, "avg": 77.8, "avgRating": "Good", "off": 68.5, "offRating": "Improve", "def": 87.1, "defRating": "Good"}, {"jersey": 11, "player": "Elena Snyder", "role": "Lead Guard", "gp": 17, "avg": 72.1, "avgRating": "Good", "off": 73.2, "offRating": "Good", "def": 71, "defRating": "Good"}, {"jersey": 31, "player": "Madelyn Laird", "role": "Post / Stretch 4", "gp": 13, "avg": 56.2, "avgRating": "Improve", "off": 51.2, "offRating": "Improve", "def": 61.3, "defRating": "Improve"}, {"jersey": 3, "player": "Giavanna Rogers", "role": "Lead Guard", "gp": 5, "avg": 54.6, "avgRating": "Improve", "off": 70.3, "offRating": "Good", "def": 39, "defRating": "Bad"}, {"jersey": 4, "player": "Mylee Van De Wouw", "role": "Scoring Forward", "gp": 18, "avg": 53.2, "avgRating": "Improve", "off": 46.8, "offRating": "Improve", "def": 59.7, "defRating": "Improve"}, {"jersey": 25, "player": "Talia Pellegrini", "role": "Combo / Wing Guard", "gp": 16, "avg": 52.6, "avgRating": "Improve", "off": 43, "offRating": "Bad", "def": 62.3, "defRating": "Improve"}, {"jersey": 5, "player": "Juliette Sigurnjak", "role": "Combo / Wing Guard", "gp": 16, "avg": 51.5, "avgRating": "Improve", "off": 32.6, "offRating": "Bad", "def": 70.5, "defRating": "Good"}, {"jersey": 2, "player": "Madison Leo", "role": "Scoring Forward", "gp": 12, "avg": 50.8, "avgRating": "Improve", "off": 47.8, "offRating": "Improve", "def": 53.7, "defRating": "Improve"}, {"jersey": 22, "player": "Claire Brugger", "role": "Scoring Forward", "gp": 10, "avg": 49.6, "avgRating": "Improve", "off": 32, "offRating": "Bad", "def": 67.3, "defRating": "Improve"}, {"jersey": 15, "player": "Parker Straub", "role": "Combo / Wing Guard", "gp": 18, "avg": 49.1, "avgRating": "Improve", "off": 52.1, "offRating": "Improve", "def": 46.1, "defRating": "Improve"}, {"jersey": 10, "player": "Ava Zucco", "role": "Scoring Forward", "gp": 18, "avg": 48.6, "avgRating": "Improve", "off": 46.3, "offRating": "Improve", "def": 51, "defRating": "Improve"}, {"jersey": 14, "player": "Francesca Santacroce", "role": "Scoring Forward", "gp": 15, "avg": 44.1, "avgRating": "Bad", "off": 32.9, "offRating": "Bad", "def": 55.4, "defRating": "Improve"}, {"jersey": 1, "player": "Juliette Nichols", "role": "Combo / Wing Guard", "gp": 12, "avg": 41.2, "avgRating": "Bad", "off": 34.6, "offRating": "Bad", "def": 47.9, "defRating": "Improve"}, {"jersey": 8, "player": "Amelia Benjamin", "role": "Combo / Wing Guard", "gp": 3, "avg": 37.5, "avgRating": "Bad*", "off": 40.2, "offRating": "Bad", "def": 34.7, "defRating": "Bad*"}, {"jersey": 6, "player": "Lacey Dauses", "role": "Scoring Forward", "gp": 14, "avg": 35, "avgRating": "Bad", "off": 34.4, "offRating": "Bad", "def": 35.5, "defRating": "Bad"}]}, "AG_IS": {"label": "AG/INTERSQUAD", "sub": "Intersquad 1\u20134", "rows": [{"jersey": 11, "player": "Elena Snyder", "role": "Lead Guard", "gp": 3, "avg": 73.8, "avgRating": "Good", "off": 81.9, "offRating": "Good", "def": 65.7, "defRating": "Improve"}, {"jersey": 21, "player": "Ashley Chilson", "role": "Scoring Forward", "gp": 4, "avg": 71.8, "avgRating": "Good", "off": 60.6, "offRating": "Improve", "def": 83.1, "defRating": "Good"}, {"jersey": 31, "player": "Madelyn Laird", "role": "Post / Stretch 4", "gp": 4, "avg": 70.9, "avgRating": "Good", "off": 62.3, "offRating": "Improve", "def": 79.5, "defRating": "Good"}, {"jersey": 25, "player": "Talia Pellegrini", "role": "Combo / Wing Guard", "gp": 4, "avg": 61.8, "avgRating": "Improve", "off": 49.1, "offRating": "Improve", "def": 74.5, "defRating": "Good"}, {"jersey": 4, "player": "Mylee Van De Wouw", "role": "Scoring Forward", "gp": 4, "avg": 54.7, "avgRating": "Improve", "off": 47.5, "offRating": "Improve", "def": 61.9, "defRating": "Improve"}, {"jersey": 14, "player": "Francesca Santacroce", "role": "Scoring Forward", "gp": 4, "avg": 51.4, "avgRating": "Improve", "off": 41.2, "offRating": "Bad", "def": 61.5, "defRating": "Improve"}, {"jersey": 15, "player": "Parker Straub", "role": "Combo / Wing Guard", "gp": 4, "avg": 50.5, "avgRating": "Improve", "off": 52.3, "offRating": "Improve", "def": 48.6, "defRating": "Improve"}, {"jersey": 22, "player": "Claire Brugger", "role": "Scoring Forward", "gp": 4, "avg": 50.2, "avgRating": "Improve", "off": 36.5, "offRating": "Bad", "def": 64, "defRating": "Improve"}, {"jersey": 10, "player": "Ava Zucco", "role": "Scoring Forward", "gp": 4, "avg": 50.2, "avgRating": "Improve", "off": 53.5, "offRating": "Improve", "def": 46.9, "defRating": "Improve"}, {"jersey": 2, "player": "Madison Leo", "role": "Scoring Forward", "gp": 4, "avg": 48.1, "avgRating": "Improve", "off": 42.4, "offRating": "Bad", "def": 53.8, "defRating": "Improve"}, {"jersey": 6, "player": "Lacey Dauses", "role": "Scoring Forward", "gp": 4, "avg": 43.4, "avgRating": "Bad", "off": 39.1, "offRating": "Bad", "def": 47.6, "defRating": "Improve"}, {"jersey": 5, "player": "Juliette Sigurnjak", "role": "Combo / Wing Guard", "gp": 3, "avg": 35, "avgRating": "Bad", "off": 19, "offRating": "Bad", "def": 51.1, "defRating": "Improve"}, {"jersey": 1, "player": "Juliette Nichols", "role": "Combo / Wing Guard", "gp": 4, "avg": 34.8, "avgRating": "Bad", "off": 39.9, "offRating": "Bad", "def": 29.7, "defRating": "Bad"}]}};
+        var agCurrent = "AG_OPPONENT", agLiveTried = false;
+        function scoreClass(v) { return v >= 70 ? "score-good" : (v >= 45 ? "score-improve" : "score-bad"); }
+        function renderAG() {
+          var set = AG_DATA[agCurrent];
+          $("agTitle").textContent = set.label + " \u2014 ranked by AVG Score";
+          $("agSub").textContent = set.sub;
+          document.querySelectorAll("#agTabs button").forEach(function (b) {
+            b.classList.toggle("active", b.dataset.ag === agCurrent);
+          });
+          var wrap = $("agList"); wrap.innerHTML = "";
+          if (!set.rows.length) {
+            var e=document.createElement("p"); e.className="muted"; e.textContent="No players in this aggregate yet.";
+            wrap.appendChild(e); return;
+          }
+          set.rows.forEach(function (r, i) {
+            var row=document.createElement("div"); row.className="rank-row";
+            var num=document.createElement("div"); num.className="rank-num"; num.textContent=i+1;
+            var mid=document.createElement("div");
+            var nm=document.createElement("div"); nm.className="rank-name";
+            nm.textContent="#" + r.jersey + " " + r.player;
+            var dy=document.createElement("div"); dy.className="rank-days";
+            dy.textContent=(r.role ? r.role + " \u00b7 " : "") + r.gp + " GP";
+            mid.appendChild(nm); mid.appendChild(dy);
+            var avg=document.createElement("div"); avg.className="rank-avg";
+            var ab=document.createElement("b"); ab.className=scoreClass(r.avg);
+            ab.textContent=Number(r.avg).toFixed(1);
+            var al=document.createElement("span"); al.textContent="AVG \u00b7 " + r.avgRating;
+            avg.appendChild(ab); avg.appendChild(al);
+            var chips=document.createElement("div"); chips.className="rank-chips";
+            [["OFF",r.off,r.offRating],["DEF",r.def,r.defRating]].forEach(function (t) {
+              var c=document.createElement("span"); c.className="chip " + scoreClass(t[1]);
+              c.textContent=t[0] + " " + Number(t[1]).toFixed(1) + " \u00b7 " + t[2];
+              chips.appendChild(c);
+            });
+            row.appendChild(num); row.appendChild(mid); row.appendChild(avg); row.appendChild(chips);
+            wrap.appendChild(row);
+          });
+        }
+        document.querySelectorAll("#agTabs button").forEach(function (b) {
+          b.addEventListener("click", function () { agCurrent = b.dataset.ag; renderAG(); });
+        });
+        function tryLiveAG() {
+          if (agLiveTried) return; agLiveTried = true;
+          fetch(FLOW_SCORECARD, { method:"POST", headers:{"Content-Type":"application/json"}, body:"{}" })
+            .then(function (res) { if (!res.ok) throw new Error(res.status); return res.json(); })
+            .then(function (data) {
+              var found = false;
+              Object.keys(AG_DATA).forEach(function (key) {
+                var rows = (data.rows || []).filter(function (r) { return r.GameKey === key; })
+                  .map(function (r) {
+                    return { jersey:parseInt(r.Jersey,10), player:r.Player, role:r.Role, gp:r.MIN,
+                      avg:Number(r.AVGScore), avgRating:r.AVGRating, off:Number(r.OFFScore),
+                      offRating:r.OFFRating, def:Number(r.DEFScore), defRating:r.DEFRating };
+                  }).sort(function (a,b){ return b.avg-a.avg; });
+                if (rows.length) { AG_DATA[key].rows = rows; AG_DATA[key].sub = "Live from Scorecard backend"; found = true; }
+              });
+              if (found) renderAG();
+            }).catch(function () {});
+        }
+        $("scorecardSwitch").addEventListener("click", function (e) {
+          e.preventDefault();
+          if (!isCoach(session)) { window.scrollTo(0,0); return; }
+          showSection("rankings"); renderAG(); tryLiveAG(); window.scrollTo(0,0);
+        });
+        renderAG();
         session = loadSession();
         if (isCoach(session)) showCoach();
         else if (session) showSignin("Coaches Corner is for coaches only. Sign out above to switch accounts, or use Check-In, Film Study, and Scorecard.");
