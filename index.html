@@ -1,0 +1,690 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#0a1e3f" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Coaches Corner" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+    <title>Lady Gyrene Coaches Corner</title>
+    <style>
+      :root {
+        --navy: #0a1e3f;
+        --navy-2: #12295a;
+        --time-blue: rgba(10, 30, 63, 0.55);
+        --kelly: #4cbb17;
+        --kelly-soft: #a9e68d;
+        --bg: #0a1e3f;
+        --card: #ffffff;
+        --ink: #16213a;
+        --muted: #5b6579;
+        --line: #dde1ea;
+        --green: #4cbb17;
+        --green-dark: #2e7d0e;
+        --yellow: #f2b705;
+        --yellow-ink: #4a3800;
+        --yellow-soft: #f6d365;
+        --red: #d92b2b;
+        --red-dark: #a81f1f;
+        --error-bg: #fdecec;
+        --error-ink: #8f1d1d;
+        --ok-bg: #e7f6ec;
+        --ok-ink: #14532d;
+        --shadow: 0 2px 10px rgba(10, 30, 63, 0.08);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0b1220;
+          --card: #16213a;
+          --ink: #eef1f8;
+          --muted: #a7b0c4;
+          --time-blue: rgba(148, 178, 224, 0.7);
+          --line: #2c3a5c;
+          --error-bg: #3d1a1a;
+          --error-ink: #ffb4b4;
+          --ok-bg: #173324;
+          --ok-ink: #9fe8bb;
+          --shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      button { font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+      button:disabled { cursor: default; opacity: 0.55; }
+
+      .wrap { max-width: 560px; margin: 0 auto; padding: 0 16px 40px; }
+
+      /* ---------- Header ---------- */
+      .masthead {
+        background: linear-gradient(160deg, var(--navy) 0%, var(--navy-2) 100%);
+        color: #fff;
+        border-bottom: 4px solid var(--kelly);
+        padding: 22px 16px 20px;
+        text-align: center;
+      }
+      .masthead .school {
+        font-size: 13px; letter-spacing: 0.22em; text-transform: uppercase;
+        color: var(--kelly-soft); font-weight: 700; margin: 0 0 4px;
+      }
+      .masthead h1 { margin: 0; font-size: 26px; line-height: 1.15; font-weight: 800; }
+      .masthead .sub { margin: 6px 0 0; font-size: 14px; color: #cdd7ee; }
+
+      /* ---------- Cards & generic ---------- */
+      .card {
+        background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+        box-shadow: var(--shadow); padding: 20px; margin-top: 18px;
+      }
+      .card h2 { margin: 0 0 6px; font-size: 20px; }
+      .card h3 { margin: 0 0 10px; font-size: 16px; }
+      .section-title {
+        margin: 22px 0 0; font-size: 17px; font-weight: 800; letter-spacing: 0.08em; color: #ffffff;
+        text-transform: uppercase; padding-bottom: 6px; border-bottom: 3px solid var(--kelly);
+      }
+      .muted { color: var(--muted); }
+      .small { font-size: 13px; }
+      .hidden { display: none !important; }
+
+      .alert {
+        border-radius: 12px; padding: 12px 14px; font-size: 15px; margin-top: 14px; line-height: 1.4;
+      }
+      .alert.error { background: var(--error-bg); color: var(--error-ink); }
+      .alert.ok { background: var(--ok-bg); color: var(--ok-ink); }
+
+      .last-checkin {
+        margin-top: 14px; border-radius: 12px; padding: 12px 14px;
+        background: var(--ok-bg); color: var(--ok-ink); font-size: 15px; line-height: 1.5;
+      }
+      .last-checkin .lc-title { font-weight: 800; font-size: 16px; }
+      .last-checkin .lc-when { margin-top: 2px; }
+      .last-checkin .lc-values { margin-top: 6px; }
+
+      .spinner {
+        display: inline-block; width: 18px; height: 18px; border-radius: 50%;
+        border: 3px solid rgba(128,128,128,.35); border-top-color: var(--kelly);
+        animation: spin 0.8s linear infinite; vertical-align: -4px; margin-right: 8px;
+      }
+      @keyframes spin { to { transform: rotate(360deg); } }
+      @media (prefers-reduced-motion: reduce) { .spinner { animation: none; } }
+      .loading-row { display: flex; align-items: center; font-size: 15px; color: var(--muted); padding: 8px 0; }
+
+      /* ---------- Session bar ---------- */
+      .sessionbar {
+        display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; justify-content: space-between;
+        background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+        padding: 12px 14px; margin-top: 16px; box-shadow: var(--shadow);
+      }
+      .sessionbar .who { font-weight: 700; font-size: 16px; }
+      .sessionbar .until { font-size: 13px; color: var(--muted); }
+      .btn-signout {
+        min-height: 44px; padding: 8px 16px; border-radius: 10px;
+        border: 1.5px solid var(--navy); background: transparent; color: var(--ink); font-weight: 700;
+      }
+      @media (prefers-color-scheme: dark) { .btn-signout { border-color: var(--kelly); } }
+
+      /* ---------- Keypad ---------- */
+      .pin-dots { display: flex; justify-content: center; gap: 16px; margin: 20px 0 6px; }
+      .pin-dot {
+        width: 18px; height: 18px; border-radius: 50%;
+        border: 2.5px solid var(--navy); background: transparent;
+      }
+      @media (prefers-color-scheme: dark) { .pin-dot { border-color: var(--kelly-soft); } }
+      .pin-dot.filled { background: var(--kelly); border-color: var(--kelly); }
+      .keypad {
+        display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+        max-width: 320px; margin: 16px auto 0;
+      }
+      .key {
+        min-height: 62px; font-size: 24px; font-weight: 700; border-radius: 14px;
+        border: 1.5px solid var(--navy-2); background: var(--navy); color: #ffffff;
+        box-shadow: var(--shadow); touch-action: manipulation;
+      }
+      .key:active { background: var(--kelly-soft); color: var(--navy); }
+      .key.util { font-size: 15px; font-weight: 700; color: #cdd7ee; }
+      /* Sign-in card is Gyrene blue like the app, in both modes */
+      #signinView .card { background: #16213a; border-color: #2c3a5c; color: #eef1f8; }
+      #signinView .muted, #signinView .loading-row { color: #a7b0c4; }
+      #signinView .pin-dot { border-color: var(--kelly-soft); }
+      #signinView .pin-dot.filled { background: var(--kelly); border-color: var(--kelly); }
+      .btn-primary {
+        display: block; width: 100%; min-height: 56px; margin-top: 18px;
+        background: var(--navy); color: #fff; border: none; border-radius: 14px;
+        font-size: 18px; font-weight: 800; letter-spacing: 0.02em; touch-action: manipulation;
+      }
+      .btn-primary:active { background: var(--navy-2); }
+      #signInBtn { background: var(--kelly); color: #0c2605; }
+      #signInBtn:active { background: #3da312; }
+      #submitBtn { background: var(--kelly); color: #0c2605; }
+      #submitBtn:active { background: #3da312; }
+      .btn-kelly {
+        display: block; width: 100%; min-height: 52px; margin-top: 12px;
+        background: var(--kelly); color: #0c2605; border: none; border-radius: 14px;
+        font-size: 16px; font-weight: 800; touch-action: manipulation;
+      }
+
+      /* ---------- Player questions ---------- */
+      .q-block { margin-top: 22px; }
+      .q-block:first-of-type { margin-top: 8px; }
+      .q-label { font-size: 18px; font-weight: 800; margin: 0 0 10px; }
+      .mood-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+      .mood-btn {
+        min-height: 84px; border-radius: 14px; border: 3px solid transparent;
+        font-size: 18px; font-weight: 800; color: #fff; touch-action: manipulation;
+        display: flex; align-items: center; justify-content: center; position: relative;
+      }
+      .mood-btn .tick { position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); font-size: 20px; line-height: 1; visibility: hidden; }
+      .mood-btn.selected .tick { visibility: visible; }
+      .mood-green { background: var(--green); }
+      .mood-yellow { background: var(--yellow); color: var(--yellow-ink); }
+      .mood-red { background: var(--red); }
+      .mood-btn.selected { border-color: var(--navy); box-shadow: 0 0 0 2px var(--kelly); }
+      @media (prefers-color-scheme: dark) { .mood-btn.selected { border-color: #fff; } }
+
+      .yn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+      .yn-btn {
+        min-height: 64px; border-radius: 14px; border: 3px solid transparent;
+        font-size: 19px; font-weight: 800; color: #fff; touch-action: manipulation;
+        display: flex; align-items: center; justify-content: center; position: relative;
+      }
+      .yn-btn .tick { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); visibility: hidden; }
+      .yn-btn.selected .tick { visibility: visible; }
+      .yn-yes { background: var(--green); }
+      .yn-no { background: var(--red); }
+      .yn-btn.selected { border-color: var(--navy); box-shadow: 0 0 0 2px var(--kelly); }
+      @media (prefers-color-scheme: dark) { .yn-btn.selected { border-color: #fff; } }
+      .yn-btn:not(.selected) { opacity: 0.88; }
+
+      /* ---------- Coach view ---------- */
+      .date-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: stretch; }
+      .date-row input[type="date"] {
+        flex: 1 1 170px; min-height: 52px; font-size: 17px; padding: 8px 12px;
+        border-radius: 12px; border: 1.5px solid var(--line); background: var(--card); color: var(--ink);
+        font: inherit;
+      }
+      .date-row .btn-load {
+        flex: 0 1 auto; min-height: 52px; padding: 8px 22px; border: none; border-radius: 12px;
+        background: var(--navy); color: #fff; font-size: 16px; font-weight: 800; touch-action: manipulation;
+      }
+      .counts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 16px; }
+      .count-box {
+        border: 1px solid var(--line); border-radius: 12px; padding: 12px 8px; text-align: center;
+        background: var(--card);
+      }
+      .count-box .num { font-size: 26px; font-weight: 800; line-height: 1.1; }
+      .count-box .lbl { font-size: 12.5px; color: var(--muted); font-weight: 600; margin-top: 2px; }
+      .count-box.big { grid-column: span 3; background: var(--navy); color: #fff; border-color: var(--navy); }
+      .count-box.big .lbl { color: #cdd7ee; }
+      .count-box.big .num { color: var(--kelly-soft); }
+      .count-box.c-green .num { color: var(--green-dark); }
+      .count-box.c-yellow .num { color: #9a7400; }
+      .count-box.c-red .num { color: var(--red-dark); }
+      @media (prefers-color-scheme: dark) {
+        .count-box.c-green .num { color: #4ade80; }
+        .count-box.c-yellow .num { color: var(--yellow-soft); }
+        .count-box.c-red .num { color: #f87171; }
+      }
+
+      .checkin-list { list-style: none; margin: 12px 0 0; padding: 0; }
+      .checkin-item {
+        display: flex; align-items: center; gap: 10px; padding: 12px 4px;
+        border-bottom: 2px solid var(--line);
+      }
+      @media (prefers-color-scheme: dark) { .checkin-item { border-bottom-color: rgba(255,255,255,0.75); } }
+      .checkin-list .checkin-item:last-child { border-bottom: none; }
+      .jersey-badge {
+        flex: 0 0 auto; min-width: 44px; height: 44px; border-radius: 50%;
+        background: var(--navy); color: var(--kelly-soft); font-weight: 800; font-size: 15px;
+        display: flex; align-items: center; justify-content: center; padding: 0 6px;
+      }
+      .checkin-item .pname { flex: 0 1 110px; font-weight: 700; font-size: 15.5px; min-width: 0; }
+      .checkin-time { flex: 1 1 auto; text-align: center; font-size: 13.5px; color: var(--time-blue); font-weight: 600; white-space: nowrap; }
+      .votes { display: flex; align-items: center; gap: 12px; flex: 0 0 auto; }
+      .mood-dot { width: 22px; height: 22px; border-radius: 50%; flex: 0 0 auto; }
+      .mood-dot.green { background: var(--green); }
+      .mood-dot.yellow { background: var(--yellow); }
+      .mood-dot.red { background: var(--red); }
+      .mood-dot.gray { background: #8a93a6; }
+      .vote-col { display: flex; flex-direction: column; align-items: center; line-height: 1.1; min-width: 24px; }
+      .vote-lbl { font-size: 11px; font-weight: 800; color: var(--muted); letter-spacing: 0.04em; }
+      .vote-mark { font-size: 17px; font-weight: 800; color: var(--green-dark); height: 19px; }
+      .vote-mark.no { color: var(--red-dark); }
+      @media (prefers-color-scheme: dark) { .vote-mark { color: #4ade80; } .vote-mark.no { color: #f87171; } }
+
+      .missing-list { list-style: none; margin: 10px 0 0; padding: 0; }
+      .missing-list li { padding: 9px 4px; border-bottom: 1px solid var(--line); font-size: 15px; display: flex; gap: 10px; align-items: center; }
+      .missing-list li:last-child { border-bottom: none; }
+      .missing-list .jersey-badge { min-width: 38px; height: 38px; font-size: 13px; background: transparent; border: 1.5px solid var(--muted); color: var(--muted); }
+
+      .verify-input {
+        width: 100%; min-height: 56px; font-size: 22px; text-align: center; letter-spacing: 0.5em;
+        border-radius: 12px; border: 1.5px solid var(--line); background: var(--card); color: var(--ink);
+      }
+
+      .hub-nav { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin: 16px 0 4px; padding: 6px; background: var(--card); border: 1px solid var(--line); border-radius: 999px; box-shadow: var(--shadow); }
+      .hub-nav a { display: block; text-align: center; text-decoration: none; font-weight: 800; font-size: 14px; padding: 11px 4px; white-space: nowrap; border-radius: 999px; color: var(--navy); }
+      .hub-nav a.active { background: var(--kelly); color: #0c2605; }
+      @media (prefers-color-scheme: dark) { .hub-nav a { color: var(--ink); } .hub-nav a.active { color: #0c2605; } }
+      #noCheckins, #allIn { color: #cdd7ee; }
+      footer { text-align: center; color: #a7b0c4; font-size: 12.5px; margin-top: 26px; }
+    
+      .hub-nav { grid-template-columns: 1fr 1fr; border-radius: 18px; }
+      .hub-nav a { font-size: 13px; }
+      .cc-nav { display:flex; flex-wrap:wrap; gap:8px; margin:14px 0; }
+      .cc-nav button { flex:1 1 30%; padding:10px 6px; border-radius:10px; border:2px solid var(--kelly);
+        background:transparent; color:#fff; font-weight:700; font-size:14px; }
+      .cc-nav button.active { background:var(--kelly); color:#0c2605; }
+      .cc-section { display:none; } .cc-section.active { display:block; }
+      .ref-links { display:flex; flex-wrap:wrap; gap:8px; margin:10px 0; }
+      .ref-links a { flex:1 1 44%; text-align:center; text-decoration:none; font-weight:800; font-size:13px; padding:10px 6px; border-radius:10px; border:2px solid var(--kelly); color:var(--ink); background:var(--card); }
+      .ref-card { scroll-margin-top:12px; } .ref-card .back { font-weight:800; color:var(--kelly); text-decoration:none; }
+      .cc-table { width:100%; border-collapse:collapse; font-size:14px; }
+      .cc-table th { text-align:left; color:var(--kelly-soft); padding:6px 8px 6px 0; vertical-align:top; }
+      .cc-table td { padding:6px 8px 6px 0; vertical-align:top; border-top:1px solid var(--line); }
+      .cc-keys { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+      .cc-key { background:var(--navy-2); border:1px solid var(--line); border-radius:12px; padding:12px; }
+      .cc-key .num { font-size:22px; font-weight:800; color:var(--kelly-soft); }
+      .cc-key .lab { font-size:13px; color:#cdd7ee; }
+      .cc-check { display:flex; gap:10px; align-items:flex-start; padding:8px 0; border-top:1px solid var(--line); }
+      .cc-check input { width:22px; height:22px; margin-top:1px; accent-color:var(--kelly); }
+      .off-day { color:var(--yellow-soft); font-weight:700; }
+</style>
+  </head>
+  <body>
+    <header class="masthead">
+      <p class="school">Ave Maria University</p>
+      <h1>Lady Gyrene Coaches Corner</h1>
+      <p class="sub">Women's Basketball</p>
+    </header>
+    <div class="wrap">
+      <nav class="hub-nav" aria-label="Lady Gyrene app">
+        <a href="https://jelaniakil21.github.io/ladygyrene/">Check-In</a>
+        <a href="https://jelaniakil21.github.io/ladygyrene/film-study/">Film Study</a>
+        <a href="https://jelaniakil21.github.io/ladygyrene/scorecard/">Scorecard</a>
+        <a class="active" href="./" aria-current="page">Coaches Corner</a>
+      </nav>
+      <div id="sessionBar" class="sessionbar hidden">
+        <div><div class="who" id="sessionWho"></div><div class="until" id="sessionUntil"></div></div>
+        <button type="button" class="btn-signout" id="signOutBtn">Sign out</button>
+      </div>
+
+      <section id="signinView">
+        <div class="card">
+          <h2 style="text-align:center;">Coaches only</h2>
+          <p class="muted" style="text-align:center; margin:0;">Enter your coach passcode.</p>
+          <div class="pin-dots" aria-hidden="true">
+            <div class="pin-dot" id="dot0"></div><div class="pin-dot" id="dot1"></div>
+            <div class="pin-dot" id="dot2"></div><div class="pin-dot" id="dot3"></div>
+          </div>
+          <div class="keypad" id="keypad">
+            <button type="button" class="key" data-digit="1">1</button>
+            <button type="button" class="key" data-digit="2">2</button>
+            <button type="button" class="key" data-digit="3">3</button>
+            <button type="button" class="key" data-digit="4">4</button>
+            <button type="button" class="key" data-digit="5">5</button>
+            <button type="button" class="key" data-digit="6">6</button>
+            <button type="button" class="key" data-digit="7">7</button>
+            <button type="button" class="key" data-digit="8">8</button>
+            <button type="button" class="key" data-digit="9">9</button>
+            <button type="button" class="key util" id="keyClear">Clear</button>
+            <button type="button" class="key" data-digit="0">0</button>
+            <button type="button" class="key util" id="keyBack" aria-label="Delete last digit">&#9003;</button>
+          </div>
+          <div id="signinLoading" class="loading-row hidden"><span class="spinner"></span>Checking your passcode…</div>
+          <div id="signinError" class="alert error hidden" role="alert"></div>
+          <button type="button" class="btn-primary" id="signInBtn" disabled>Sign In</button>
+          <p class="muted small" style="text-align:center; margin:14px 0 0;">You'll stay signed in on this device for 30 days.</p>
+        </div>
+      </section>
+
+      <section id="coachView" class="hidden">
+        <nav class="cc-nav" aria-label="Coaches Corner sections">
+          <button type="button" data-sec="today" class="active">Calendar</button>
+          <button type="button" data-sec="dec21">Dec 21 Script</button>
+          <button type="button" data-sec="return">Return Script</button>
+          <button type="button" data-sec="practice">Practices</button>
+          <button type="button" data-sec="zone">Zone Offense</button>
+          <button type="button" data-sec="recovery">Recovery</button>
+          <button type="button" data-sec="workouts">Workouts</button>
+          <button type="button" data-sec="reference">Reference</button>
+        </nav>
+
+        <div class="cc-section active" id="sec-today">
+          <div class="card"><h2>Script calendar</h2>
+            <p class="muted">Begin Mon Dec 21 &bull; Off Dec 23–30 &bull; Resume Dec 31 &bull; Sundays always off</p>
+            <table class="cc-table"><tr><td><strong>Mon Dec 21</strong></td><td>BEGIN — Activation</td><td>55-min Florida National prep. No high-intensity/full contact inside 24 hrs of tip.</td></tr>
+<tr><td><strong>Tue Dec 22</strong></td><td>Florida National, home 2 p.m.</td><td>Game. Post-game recovery, then break begins.</td></tr>
+<tr><td><strong>Dec 23–30</strong></td><td><span class='off-day'>OFF (8 days)</span></td><td>No practice, no workouts, no formal basketball activity.</td></tr>
+<tr><td><strong>Thu Dec 31</strong></td><td>Resume — Reactivation</td><td>70-min light technical. Ramp only; no full-contact scrimmage.</td></tr>
+<tr><td><strong>Fri Jan 1</strong></td><td>Activation or OFF</td><td>Optional 35-min shootaround/walkthrough.</td></tr>
+<tr><td><strong>Sat Jan 2</strong></td><td>Webber (SUN), home</td><td>Game. Manage high-minute players after break.</td></tr>
+<tr><td><strong>Sun Jan 3</strong></td><td><span class='off-day'>OFF — Sunday</span></td><td>Sundays always off. No makeup sessions.</td></tr>
+<tr><td><strong>Mon Jan 4</strong></td><td>Practice 1 (full load)</td><td>Transition + man quick-hitters, 90–110 min.</td></tr>
+<tr><td><strong>Tue Jan 5</strong></td><td>Practice 2 (full load)</td><td>2-3 zone + zone offense, 90–110 min.</td></tr>
+<tr><td><strong>Thu Jan 7</strong></td><td>John Melvin (Exh), away</td><td>Evaluation focus, moderate controlled intensity.</td></tr>
+<tr><td><strong>Sat Jan 9</strong></td><td>Southeastern (SUN), home</td><td>Quick turn after exhibition. Light Jan 8.</td></tr></table>
+          </div>
+          <div class="card"><h2>Standards</h2>
+            <p>Every possession begins with purpose in the first 3–5 seconds. Score or create inside 7–12 seconds. Transition is a weapon; the 2-3 creates offense. No walking, mandatory communication, finish every play through contact, 80% execution before progressing.</p>
+            <p><strong>Personnel:</strong> Chilson (scorer/rebounder) &bull; Snyder (creator/finisher) &bull; Santacroce (secondary creator) &bull; Straub (spacer) &bull; Van De Wouw (stretch/rim protection)</p>
+          </div>
+        </div>
+
+        <div class="cc-section" id="sec-dec21">
+          <div class="card"><h2>Dec 21 — Activation + Florida National prep</h2>
+            <p class="muted">55 minutes &bull; Game-1 &bull; No high-intensity, no full contact</p>
+            <div class="cc-keys">
+              <div class="cc-key"><div class="num">15+</div><div class="lab">Offensive rebounds</div></div>
+              <div class="cc-key"><div class="num">≤16</div><div class="lab">Ave Maria turnovers</div></div>
+              <div class="cc-key"><div class="num">20+</div><div class="lab">Turnovers forced</div></div>
+              <div class="cc-key"><div class="num">≤5</div><div class="lab">Florida National threes made</div></div>
+              <div class="cc-key"><div class="num">18+</div><div class="lab">Free throw attempts</div></div>
+              <div class="cc-key"><div class="num">≤8</div><div class="lab">#10 De Gracia points</div></div>
+            </div>
+            <table class="cc-table"><tr><td><strong>0:00–0:05</strong></td><td>Readiness + keys</td><td>Sleep/soreness check. Decisions at full speed, bodies at activation speed.</td></tr>
+<tr><td><strong>0:05–0:13</strong></td><td>Dynamic activation</td><td>Weave at 70–80%, talk on every pass, get-back in stance. No punishment sprints.</td></tr>
+<tr><td><strong>0:13–0:21</strong></td><td>Transition (5-on-0)</td><td>Outlet Snyder/Santacroce. Push-Pitch, Trail 3, Drag — 7–12 sec each. OREB assignments every rep.</td></tr>
+<tr><td><strong>0:21–0:31</strong></td><td>Quick-hitters vs man</td><td>Horns/1-4 to Chilson; Fist/Elbow for Snyder/Straub. Second action inside 12 total sec. Laker Cut, Pass &amp; Cut, handoffs.</td></tr>
+<tr><td><strong>0:31–0:39</strong></td><td>Zone offense 1-3-1</td><td>High-post flash reads: shoot, high-low, kick. Swing/skip, gap drive. Good shot inside 10 sec.</td></tr>
+<tr><td><strong>0:39–0:47</strong></td><td>2-3 shell</td><td>Nail containment, fight over screens, wing gaps, X5 owns paint/block, stunt and recover on high-post entry. MIG in man.</td></tr>
+<tr><td><strong>0:47–0:52</strong></td><td>Specials</td><td>Free throws, inbounds vs man/zone, late-clock, foul/no-foul.</td></tr>
+<tr><td><strong>0:52–0:55</strong></td><td>Close</td><td>Restate keys. Recovery sequence. Earn the break.</td></tr></table>
+          </div>
+        </div>
+
+        <div class="cc-section" id="sec-return">
+          <div class="card"><h2>Return script — Dec 31 to Jan 2</h2>
+            <p class="muted">No high-load day before Webber. Rebuild Jan 4–5.</p>
+            <table class="cc-table"><tr><td><strong>Dec 31 0:00</strong></td><td>Readiness screen</td><td>Sleep, soreness, illness, travel. Modify or hold — never make up on Sunday.</td></tr>
+<tr><td><strong>Dec 31 0:08</strong></td><td>Warm-up ramp</td><td>50% to 80%: skips, slides, closeouts, ballhandling, form shooting.</td></tr>
+<tr><td><strong>Dec 31 0:18</strong></td><td>Shooting + finishing</td><td>Push-Pitch/Trail 3 footwork; Snyder/Santacroce decisions; Chilson/Van De Wouw/Laird rim runs.</td></tr>
+<tr><td><strong>Dec 31 0:30</strong></td><td>Transition rebuild</td><td>5-on-0 to 5-on-2 controlled. Outlet quality, score/create inside 10 sec.</td></tr>
+<tr><td><strong>Dec 31 0:42</strong></td><td>Half-court answers</td><td>Quick-hitters vs shadow man, then 1-3-1 zone offense reads.</td></tr>
+<tr><td><strong>Dec 31 0:54</strong></td><td>2-3 shell + rebounding</td><td>Nail, gaps, X5 paint, stunt/recover. Box-out assignments close every rep.</td></tr>
+<tr><td><strong>Dec 31 1:04</strong></td><td>FT + close</td><td>FT routine, standards, recovery within 30 min.</td></tr>
+<tr><td><strong>Jan 1</strong></td><td>Activation or OFF</td><td>Optional 35 min: activation, Webber walkthrough, specials + FT.</td></tr>
+<tr><td><strong>Jan 2</strong></td><td>Webber, home</td><td>Bench early after break; 2-3 carries possessions; post-game recovery. Jan 3 off.</td></tr></table>
+            <p><strong>Ramp rules:</strong> RPE cap Dec 31, no full-contact scrimmage until Jan 4, soreness that changes movement modifies the next day, track sleep/soreness/RPE daily.</p>
+          </div>
+        </div>
+
+        <div class="cc-section" id="sec-practice">
+          <div class="card"><h2>Practice 1 — Transition + man quick-hitters</h2>
+            <table class="cc-table"><tr><td><strong>10–12 min</strong></td><td>Warm-up + conditioning</td><td>Continuous weave to get-back. No walking; talk; finish through contact.</td></tr>
+<tr><td><strong>25–30 min</strong></td><td>Transition segments</td><td>5-on-0 → 5-on-2 → 5-on-3 → 5-on-5. Push-Pitch, Trail 3, Drag. Score/create ≤10 sec.</td></tr>
+<tr><td><strong>25 min</strong></td><td>Man quick-hitters</td><td>Horns/1-4, Fist/Elbow, Spain/flare. Covered → second action ≤12 total sec.</td></tr>
+<tr><td><strong>15–20 min</strong></td><td>5-on-5 transition</td><td>Rebound/outlet start. ≤12 sec or turnover. Defense scores on stops.</td></tr>
+<tr><td><strong>8–10 min</strong></td><td>Closeout conditioning</td><td>2-on-1 / 3-on-2 continuous. Communication + load help.</td></tr></table></div>
+          <div class="card"><h2>Practice 2 — 2-3 zone + zone offense</h2>
+            <table class="cc-table"><tr><td><strong>10 min</strong></td><td>Zone footwork</td><td>2-3 shell slides + full-court recovery. Top deny middle, wings gaps, back line rim.</td></tr>
+<tr><td><strong>25 min</strong></td><td>2-3 live</td><td>Force contested shot or turnover inside 12 sec. Stop becomes transition.</td></tr>
+<tr><td><strong>25 min</strong></td><td>Zone offense</td><td>1-3-1 high-post flash + short corner; swing/skip; gap drive. Good shot ≤10 sec.</td></tr>
+<tr><td><strong>15–20 min</strong></td><td>Man + conversion</td><td>Half-court man into transition conversion. Clean outlets, score ≤12 sec. (No full-court press installed.)</td></tr>
+<tr><td><strong>15 min</strong></td><td>Constrained scrimmage</td><td>Live rebound start, 12-sec effective clock. Track PPP and stops.</td></tr></table></div>
+          <div class="card"><h2>Drill library</h2>
+            <table class="cc-table"><tr><td><strong>Weave to Get-Back</strong></td><td>Warm-up</td><td>10–12 min. Communication, finish through contact, sprint recovery.</td></tr>
+<tr><td><strong>Progressive Transition</strong></td><td>Transition</td><td>25–30 min. Outlet quality, early decision, Push-Pitch/Trail 3/Drag.</td></tr>
+<tr><td><strong>Man Quick-Hitters</strong></td><td>Half-court</td><td>25 min. Horns/Fist/Spain; second action ≤12 sec.</td></tr>
+<tr><td><strong>2-3 Shell Slides</strong></td><td>Zone defense</td><td>10 min. Nail, gaps, X5 rim + rebound.</td></tr>
+<tr><td><strong>1-3-1 High-Post Flash</strong></td><td>Zone offense</td><td>25 min. Shot / high-low / kick reads ≤10 sec.</td></tr>
+<tr><td><strong>Decision-Speed Finishing</strong></td><td>Individual creators</td><td>45–60 min. Rim/pull-up/kick under 8 sec. Snyder, Santacroce.</td></tr>
+<tr><td><strong>Early Rim Runs + Contact</strong></td><td>Individual bigs</td><td>45–60 min. Seals, put-backs, outlet under fatigue. Chilson, Van De Wouw, Laird.</td></tr></table></div>
+        </div>
+
+        <div class="cc-section" id="sec-zone">
+          <div class="card"><h2>Zone offense vs 2-3 — 1-3-1</h2>
+            <p><strong>Alignment:</strong> 1 splits the two top guards &bull; 2 &amp; 3 in the gaps at FT-line extended &bull; 4 high post &bull; 5 baseline runner, short corner to short corner.</p>
+            <p><strong>High-post reads, in order:</strong> 1) Shoot the 15-footer if no one steps up. 2) High-low to short corner if the middle rises. 3) Kick weak-side if the top collapses.</p>
+            <p><strong>Then:</strong> ball swing + skip over the shifted zone, gap drive (two dribbles, stop, pitch/drop), overload and reverse, ball screens that distort the top, crash the glass.</p>
+            <p class="muted">Pin/Skip Flare is not installed yet — post kick-outs and drive-and-skip create the weak-side look.</p>
+          </div>
+          <div class="card"><h2>Our 2-3 — installed language</h2>
+            <p>X1/X2 top at FT-line extended, pinch and contain at the <strong>nail</strong>, fight over ball screens near the 3-point line. X3/X4 wings own short-corner/elbow gaps. <strong>X5 middle</strong> owns the paint and ball-side block, never leaves the paint unprotected. Move on the flight of the pass; close out short, high hand.</p>
+            <p>Ball to wing: strong top on ball, weak top high post, strong wing short corner, weak wing paint. Ball to corner: wing closes hard, X5 stays block, strong top drops behind. High-post entry: contest immediately, stunt and recover; pinch only on cutters to the rim. Help comes from the nail, never off the shooter.</p>
+            <p>Man backup: last line of help is <strong>MIG</strong> (Most Important Girl); peel switch / matchup scramble when beat off the dribble. 2-2-1 press is not installed.</p>
+          </div>
+        </div>
+
+        <div class="cc-section" id="sec-recovery">
+          <div class="card"><h2>Recovery checklist</h2>
+            <div id="recoveryList"></div>
+            <p class="muted small">Checks save on this device.</p>
+          </div>
+          <div class="card"><h2>Microcycle</h2>
+            <table class="cc-table">
+              <tr><td><strong>Sunday</strong></td><td>ALWAYS OFF</td><td>No formal basketball activity.</td></tr>
+              <tr><td><strong>Game-4/-5</strong></td><td>High-load development</td><td>Transition, zone/man, conditioning, strength.</td></tr>
+              <tr><td><strong>Game-3</strong></td><td>Skill + tactical</td><td>Moderate volume, decision focus.</td></tr>
+              <tr><td><strong>Game-2</strong></td><td>Light technical</td><td>45–75 min shooting, specials, film.</td></tr>
+              <tr><td><strong>Game-1</strong></td><td>Activation or OFF</td><td>No high-intensity within 24 hrs of tip.</td></tr>
+              <tr><td><strong>Game+1</strong></td><td>Active recovery</td><td>Mobility, bike/swim, film only.</td></tr>
+            </table>
+          </div>
+        </div>
+        <div class="cc-section" id="sec-workouts">
+          <div class="card"><h2>Workouts by need — value system order</h2>
+            <p class="muted">OFF = 40% eFG% + 25% TOV% + 20% OREB/30 + 15% FT Rate% &bull; DEF = 40% DREB/30 + 25% STL/30 + 20% PF/30 + 15% BLK/30. Order = weight × gap to Good (AG_OPPONENT, 14 games). Every conditioning workout ends in live play.</p>
+            <table class="cc-table">
+              <tr><td><strong>Need 1</strong></td><td>eFG% (40%)</td><td>Live advantage finishing 3v2/4v3 → 5v5, 12-sec clock, shot quality scored.</td></tr>
+              <tr><td><strong>Need 1</strong></td><td>DREB/30 (40%)</td><td>Live shell possessions end only on secured DREB + outlet, assignments by zone spot.</td></tr>
+              <tr><td><strong>Need 2</strong></td><td>TOV% (25%)</td><td>Pressure handling into live Drag/handoff 4v4; turnover = transition-defense rep.</td></tr>
+              <tr><td><strong>Need 2</strong></td><td>STL/30 (25%)</td><td>Nail disruption scoring in live zone; deflection converts to Push-Pitch.</td></tr>
+              <tr><td><strong>Need 3</strong></td><td>OREB + PF (20% ea)</td><td>Assigned crashers live miss-and-crash; contest without fouling, PF tracked.</td></tr>
+              <tr><td><strong>Need 4</strong></td><td>FT Rate% + BLK (15% ea)</td><td>Draw contact, shooting fouls first, live drive finishing; vertical contests.</td></tr>
+            </table>
+          </div>
+          <div class="card"><h2>Skill workouts by role</h2>
+            <table class="cc-table">
+              <tr><td><strong>Lead Guard</strong><br/>Snyder, Rogers</td><td>TOV% → FT Rate% → DREB/STL. Pressure handle → live Drag 4v4; draw-contact finishing; nail defense to DREB+outlet.</td></tr>
+              <tr><td><strong>Combo/Wing</strong><br/>Nichols, Sigurnjak, Benjamin, Straub, Pellegrini</td><td>eFG% → FT Rate% → DREB. Movement shooting, closeout attacks → live drive-and-skip 4v4; wing gaps, long DREB.</td></tr>
+              <tr><td><strong>Scoring Forward</strong><br/>Leo, Van De Wouw, Zucco, Santacroce, Chilson, Brugger, Dauses</td><td>eFG% → OREB → PF. Seals/high-low live 4v4; assigned crashing; vertical contests, PF tracked.</td></tr>
+              <tr><td><strong>Post/Stretch 4</strong><br/>Laird</td><td>DREB → OREB → PF. X5 ownership live 5v5 ending on DREB call; duck-ins, put-backs, FT routine.</td></tr>
+            </table>
+            <p class="muted">Role blocks: 30 min on G-3/high-load days, 20–25 min on G-2, shooting/walkthrough only on G-1. Full dated calendar Dec 21–Feb 20 is in the Dated Workout Calendar PDF/Excel.</p>
+          </div>
+        </div>
+
+      
+        <div class="cc-section" id="sec-reference">
+        <div class="card" id="ref-index"><h2>Key / Reference Links</h2>
+        <p>Tap a drill or quick hitter for its explanation and coaching points. Value link = Key Metric it moves. Sundays always off · 24-hour rule · every conditioning block finishes live. Pin-and-Skip and full-court press are <b>not installed</b>.</p>
+        <h3>Transition Drills</h3><div class="ref-links">
+        <a href="#ref-weave">Continuous Full-Court Weave to Get-Back</a>
+        <a href="#ref-progtrans">Progressive Transition 5-on-0 → 5-on-5</a>
+        <a href="#ref-closeout">Closeout Conditioning 2-on-1 / 3-on-2 Continuous</a>
+        <a href="#ref-constrained">Constrained Scrimmage — 12-Second Clock</a>
+        </div>
+        <h3>Transition Quick Hitters</h3><div class="ref-links">
+        <a href="#ref-pushpitch">Push-Pitch</a>
+        <a href="#ref-trail3">Trail 3</a>
+        <a href="#ref-drag">Drag (Early Ball Screen)</a>
+        </div>
+        <h3>Man Quick Hitters — Read &amp; React</h3><div class="ref-links">
+        <a href="#ref-laker">Laker Cut</a>
+        <a href="#ref-passcut">Pass &amp; Cut</a>
+        <a href="#ref-handoff">Dribble Handoff</a>
+        </div>
+        <h3>Man Quick Hitters — Scripted Sets</h3><div class="ref-links">
+        <a href="#ref-horns">Horns / 1-4 High</a>
+        <a href="#ref-fist">Fist / Elbow Actions</a>
+        <a href="#ref-spain">Spain / Flare Actions</a>
+        </div>
+        <h3>Zone Offense vs 2-3</h3><div class="ref-links">
+        <a href="#ref-highpost">1-3-1 High-Post Flash</a>
+        <a href="#ref-shortcorner">Short-Corner Occupation + High-Low</a>
+        <a href="#ref-swingskip">Swing + Skip Over the Shift</a>
+        <a href="#ref-gapdrive">Gap Drive</a>
+        <a href="#ref-overload">Overload + Reverse</a>
+        <a href="#ref-zonescreen">Screen the Zone (Top / Back Line)</a>
+        <a href="#ref-stackzipper">Stack / Zipper Entries</a>
+        <a href="#ref-pinnskip">Pin-and-Skip</a>
+        </div>
+        <h3>Defense — 2-3 Zone + Man</h3><div class="ref-links">
+        <a href="#ref-shell">2-3 Shell Slides + Recovery Sprints</a>
+        <a href="#ref-highpostd">High-Post Entry Defense</a>
+        <a href="#ref-manhelp">Man Defense — MIG Help + Peel Switch</a>
+        <a href="#ref-pressure">Full-Court Pressure + Conversion</a>
+        </div>
+        <h3>Individual / Small Group</h3><div class="ref-links">
+        <a href="#ref-creators">Decision-Speed Transition Finishing (Creators)</a>
+        <a href="#ref-bigs">Early Rim Runs + Contact Finishing (Bigs)</a>
+        </div>
+        </div>
+        <div class="card ref-card" id="ref-weave"><h2>Continuous Full-Court Weave to Get-Back</h2><p><b>Transition Drills</b> · Installed · Value: TOV% · eFG%</p><p><b>Why:</b> Warm-up conditioning that teaches pass-ahead habits and instant defensive conversion.</p><p><b>Setup / sequence:</b> 3 lines at baseline, ball middle. 3-man weave to layup/short jumper, then sprint back in stance to opposite baseline. 4-6 continuous cycles; progress 4/5-man.</p><p><b>Reads:</b> Pass ahead to the open lane; finish through contact; on shot, nearest two get back, rest crash/convert per call.</p><p><b>Coaching points:</b> No walking. Talk on every pass. Catch on the move, chin the ball, finish off two feet through contact. Sprint the recovery — conversion is part of the drill.</p><p><b>Live-play finish / standard:</b> Live finish: last 2 cycles vs 2 recovering defenders (3-on-2). Standard: every player touches baseline before next group; zero dropped passes.</p><p><a class="back" href="#ref-index">↑ Back to Key Links</a></p></div>
+        <div class="card ref-card" id="ref-progtrans"><h2>Progressive Transition 5-on-0 → 5-on-5</h2><p><b>Transition Drills</b> · Installed · Value: eFG% · TOV% · FT Rate%</p><p><b>Why:</b> Core 7-12 second offense: score/create early or flow into a quick hitter.</p><p><b>Setup / sequence:</b> Rebound/inbound triggers outlet to Snyder/Santacroce. Lanes wide, rim runner early, trailer for Chilson/Van De Wouw. Add 2, then 3, then 5 defenders.</p><p><b>Reads:</b> Push-Pitch, Trail 3, or Drag (below). Early 3 or rim attack inside 10 sec; if stopped, second action by 12.</p><p><b>Coaching points:</b> Outlet quality first — hit the handler in stride, away from pressure. Decision by half-court. Pitch ahead before the defense sets; never dribble into a set defense.</p><p><b>Live-play finish / standard:</b> Live finish is built in (5-on-5). Track points per 12-sec possession, decision quality, communication. Sprint baseline after every shot.</p><p><a class="back" href="#ref-index">↑ Back to Key Links</a></p></div>
+        <div class="card ref-card" id="ref-closeout"><h2>Closeout Conditioning 2-on-1 / 3-on-2 Continuous</h2><p><b>Transition Drills</b> · Installed · Value: STL/30 · PF/30 · eFG%</p><p><b>Why:</b> Advantage finishing + load-help defense under fatigue, short rest.</p><p><b>Setup / sequence:</b> Continuous full-court 2-on-1, progress 3-on-2. Score/stop converts immediately the other way.</p><p><b>Reads:</b> Offense: attack the closeout, extra pass on help. Defense: load to ball, stunt, recover — no fouling the shooter.</p><p><b>Coaching points:</b> Communicate early (&#x27;ball&#x27;, &#x27;help&#x27;, &#x27;recover&#x27;). Close out short with high hand. Finish through contact; no charges taken in drill — wall up.</p><p><b>Live-play finish / standard:</b> Live by design. Standard: defense scores on stops; track conversion rate both ways.</p><p><a class="back" href="#ref-index">↑ Back to Key Links</a></p></div>
+        <div class="card ref-card" id="ref-constrained"><h2>Constrained Scrimmage — 12-Second Clock</h2><p><b>Transition Drills</b> · Installed · Value: All eight Key Metrics</p><p><b>Why:</b> Game-speed integration: every possession starts live and must produce in 12 seconds.</p><p><b>Setup / sequence:</b> Start each possession with a live rebound/outlet. 12-sec effective clock or possession = turnover. Defense scores on stops by converting.</p><p><b>Reads:</b> Transition first look, quick hitter second, Read &amp; React flow third — all inside the clock.</p><p><b>Coaching points:</b> No walking the ball up. Coach counts visibly. Rotate units every 4-6 possessions; keep score.</p><p><b>Live-play finish / standard:</b> This IS the live finish for Practice 1/2. Track PPP inside 12 sec, stops, turnovers forced.</p><p><a class="back" href="#ref-index">↑ Back to Key Links</a></p></div>
+        <div class="card ref-card" id="ref-pushpitch"><h2>Push-Pitch</h2><p><b>Transition Quick Hitters</b> · Installed · Value: eFG% · FT Rate%</p><p><b>Why:</b> Fastest score: outlet pitched ahead before defense matches up.</p><p><b>Setup / sequence:</b> Outlet to handler, immediate pitch ahead to wing/rim runner; early post seal by Chilson if pitch is covered.</p><p><b>Reads:</b> Layup if lane open; seal-and-feed if big beats her defender; kick to corner if help collapses.</p><p><b>Coaching points:</b> Pitch before half-court. Receiver catches in stride, one dribble max to finish. Seal early and deep, show target hand.</p><p><b>Live-play finish / standard:</b> Drill inside Progressive Transition vs live 2/3. Standard: shot at rim or foul drawn, not a pull-up over length.</p><p><a class="back" href="#ref-index">↑ Back to Key Links</a></p></div>
+        <div class="card ref-card" id="ref-trail3"><h2>Trail 3</h2><p><b>Transition Quick Hitters</b> · Installed · Value: eFG%</p><p><b>Why:</b> Rim attack draws help; trailing shooter (Straub) gets the clean early three.</p><p><b>Setup / sequence:</b> Handler attacks rim, trailer sprints to top/wing three, corner fills, big rim-runs.</p><p><b>Reads:</b> Finish if help stays home; kick to trailer if help steps up; swing to corner if closeout runs at trailer.</p><p><b>Coaching points:</b> Trailer sprints — no jogging into the shot. Handler reads the help defender&#x27;s feet, delivers on time/on target. Shooter shot-ready on catch.</p><p><b>Live-play finish / standard:</b> Live 3-on-2/4-on-3 finish. Track catch-and-shoot %; only Good shooters take the early trail 3.</p><p><a class="back" href="#ref-index">↑ Back to Key Links</a></p></div>
+        <div class="card ref-card" id="ref-drag"><h2>Drag (Early Ball Screen)</h2><p><b>Transition Quick Hitters</b> · Installed · Value: eFG% · FT Rate% · TOV%</p><p><b>Why:</b> Big screens in transition before defense sets — for Snyder/Chilson actions.</p><p><b>Setup / sequence:</b> Trailing big (Van De Wouw/Chilson) sets drag screen at top; handler uses it going downhill; wings space corners.</p><p><b>Reads:</b> Turn corner if defender trails; pocket pass if big&#x27;s defender steps up; skip if weak side helps. Screener pops (Van De Wouw) or rolls (Chilson).</p><p><b>Coaching points:</b> Screen angle to the sideline, handler shoulder-to-hip. No moving screens — PF/30 cost. Decide in 2 dribbles.</p><p><b>Live-play finish / standard:</b> Live 5-on-5 in transition segment. Standard: paint touch or foul, ≤12 sec total.</p><p><a class="back" href="#ref-index">↑ Back to Key Links</a></p></div>
+        <div class="card ref-card" id="ref-laker"><h2>Laker Cut</h2><p><b>Man Quick Hitters — Read &amp; React</b> · Installed — practice focus · Value: eFG% · OREB/30</p><p><b>Why:</b> Post entry + passer cut: seal, score, or kick — our first half-court look.</p><p><b>Setup / sequence:</b> Wing entry to sealed post (Chilson), passer cuts hard through lane to opposite side, weak side spaces for kick-out.</p><p><b>Reads:</b> Post scores 1-on-1; double → kick to Straub/weak wing; fronted → reverse and re-post; cutter open if her defender helps on post.</p><p><b>Coaching points:</b> Seal early/deep before entry. Passer cuts every time — no standing. Entry pass away from help; post chin it, feel the double, pass out before it sets.</p><p><b>Live-play finish / standard:</b> Live 5-on-5, score in ≤12 sec. Track post touches, fouls drawn, kick-out 3 quality.</p><p><a class="back" href="#ref-index">↑ Back to Key Links</a></p></div>
+        <div class="card ref-card" id="ref-passcut"><h2>Pass &amp; Cut</h2><p><b>Man Quick Hitters — Read &amp; React</b> · Installed — practice focus · Value: TOV% · eFG%</p><p><b>Why:</b> Pressure release and movement base: pass, cut hard, refill — defense never rests.</p><p><b>Setup / sequence:</b> Perimeter pass triggers hard basket cut; spot refilled from behind; flow into Drive &amp; Kick or handoff.</p><p><b>Reads:</b> Cutter open vs overplay; backdoor if defender turns head; refill shooter open if help sinks to cutter.</p><p><b>Coaching points:</b> Cut to score, not to relocate. Pass fake vs denial. Two-second rule: no holding the ball surveying — pass, drive, or shoot.</p><p><b>Live-play finish / standard:</b> Live vs pressure man. Standard: zero stagnant possessions; turnover rate tracked (TOV% is 25% of OFF Score).</p><p><a class="back" href="#ref-index">↑ Back to Key Links</a></p></div>
+        <div class="card ref-card" id="ref-handoff"><h2>Dribble Handoff</h2><p><b>Man Quick Hitters — Read &amp; React</b> · Installed — executed well · Value: eFG% · FT Rate%</p><p><b>Why:</b> Creates downhill drive and pull-up vs chasing/switching defenders.</p><p><b>Setup / sequence:</b> Handler dribbles at wing (Snyder/Santacroce), handoff with screen angle; receiver turns corner; handler rolls/pops as second option.</p><p><b>Reads:</b> Turn corner vs chase; reject vs overplay; keep vs switch mismatch; pitch to corner if help loads.</p><p><b>Coaching points:</b> Handoff is a screen — body between defender and receiver, no moving into contact. Receiver sets up defender first, shoulder tight.</p><p><b>Live-play finish / standard:</b> Live 3-on-3 → 5-on-5. Track paint touches and fouls; illegal-screen fouls count against PF standard.</p><p><a class="back" href="#ref-index">↑ Back to Key Links</a></p></div>
+        <div class="card ref-card" id="ref-horns"><h2>Horns / 1-4 High</h2><p><b>Man Quick Hitters — Scripted Sets</b> · In Coach Plan — install · Value: eFG% · FT Rate%</p><p><b>Why:</b> Immediate ball-screen or post entry for Chilson from a high set.</p><p><b>Setup / sequence:</b> Two bigs at elbows, wings corners. Entry to elbow → handoff/screen, or direct post feed as Chilson seals.</p><p><b>Reads:</b> Elbow catch: face and shoot/drive if sagged; high-low if fronted; corner kick if help collapses.</p><p><b>Coaching points:</b> First action inside 8 sec. Elbow player is a passer first. Corners stay shot-ready, no drifting up.</p><p><b>Live-play finish / standard:</b> Live defense, no free possessions. If covered, second action — total ≤12 sec.</p><p><a class="back" href="#ref-index">↑ Back to Key Links</a></p></div>
+        <div class="card ref-card" id="ref-fist"><h2>Fist / Elbow Actions</h2><p><b>Man Quick Hitters — Scripted Sets</b> · In Coach Plan — install · Value: eFG%</p><p><b>Why:</b> Free Snyder or Straub inside 8 seconds off elbow screening action.</p><p><b>Setup / sequence:</b> Ball reversal to elbow side, screen-the-screener / flare entry for shooter or creator curl.</p><p><b>Reads:</b> Curl to rim vs chase; fade to three vs go-under; slip vs switch.</p><p><b>Coaching points:</b> Set up the screen, change speed, shoulder to screener&#x27;s hip. Passer delivers on the curl, not after it.</p><p><b>Live-play finish / standard:</b> Live 5-on-5 with visible clock. Track shot quality, not just makes.</p><p><a class="back" href="#ref-index">↑ Back to Key Links</a></p></div>
+        <div class="card ref-card" id="ref-spain"><h2>Spain / Flare Actions</h2><p><b>Man Quick Hitters — Scripted Sets</b> · In Coach Plan — confirm before game use · Value: eFG%</p><p><b>Why:</b> Back-screen the ball-screen defender to free roller/shooter. NOTE: Pin/Skip Flare is NOT installed yet — Spain/flare here is a Coach Plan set, confirm install status before calling in a game.</p><p><b>Setup / sequence:</b> Ball screen, third player back-screens screener&#x27;s defender, then pops to three.</p><p><b>Reads:</b> Roller open if back-screen lands; pop three if defense switches; handler pull-up if both drop.</p><p><b>Coaching points:</b> Timing is everything — back-screen as handler turns corner. Legal screen position; no blind moving contact.</p><p><b>Live-play finish / standard:</b> Walkthrough → guided → live. Only call in games once execution ≥80% in practice.</p><p><a class="back" href="#ref-index">↑ Back to Key Links</a></p></div>
+        <div class="card ref-card" id="ref-highpost"><h2>1-3-1 High-Post Flash</h2><p><b>Zone Offense vs 2-3</b> · Installed · Value: eFG% · TOV%</p><p><b>Why:</b> Primary zone answer: odd front vs even front, decision maker at the nail of their zone.</p><p><b>Setup / sequence:</b> 1 splits top guards, wings in gaps at FT-line extended, 4 flashes to FT line, 5 baseline runner short-corner to short-corner. Wing entry → flash → catch and face.</p><p><b>Reads:</b> Reads in order: (1) shoot 15-footer if no step-up; (2) high-low to short corner if middle rises; (3) kick weak wing if top collapses.</p><p><b>Coaching points:</b> Flash hard on the pass, catch facing. Wings hold gaps — drifting kills seams. Good shot ≤10 sec.</p><p><b>Live-play finish / standard:</b> 5-on-0 → guided → live 5-on-5. Track execution % and shot quality per flash touch.</p><p><a class="back" href="#ref-index">↑ Back to Key Links</a></p></div>
+        <div class="card ref-card" id="ref-shortcorner"><h2>Short-Corner Occupation + High-Low</h2><p><b>Zone Offense vs 2-3</b> · Installed · Value: eFG% · OREB/30</p><p><b>Why:</b> Baseline runner lives behind the back line where zone can&#x27;t see her.</p><p><b>Setup / sequence:</b> 5 runs short-corner to short-corner on ball reversal; high post looks high-low; wing entry looks baseline first.</p><p><b>Reads:</b> Catch in short corner: finish if middle stays home; dump to block if middle steps; kick corner/wing if wing defender sinks.</p><p><b>Coaching points:</b> Arrive on the pass, not before — late arrival beats the shift. Seal the back-line defender on your back.</p><p><b>Live-play finish / standard:</b> Live in 1-3-1 segment. Crash from short corner = OREB/30 source; two guards back for balance.</p><p><a class="back" href="#ref-index">↑ Back to Key Links</a></p></div>
+        <div class="card ref-card" id="ref-swingskip"><h2>Swing + Skip Over the Shift</h2><p><b>Zone Offense vs 2-3</b> · Installed · Value: eFG%</p><p><b>Why:</b> Move ball faster than zone shifts; skip punishes overload.</p><p><b>Setup / sequence:</b> Quick reversals top-to-wing, skip to weak wing/corner before back line rotates.</p><p><b>Reads:</b> Catch-and-shoot if closeout late; drive closeout if it flies; re-swing if covered — never force into set zone.</p><p><b>Coaching points:</b> Passes on a line, shot-ready catches. Skip only when receiver is open on the catch — a slow skip is a turnover (TOV%).</p><p><b>Live-play finish / standard:</b> Live vs shifting 2-3. Track skip-pass turnovers separately; zero is the standard.</p><p><a class="back" href="#ref-index">↑ Back to Key Links</a></p></div>
+        <div class="card ref-card" id="ref-gapdrive"><h2>Gap Drive</h2><p><b>Zone Offense vs 2-3</b> · Installed · Value: FT Rate% · eFG%</p><p><b>Why:</b> Two dribbles into the seam forces two defenders on the ball.</p><p><b>Setup / sequence:</b> Wing/top drives the gap between zone defenders, stops under control in the seam.</p><p><b>Reads:</b> Pitch to wing/corner if both step; drop to short corner if middle helps; pull-up/floater if neither commits; draw foul on reach.</p><p><b>Coaching points:</b> Drive to pass first. Jump-stop, chin ball, no charging into set middle. Fouls drawn feed FT Rate% (15% of OFF).</p><p><b>Live-play finish / standard:</b> Live 5-on-5 zone segment. Track paint touches + FTA generated.</p><p><a class="back" href="#ref-index">↑ Back to Key Links</a></p></div>
+        <div class="card ref-card" id="ref-overload"><h2>Overload + Reverse</h2><p><b>Zone Offense vs 2-3</b> · Installed · Value: eFG% · OREB/30</p><p><b>Why:</b> Load one side, reverse against the shift; crash the weak side.</p><p><b>Setup / sequence:</b> Four players ball side, quick reverse through top to weak wing/corner; weak-side crashers attack long rebounds.</p><p><b>Reads:</b> Weak corner three, short-corner dive, or offensive rebound vs turned heads.</p><p><b>Coaching points:</b> Reverse in one pass if possible. Crashers go on the shot, not after. Two back — no run-outs the other way.</p><p><b>Live-play finish / standard:</b> Live finish. Standard: extra possession or clean look, ≤10 sec.</p><p><a class="back" href="#ref-index">↑ Back to Key Links</a></p></div>
+        <div class="card ref-card" id="ref-zonescreen"><h2>Screen the Zone (Top / Back Line)</h2><p><b>Zone Offense vs 2-3</b> · Installed · Value: eFG%</p><p><b>Why:</b> Ball-screen actions distort the top; back-line screens free the short corner.</p><p><b>Setup / sequence:</b> Screen top guard for handler penetration, or screen middle/back-line defender for baseline runner.</p><p><b>Reads:</b> Handler turns corner into seam; screener slips to high post; short-corner freed behind screen.</p><p><b>Coaching points:</b> Legal, stationary screens — PF/30 discipline. Screen the defender who must move farthest.</p><p><b>Live-play finish / standard:</b> Guided → live. Track fouls on screens; one illegal screen ends the segment rep.</p><p><a class="back" href="#ref-index">↑ Back to Key Links</a></p></div>
+        <div class="card ref-card" id="ref-stackzipper"><h2>Stack / Zipper Entries</h2><p><b>Zone Offense vs 2-3</b> · In Coach Plan — install · Value: eFG%</p><p><b>Why:</b> Free a shooter (Straub) entering the zone offense already moving.</p><p><b>Setup / sequence:</b> Stack at lane line, zipper cut to top/wing for catch in gap; flow straight into 1-3-1 spots.</p><p><b>Reads:</b> Catch-and-shoot vs late closeout; drive gap if defender flies; high-post flash behind the entry.</p><p><b>Coaching points:</b> Cutter changes speed, screener legal. Entry pass on time — late entry lets zone set.</p><p><b>Live-play finish / standard:</b> Walkthrough → live. Only a game call once timing is automatic.</p><p><a class="back" href="#ref-index">↑ Back to Key Links</a></p></div>
+        <div class="card ref-card" id="ref-pinnskip"><h2>Pin-and-Skip</h2><p><b>Zone Offense vs 2-3</b> · NOT installed yet · Value: eFG%</p><p><b>Why:</b> Screen the back of the zone, skip to freed shooter. Flagged: not installed (Dec 18) — simple version only if matchup truly needs it; post kick-outs/drive-and-skip already create the weak-side look.</p><p><b>Setup / sequence:</b> Weak-side pin screen on back-line defender, skip pass over the top to shooter in corner/wing.</p><p><b>Reads:</b> Shooter three if pin lands; screener dive if defense switches out.</p><p><b>Coaching points:</b> Do not install mid-week for one opponent unless walked through pregame. Skip-pass turnover risk is the cost.</p><p><b>Live-play finish / standard:</b> Optional simple version only, walked through first. Default: use Overload + Reverse instead.</p><p><a class="back" href="#ref-index">↑ Back to Key Links</a></p></div>
+        <div class="card ref-card" id="ref-shell"><h2>2-3 Shell Slides + Recovery Sprints</h2><p><b>Defense — 2-3 Zone + Man</b> · Installed · Value: DREB/30 · STL/30 · PF/30</p><p><b>Why:</b> Zone footwork, gaps, closeouts — then sprint conversion.</p><p><b>Setup / sequence:</b> 5 in 2-3 alignment; coach moves ball perimeter/short corners; 8-10 sec slide segments, whistle = full-court sprint and reset. 6-8 segments.</p><p><b>Reads:</b> Ball wing: strong top ball, weak top high post, strong wing short corner, weak wing paint, X5 ball-side block. Ball corner: wing closes hard, X5 stays block, strong top drops behind.</p><p><b>Coaching points:</b> X1/X2 at FT-line extended, pinch/contain at the nail, fight over ball screens near 3pt line — never go under. Move on flight of pass. Close out short, high hand. Help from nail, never off shooter. X5 owns paint, never leaves it unprotected.</p><p><b>Live-play finish / standard:</b> Live finish: 5-on-5, force contested shot/TO inside 12 sec, convert stop to transition. Track stops, TO forced, DREB%.</p><p><a class="back" href="#ref-index">↑ Back to Key Links</a></p></div>
+        <div class="card ref-card" id="ref-highpostd"><h2>High-Post Entry Defense</h2><p><b>Defense — 2-3 Zone + Man</b> · Installed · Value: PF/30 · BLK/30</p><p><b>Why:</b> Biggest zone vulnerability — contest immediately without collapsing.</p><p><b>Setup / sequence:</b> Shell reps with entry to FT line; X5 contests, tops stunt and recover to shooters.</p><p><b>Reads:</b> Stunt and recover on catch; pinch only on cutters to rim; whoever is on ball contains and defends it.</p><p><b>Coaching points:</b> No pinch/collapse on the catch — that frees shooters. Contest vertical, no reaching (PF/30). Weak wing sinks to paint, recovers on kick.</p><p><b>Live-play finish / standard:</b> Live 5-on-5 with high-post emphasis. Standard: contested 15-footer or kick-out under pressure, no layups, no fouls.</p><p><a class="back" href="#ref-index">↑ Back to Key Links</a></p></div>
+        <div class="card ref-card" id="ref-manhelp"><h2>Man Defense — MIG Help + Peel Switch</h2><p><b>Defense — 2-3 Zone + Man</b> · Installed · Value: STL/30 · PF/30 · DREB/30</p><p><b>Why:</b> Man backup: deny one pass away, X5 near paint, last line is MIG.</p><p><b>Setup / sequence:</b> 5-on-5 man shell: gap help, nail containment, MIG (Most Important Girl) as last line of help — not the nail.</p><p><b>Reads:</b> Beat off dribble → peel switch / matchup scramble, recover to nearest, box out on shot.</p><p><b>Coaching points:</b> Fight over screens near 3pt line. Help early, recover under control, contest without fouling. Finish possession: DREB/30 is 40% of DEF Score.</p><p><b>Live-play finish / standard:</b> Live segments inside Practice 2. Track stops without fouls; every stop converts to outlet.</p><p><a class="back" href="#ref-index">↑ Back to Key Links</a></p></div>
+        <div class="card ref-card" id="ref-pressure"><h2>Full-Court Pressure + Conversion</h2><p><b>Defense — 2-3 Zone + Man</b> · CONFLICT — not installed as press · Value: STL/30 · TOV% (theirs)</p><p><b>Why:</b> Coach Plan segment, but scheme is half-court 2-3/man only and 2-2-1 press is NOT installed. Use only as conversion/conditioning reps, no press keys in games until J installs it.</p><p><b>Setup / sequence:</b> Pressure into half-court 2-3/man; offense breaks and scores ≤12 sec; reward clean outlets.</p><p><b>Reads:</b> Trap only sideline/corner, short bursts, two trap/three rotate, X5 protects paint (notecards) — if/when installed.</p><p><b>Coaching points:</b> Do not present as installed defense. Conditioning value only until J says otherwise.</p><p><b>Live-play finish / standard:</b> Conversion reps: stop → outlet → score ≤12 sec. Track clean outlets both ways.</p><p><a class="back" href="#ref-index">↑ Back to Key Links</a></p></div>
+        <div class="card ref-card" id="ref-creators"><h2>Decision-Speed Transition Finishing (Creators)</h2><p><b>Individual / Small Group</b> · Installed · Value: eFG% · TOV% · FT Rate%</p><p><b>Why:</b> Snyder/Santacroce: read help, choose rim/pull-up/kick under 8 seconds.</p><p><b>Setup / sequence:</b> Full-court push, early pitch/pull-up/kick; live 1-on-1 and 2-on-2 finishing with contact. 30-45 sec segments, 15 sec rest.</p><p><b>Reads:</b> Rim if help late; pull-up if help set early; kick if help commits; foul drawn if defender reaches.</p><p><b>Coaching points:</b> Decision before the paint. Two-foot finishes through contact. Track decision quality, not just makes.</p><p><b>Live-play finish / standard:</b> Live finish every rep vs defender. Conditioning embedded — no separate running on top.</p><p><a class="back" href="#ref-index">↑ Back to Key Links</a></p></div>
+        <div class="card ref-card" id="ref-bigs"><h2>Early Rim Runs + Contact Finishing (Bigs)</h2><p><b>Individual / Small Group</b> · Installed · Value: OREB/30 · DREB/30 · BLK/30</p><p><b>Why:</b> Chilson/Van De Wouw/Laird: seal, finish, rebound, outlet under fatigue.</p><p><b>Setup / sequence:</b> Early rim runs 7-10 sec window, post seals, short-clock moves, put-backs vs contact; defensive rebound + immediate outlet; 2-3 slides + contests.</p><p><b>Reads:</b> Seal score, kick vs double, put-back vs box-out; outlet to handler in stride after every board.</p><p><b>Coaching points:</b> Physicality and second effort. 8-10 sec max bursts: sprint → box-out → finish → sprint back. Call &#x27;Rebound!&#x27; — weak wing crashes long, tops rebound FT line/high arc.</p><p><b>Live-play finish / standard:</b> Live 2-on-2/3-on-3 finish. Track OREB, DREB, outlet quality under fatigue.</p><p><a class="back" href="#ref-index">↑ Back to Key Links</a></p></div>
+        </div>
+      </section>
+      <footer>Coaches Corner &bull; Coach Plan 2026-27 &bull; Sundays always off</footer>
+    </div>
+    <script>
+      (function () {
+        "use strict";
+        var FLOW_VALIDATE = "https://default7f4bc07bd9b543c4a1d6bce6601879.73.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/13/workflows/086070073ddd42b29ab379c7f1e7996a/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=lrm-HdZR7tjHqhoMjfrO8qoqRdF2XxuScVhjVQoEsGI";
+        var SESSION_KEY = "gyrene_session_v1";
+        var RECOVERY_KEY = "gyrene_coaches_recovery_v1";
+        var pin = "", session = null;
+        function $(id) { return document.getElementById(id); }
+        function show(el) { el.classList.remove("hidden"); }
+        function hide(el) { el.classList.add("hidden"); }
+        function isCoach(s) { return !!s && /coach/i.test(s.role || ""); }
+        function loadSession() {
+          try {
+            var s = JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
+            if (s && s.expiresAt > Date.now()) return s;
+          } catch (e) {}
+          return null;
+        }
+        function saveSession(s) { try { localStorage.setItem(SESSION_KEY, JSON.stringify(s)); } catch (e) {} }
+        function clearSession() { try { localStorage.removeItem(SESSION_KEY); } catch (e) {} }
+        function renderPin() {
+          for (var i = 0; i < 4; i++) $("dot" + i).classList.toggle("filled", i < pin.length);
+          $("signInBtn").disabled = pin.length !== 4;
+        }
+        function setKeypadEnabled(on) {
+          var keys = document.querySelectorAll("#keypad .key");
+          for (var i = 0; i < keys.length; i++) keys[i].disabled = !on;
+        }
+        function showSignin(msg) {
+          hide($("coachView")); hide($("sessionBar")); show($("signinView"));
+          if (msg) { var e = $("signinError"); e.textContent = msg; show(e); }
+        }
+        function showCoach() {
+          hide($("signinView")); show($("coachView")); show($("sessionBar"));
+          $("sessionWho").textContent = session.name || "Coach";
+          $("sessionUntil").textContent = "Signed in until " + new Date(session.expiresAt).toLocaleDateString();
+        }
+        function postJson(url, body) {
+          return fetch(url, { method: "POST", headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(body) }).then(function (r) { return r.json(); });
+        }
+        function doSignIn() {
+          if (pin.length !== 4) return;
+          hide($("signinError")); show($("signinLoading"));
+          $("signInBtn").disabled = true; setKeypadEnabled(false);
+          postJson(FLOW_VALIDATE, { passcode: pin }).then(function (data) {
+            hide($("signinLoading")); setKeypadEnabled(true);
+            if (data && data.found && /coach/i.test(data.role || "")) {
+              session = { name: data.name || "", jersey: data.jersey != null ? String(data.jersey) : "",
+                role: data.role || "", expiresAt: Date.now() + 30 * 24 * 60 * 60 * 1000 };
+              saveSession(session); pin = ""; renderPin(); showCoach();
+            } else if (data && data.found) {
+              pin = ""; renderPin();
+              showSignin("Coaches Corner is for coaches only. Player tools are in Check-In, Film Study, and Scorecard above.");
+            } else {
+              pin = ""; renderPin();
+              showSignin("That passcode wasn't recognized. Check the 4 digits and try again.");
+            }
+          }).catch(function () {
+            hide($("signinLoading")); setKeypadEnabled(true); renderPin();
+            showSignin("Couldn't reach the sign-in system. Check your connection and try again.");
+          });
+        }
+        document.querySelectorAll("#keypad .key[data-digit]").forEach(function (k) {
+          k.addEventListener("click", function () { if (pin.length < 4) { pin += k.dataset.digit; renderPin(); } });
+        });
+        $("keyClear").addEventListener("click", function () { pin = ""; renderPin(); });
+        $("keyBack").addEventListener("click", function () { pin = pin.slice(0, -1); renderPin(); });
+        $("signInBtn").addEventListener("click", doSignIn);
+        $("signOutBtn").addEventListener("click", function () {
+          clearSession(); session = null; pin = ""; renderPin(); showSignin();
+        });
+        document.querySelectorAll(".cc-nav button").forEach(function (b) {
+          b.addEventListener("click", function () {
+            document.querySelectorAll(".cc-nav button").forEach(function (x) { x.classList.remove("active"); });
+            document.querySelectorAll(".cc-section").forEach(function (x) { x.classList.remove("active"); });
+            b.classList.add("active"); $("sec-" + b.dataset.sec).classList.add("active");
+            window.scrollTo(0, 0);
+          });
+        });
+        var recoveryItems = [
+          "SUNDAYS ARE ALWAYS OFF — no practice, no workouts, no formal basketball activity",
+          "No high-intensity / full-contact practice within 24 hours of tip-off",
+          "8–10 hours sleep target every night, especially around travel",
+          "High-minute players get stricter Game-1 and Game+1 load reduction",
+          "Post-session: cool-down, rehydrate, refuel (carb + protein), mobility",
+          "Optional cold therapy or compression; protect sleep that night"
+        ];
+        var saved = {};
+        try { saved = JSON.parse(localStorage.getItem(RECOVERY_KEY) || "{}"); } catch (e) {}
+        var list = $("recoveryList");
+        recoveryItems.forEach(function (item, i) {
+          var label = document.createElement("label"); label.className = "cc-check";
+          var box = document.createElement("input"); box.type = "checkbox"; box.checked = !!saved[i];
+          box.addEventListener("change", function () {
+            saved[i] = box.checked;
+            try { localStorage.setItem(RECOVERY_KEY, JSON.stringify(saved)); } catch (e) {}
+          });
+          var span = document.createElement("span"); span.textContent = item;
+          label.appendChild(box); label.appendChild(span); list.appendChild(label);
+        });
+        session = loadSession();
+        if (isCoach(session)) showCoach();
+        else if (session) showSignin("Coaches Corner is for coaches only. Sign out above to switch accounts, or use Check-In, Film Study, and Scorecard.");
+        else showSignin();
+        renderPin();
+      })();
+    </script>
+  <script>
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", function () {
+          navigator.serviceWorker.register("sw.js").catch(function () {});
+        });
+      }
+    </script>
+  </body>
+</html>
