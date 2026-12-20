@@ -736,7 +736,7 @@
             <h2>Check-In Summary</h2>
             <p class="muted">Percentages are shown <b>separately</b> for each question, out of days submitted: <b>Check-In status</b> Green % · Yellow % · Red %; <b>SW</b> Yes % · No %; <b>DW</b> Yes % · No %.</p>
             <div class="sum-pass" id="sumPassWrap">
-              <label style="display:block;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#2e7d0e;margin-top:12px;">Coach passcode (once per visit)
+              <label style="display:block;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#2e7d0e;margin-top:12px;">Coach passcode (one last time — then remembered)
                 <input id="sumPass" type="password" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="off">
               </label>
             </div>
@@ -915,7 +915,7 @@
             if (data && data.found && /coach/i.test(data.role || "")) {
               session = { name: data.name || "", jersey: data.jersey != null ? String(data.jersey) : "",
                 role: data.role || "", expiresAt: Date.now() + 30 * 24 * 60 * 60 * 1000 };
-              saveSession(session); pin = ""; renderPin(); showCoach();
+              saveSession(session); try { localStorage.setItem("coaches_corner_pass_v1", JSON.stringify({code:pin, expiresAt:session.expiresAt})); } catch(e){} pin = ""; renderPin(); showCoach();
             } else if (data && data.found) {
               pin = ""; renderPin();
               showSignin("Coaches Corner is for coaches only. Player tools are in Check-In, Film Study, and Scorecard above.");
@@ -935,7 +935,7 @@
         $("keyBack").addEventListener("click", function () { pin = pin.slice(0, -1); renderPin(); });
         $("signInBtn").addEventListener("click", doSignIn);
         $("signOutBtn").addEventListener("click", function () {
-          clearSession(); session = null; pin = ""; renderPin(); showSignin();
+          clearSession(); try { localStorage.removeItem("coaches_corner_pass_v1"); } catch(e){} session = null; pin = ""; renderPin(); showSignin();
         });
         var currentSec = "today", returnSec = "today";
         var SEC_LABELS = { today:"Calendar", dec21:"Dec 21", "return":"Return", practice:"Practices",
@@ -1117,6 +1117,7 @@
           [11,"Elena Snyder"],[14,"Francesca Santacroce"],[15,"Parker Straub"],[21,"Ashley Chilson"],
           [22,"Claire Brugger"],[25,"Talia Pellegrini"],[31,"Madelyn Laird"]];
         var sumPasscode = "", sumRows = null;
+        try { var _sp = JSON.parse(localStorage.getItem("coaches_corner_pass_v1") || "null"); if (_sp && _sp.expiresAt > Date.now() && /^\d{4}$/.test(_sp.code||"")) { sumPasscode = _sp.code; document.getElementById("sumPassWrap").style.display = "none"; } } catch(e){}
         function dateStr(d) {
           return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
         }
@@ -1260,7 +1261,7 @@
                 return;
               }
               if (i < dates.length) { batch(); return; }
-              sumPasscode = code; $("sumPass").value = "";
+              sumPasscode = code; $("sumPass").value = ""; try { localStorage.setItem("coaches_corner_pass_v1", JSON.stringify({code:code, expiresAt:(session&&session.expiresAt)||(Date.now()+30*24*60*60*1000)})); } catch(e){}
               $("sumPassWrap").style.display = "none";
               sumRows = all;
               $("sumLoad").disabled = false;
