@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#0a1e3f" />
+    <meta name="theme-color" content="#4cbb17" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Coaches Corner" />
@@ -383,6 +383,44 @@
       @media (prefers-color-scheme: dark){ .score-good{color:#7ee787;} .score-improve{color:#f6d365;} .score-bad{color:#ff8a8a;} }
       @media (max-width:420px){ .cc-controls{grid-template-columns:1fr 1fr;} .cc-table{font-size:13.5px;} }
 
+      /* Coaches Corner identity: Kelly Green background, Gyrene Blue accent */
+      :root { --bg:#4cbb17; --card:#0a1e3f; --ink:#ffffff; --muted:#cdd7ee; --line:#2c4a7c;
+        --shadow:0 2px 10px rgba(6,40,4,.35); }
+      body { background:linear-gradient(180deg,#57c91f 0%,#4cbb17 220px,#45ad14 100%); min-height:100vh; }
+      .masthead { background:linear-gradient(160deg,#0a1e3f 0%,#12295a 100%); border-bottom:4px solid #ffffff; }
+      .masthead .school { color:#a9e68d; }
+      .hub-nav { background:#0a1e3f; border-color:#0a1e3f; }
+      .hub-nav a { color:#ffffff; }
+      .hub-nav a.active { background:#ffffff; color:#0a1e3f; }
+      .sessionbar, .card { background:#0a1e3f; color:#ffffff; border-color:#0a1e3f; }
+      .cc-controls { background:transparent; grid-template-columns:1fr; }
+      .cc-controls label { color:#0a1e3f; }
+      .cc-controls select { background:#0a1e3f; color:#ffffff; border-color:#0a1e3f; }
+      .cc-secnav { display:flex; gap:6px; overflow-x:auto; padding:2px 0 8px; scrollbar-width:none; }
+      .cc-secnav::-webkit-scrollbar { display:none; }
+      .cc-secnav button { flex:0 0 auto; padding:9px 14px; border-radius:999px; border:2px solid #0a1e3f;
+        background:transparent; color:#0a1e3f; font-weight:800; font-size:13.5px; }
+      .cc-secnav button.active { background:#0a1e3f; color:#ffffff; }
+      .cc-cues span { background:#0a1e3f; border-color:#0a1e3f; color:#ffffff; }
+      .btn-primary, #signInBtn, #submitBtn, .sum-load, .note-add { background:#ffffff; color:#0a1e3f; }
+      .btn-signout { border-color:#ffffff; color:#ffffff; }
+      .note-form select, .note-form input, .note-form textarea,
+      .sum-tools input, .sum-sort select, .sum-pass input, .ref-picker select {
+        background:#12295a; color:#ffffff; border-color:#2c4a7c; color-scheme:dark; }
+      .note-form label, .sum-tools label, .sum-sort label, .ref-picker label { color:#a9e68d; }
+      .notes-tools button, .notes-tools a, .back-btn { border-color:#ffffff; color:#ffffff; }
+      .ag-tabs button { border-color:#ffffff; color:#ffffff; }
+      .ag-tabs button.active { background:#ffffff; color:#0a1e3f; }
+      .ref-links a { background:#12295a; color:#ffffff; border-color:#ffffff; }
+      .rank-num { background:#ffffff; color:#0a1e3f; }
+      .pct-line { flex:1 1 100%; display:flex; flex-wrap:wrap; gap:6px 14px; align-items:baseline;
+        border:1.5px solid var(--line); border-radius:10px; padding:7px 11px; font-size:13.5px; font-weight:800; }
+      .pct-lab { color:var(--muted); font-size:11px; letter-spacing:.08em; text-transform:uppercase; min-width:96px; }
+      .pct-green { color:#7ee787; } .pct-yellow { color:#f6d365; } .pct-red { color:#ff8a8a; }
+      .score-good { color:#7ee787; } .score-improve { color:#f6d365; } .score-bad { color:#ff8a8a; }
+      .cc-table th { color:#a9e68d; }
+      footer { color:#0a1e3f; font-weight:700; }
+
 </style>
   </head>
   <body>
@@ -396,7 +434,7 @@
         <a href="https://jelaniakil21.github.io/ladygyrene/" id="checkinSwitch">Check-In</a>
         <a href="https://jelaniakil21.github.io/ladygyrene/film-study/" id="filmStudySwitch">Film Study</a>
         <a href="https://jelaniakil21.github.io/ladygyrene/scorecard/" id="scorecardSwitch">Scorecard</a>
-        <a class="active" href="./" aria-current="page">Coaches Corner</a>
+        <a href="./" id="coachesSwitch">Coaches Corner</a>
       </nav>
       <div id="sessionBar" class="sessionbar hidden">
         <div><div class="who" id="sessionWho"></div><div class="until" id="sessionUntil"></div></div>
@@ -433,22 +471,7 @@
       </section>
 
       <section id="coachView" class="hidden">
-        <div class="cc-controls">
-          <label>Go to
-            <select id="sectionSelect" aria-label="Coaches Corner section">
-              <option value="today">Calendar</option>
-              <option value="dec21">Mon Dec 21 — Activation</option>
-              <option value="return">Dec 31–Jan 2 — Return</option>
-              <option value="practice">Practices 1 &amp; 2</option>
-              <option value="zone">Zone — Offense &amp; Defense</option>
-              <option value="workouts">Workouts by Need / Role</option>
-              <option value="recovery">Recovery</option>
-              <option value="reference">Reference — Drills &amp; Quick Hitters</option>
-              <option value="notes">Film Study Notes — by Player</option>
-              <option value="summary">Check-In Summary — Rankings</option>
-              <option value="rankings">Scorecard Rankings — AG</option>
-            </select>
-          </label>
+        <div class="cc-controls" id="ccControls">
           <label>Date
             <select id="dateSelect" aria-label="Calendar date">
               <option value="">Pick a date…</option>
@@ -466,7 +489,17 @@
             </select>
           </label>
         </div>
-        <div class="cc-cues"><span>7–12 sec</span><span>Talk every rep</span><span>Finish through contact</span><span>Live finish</span><span>Sundays off</span></div>
+        <div class="cc-secnav" id="ccSecNav" aria-label="Coaches Corner sections">
+          <button type="button" data-sec="today" class="active">Calendar</button>
+          <button type="button" data-sec="dec21">Dec 21</button>
+          <button type="button" data-sec="return">Return</button>
+          <button type="button" data-sec="practice">Practices</button>
+          <button type="button" data-sec="zone">Zone</button>
+          <button type="button" data-sec="workouts">Workouts</button>
+          <button type="button" data-sec="recovery">Recovery</button>
+          <button type="button" data-sec="reference">Reference</button>
+        </div>
+        <div class="cc-cues" id="ccCues"><span>7–12 sec</span><span>Talk every rep</span><span>Finish through contact</span><span>Live finish</span><span>Sundays off</span></div>
 
         <div class="cc-section active" id="sec-today">
           <div class="card"><h2>Script calendar</h2>
@@ -492,14 +525,6 @@
         <div class="cc-section" id="sec-dec21">
           <div class="card"><h2>Dec 21 — Activation + Florida National prep</h2>
             <p class="muted">55 minutes &bull; Game-1 &bull; No high-intensity, no full contact</p>
-            <div class="cc-keys">
-              <div class="cc-key"><div class="num">15+</div><div class="lab">Offensive rebounds</div></div>
-              <div class="cc-key"><div class="num">≤16</div><div class="lab">Ave Maria turnovers</div></div>
-              <div class="cc-key"><div class="num">20+</div><div class="lab">Turnovers forced</div></div>
-              <div class="cc-key"><div class="num">≤5</div><div class="lab">Florida National threes made</div></div>
-              <div class="cc-key"><div class="num">18+</div><div class="lab">Free throw attempts</div></div>
-              <div class="cc-key"><div class="num">≤8</div><div class="lab">#10 De Gracia points</div></div>
-            </div>
             <table class="cc-table"><tr><td><strong>0:00–0:05</strong></td><td>Readiness + keys</td><td>Sleep/soreness check. Decisions at full speed, bodies at activation speed.</td></tr>
 <tr><td><strong>0:05–0:13</strong></td><td>Dynamic activation</td><td>Weave at 70–80%, talk on every pass, get-back in stance. No punishment sprints.</td></tr>
 <tr><td><strong>0:13–0:21</strong></td><td>Transition (5-on-0)</td><td>Outlet Snyder/Santacroce. <a class="ref-jump" data-ref="ref-pushpitch" href="#ref-pushpitch">Push-Pitch</a>, <a class="ref-jump" data-ref="ref-trail3" href="#ref-trail3">Trail 3</a>, <a class="ref-jump" data-ref="ref-drag" href="#ref-drag">Drag</a> — 7–12 sec each. OREB assignments every rep.</td></tr>
@@ -646,7 +671,7 @@
         <div class="cc-section" id="sec-summary">
           <div class="card">
             <h2>Check-In Summary</h2>
-            <p class="muted">Total submissions by player. <b>Ultimate Avg</b> = average of Mood Avg (Green 100 · Yellow 50 · Red 0), SW %, and DW %. Percentages: <span class="pct-green"><b>green 80%+</b></span> · <span class="pct-yellow"><b>yellow 50–79%</b></span> · <span class="pct-red"><b>red under 50%</b></span>.</p>
+            <p class="muted">Percentages are shown <b>separately</b> for each question, out of days submitted: <b>Check-In status</b> Green % · Yellow % · Red %; <b>SW</b> Yes % · No %; <b>DW</b> Yes % · No %. <b>Ultimate Avg</b> = average of Mood Avg (Green 100 · Yellow 50 · Red 0), SW Yes %, and DW Yes %.</p>
             <div class="sum-pass" id="sumPassWrap">
               <label style="display:block;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--kelly-soft);margin-top:12px;">Coach passcode (once per visit)
                 <input id="sumPass" type="password" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="off">
@@ -851,12 +876,38 @@
           clearSession(); session = null; pin = ""; renderPin(); showSignin();
         });
         var currentSec = "today", returnSec = "today";
+        var SEC_LABELS = { today:"Calendar", dec21:"Dec 21", "return":"Return", practice:"Practices",
+          zone:"Zone", workouts:"Workouts", recovery:"Recovery", reference:"Reference" };
         function showSection(sec) {
           currentSec = sec;
           document.querySelectorAll(".cc-section").forEach(function (x) { x.classList.remove("active"); });
           $("sec-" + sec).classList.add("active");
-          $("sectionSelect").value = sec;
+          var sw = sec === "summary" ? "checkinSwitch" : sec === "notes" ? "filmStudySwitch"
+                 : sec === "rankings" ? "scorecardSwitch" : "coachesSwitch";
+          ["checkinSwitch","filmStudySwitch","scorecardSwitch","coachesSwitch"].forEach(function (id) {
+            $(id).classList.toggle("active", id === sw);
+            if (id === sw) $(id).setAttribute("aria-current","page"); else $(id).removeAttribute("aria-current");
+          });
+          var coachHome = ["summary","notes","rankings"].indexOf(sec) === -1;
+          $("ccControls").style.display = coachHome ? "" : "none";
+          $("ccSecNav").style.display = coachHome ? "" : "none";
+          $("ccCues").style.display = coachHome ? "" : "none";
+          document.querySelectorAll("#ccSecNav button").forEach(function (b) {
+            b.classList.toggle("active", b.dataset.sec === sec);
+          });
         }
+        document.querySelectorAll("#ccSecNav button").forEach(function (b) {
+          b.addEventListener("click", function () {
+            showSection(b.dataset.sec);
+            if (b.dataset.sec === "reference") showRefIndex();
+            window.scrollTo(0, 0);
+          });
+        });
+        $("coachesSwitch").addEventListener("click", function (e) {
+          if (!$("coachView").classList.contains("hidden")) {
+            e.preventDefault(); showSection("today"); window.scrollTo(0, 0);
+          }
+        });
         function openRef(id) {
           if (currentSec !== "reference") returnSec = currentSec;
           showSection("reference");
@@ -864,7 +915,7 @@
           $("ref-index").style.display = "none";
           $("refSelect").value = id;
           var back = $("refBack");
-          back.textContent = "\u2190 Back to " + $("sectionSelect").options[[].findIndex.call($("sectionSelect").options, function(o){return o.value===returnSec;})].textContent;
+          back.textContent = "\u2190 Back to " + (SEC_LABELS[returnSec] || "Calendar");
           back.classList.add("show");
           window.scrollTo(0, 0);
         }
@@ -874,11 +925,6 @@
           $("refSelect").value = "";
           $("refBack").classList.remove("show");
         }
-        $("sectionSelect").addEventListener("change", function () {
-          showSection(this.value);
-          if (this.value === "reference") showRefIndex();
-          window.scrollTo(0, 0);
-        });
         $("dateSelect").addEventListener("change", function () {
           if (!this.value) return;
           var bits = this.value.split("|");
@@ -1067,9 +1113,10 @@
           var tg=0,ty=0,tr=0,tsw=0,tdw=0;
           players.forEach(function(p){ tg+=p.g; ty+=p.y; tr+=p.r; tsw+=p.sw; tdw+=p.dw; });
           var T = $("sumTotals"); T.classList.remove("hidden"); T.innerHTML = "";
-          [[total,"Total submissions"],[pctText(total?tg/total*100:null),"Green days"],
-           [pctText(total?ty/total*100:null),"Yellow days"],[pctText(total?tr/total*100:null),"Red days"],
-           [pctText(total?tsw/total*100:null),"SW Yes"],[pctText(total?tdw/total*100:null),"DW Yes"]
+          [[total,"Total submissions"],
+           [pctText(total?tg/total*100:null),"Status Green"],[pctText(total?ty/total*100:null),"Status Yellow"],[pctText(total?tr/total*100:null),"Status Red"],
+           [pctText(total?tsw/total*100:null),"SW Yes"],[pctText(total?(total-tsw)/total*100:null),"SW No"],
+           [pctText(total?tdw/total*100:null),"DW Yes"],[pctText(total?(total-tdw)/total*100:null),"DW No"]
           ].forEach(function (pair) {
             var d=document.createElement("div");
             var b=document.createElement("b"); b.textContent=pair[0];
@@ -1097,12 +1144,27 @@
               if (dot) { var d=document.createElement("span"); d.className="dot "+dot; c.appendChild(d); }
               c.appendChild(document.createTextNode(label)); return c;
             }
-            chips.appendChild(chip("g","g","G " + p.g + " \u00b7 " + pctText(p.gPct)));
-            chips.appendChild(chip("y","y","Y " + p.y + " \u00b7 " + pctText(p.yPct)));
-            chips.appendChild(chip("r","r","R " + p.r + " \u00b7 " + pctText(p.rPct)));
-            var swc = chip("", null, "SW " + pctText(p.swPct)); swc.classList.add(pctClass(p.swPct));
-            var dwc = chip("", null, "DW " + pctText(p.dwPct)); dwc.classList.add(pctClass(p.dwPct));
-            chips.appendChild(swc); chips.appendChild(dwc);
+            function pctLine(label, parts) {
+              var line=document.createElement("div"); line.className="pct-line";
+              var lab=document.createElement("span"); lab.className="pct-lab"; lab.textContent=label;
+              line.appendChild(lab);
+              parts.forEach(function(part){
+                var sp=document.createElement("span"); sp.className="pct-part "+part[1];
+                sp.textContent=part[0]; line.appendChild(sp);
+              });
+              return line;
+            }
+            var swNo = p.days ? 100-p.swPct : null, dwNo = p.days ? 100-p.dwPct : null;
+            chips.appendChild(pctLine("Check-In status", [
+              ["Green " + pctText(p.gPct) + " (" + p.g + ")", "pct-green"],
+              ["Yellow " + pctText(p.yPct) + " (" + p.y + ")", "pct-yellow"],
+              ["Red " + pctText(p.rPct) + " (" + p.r + ")", "pct-red"]]));
+            chips.appendChild(pctLine("SW", [
+              ["Yes " + pctText(p.swPct), "pct-green"],
+              ["No " + pctText(swNo), "pct-red"]]));
+            chips.appendChild(pctLine("DW", [
+              ["Yes " + pctText(p.dwPct), "pct-green"],
+              ["No " + pctText(dwNo), "pct-red"]]));
             row.appendChild(num); row.appendChild(mid); row.appendChild(avg); row.appendChild(chips);
             wrap.appendChild(row);
           });
