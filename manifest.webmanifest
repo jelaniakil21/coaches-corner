@@ -1,7 +1,7 @@
 {
-  "name": "Ave Maria Lady Gyrene Coaches Corner",
+  "name": "Coaches Corner",
   "short_name": "Coaches Corner",
-  "description": "Coach-only practice scripts, dated workout calendar, role skill workouts, zone offense, and recovery for Ave Maria Lady Gyrene basketball.",
+  "description": "Coach-only practice scripts, dated workout calendar, role skill workouts, zone offense, and recovery for Ave Maria women's basketball.",
   "id": "./",
   "start_url": "./",
   "scope": "./",

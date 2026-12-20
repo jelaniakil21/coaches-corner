@@ -11,7 +11,7 @@
     <link rel="manifest" href="manifest.webmanifest" />
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
-    <title>Lady Gyrene Coaches Corner</title>
+    <title>Coaches Corner</title>
     <style>
       :root {
         --navy: #0a1e3f;
@@ -421,16 +421,64 @@
       .cc-table th { color:#a9e68d; }
       footer { color:#0a1e3f; font-weight:700; }
 
+      .roster-head { font-weight:800; letter-spacing:.06em; margin:16px 0 2px;
+        border-bottom:3px solid var(--kelly); padding-bottom:5px; }
+      .roster-row { display:grid; grid-template-columns:54px 1fr 58px 52px 52px; gap:8px;
+        align-items:center; border-bottom:1.5px solid var(--line); padding:12px 0; }
+      .jersey-badge { width:50px; height:50px; border-radius:50%; background:#12295a;
+        color:#a9e68d; font-weight:800; display:flex; align-items:center; justify-content:center; }
+      .status-sub { font-size:12px; font-weight:800; margin-top:2px; }
+      .status-bubble { width:54px; height:54px; border-radius:50%; display:flex; align-items:center;
+        justify-content:center; font-weight:800; font-size:15px; color:#0c2605; background:#8a93a6; }
+      .status-bubble.g { background:#4cbb17; } .status-bubble.y { background:#f2b705; color:#4a3800; }
+      .status-bubble.r { background:#d92b2b; color:#ffffff; }
+      .yn-col { text-align:center; } .yn-lab { display:block; font-size:11px; font-weight:800;
+        letter-spacing:.08em; color:var(--muted); }
+      .yn-col b { display:block; font-size:16px; } .yn-col small { font-size:11px; font-weight:800; }
+
+      /* Kelly Green background, white boxes, Gyrene Blue accent */
+      :root { --bg:#4cbb17; --card:#ffffff; --ink:#16213a; --muted:#5b6579; --line:#dde1ea;
+        --shadow:0 2px 10px rgba(6,40,4,.28); }
+      body { background:linear-gradient(180deg,#57c91f 0%,#4cbb17 220px,#45ad14 100%); }
+      .hub-nav { background:#ffffff; border-color:#ffffff; }
+      .hub-nav a { color:#0a1e3f; }
+      .hub-nav a.active { background:#4cbb17; color:#0c2605; }
+      .sessionbar, .card { background:#ffffff; color:#16213a; border-color:#ffffff; }
+      #signinView .card { background:#ffffff; border-color:#ffffff; color:#16213a; }
+      .cc-controls label { color:#0a1e3f; }
+      .cc-controls select { background:#ffffff; color:#16213a; border-color:#0a1e3f; }
+      .cc-secnav button { border-color:#0a1e3f; color:#0a1e3f; background:rgba(255,255,255,.25); }
+      .cc-secnav button.active { background:#0a1e3f; color:#ffffff; }
+      .cc-cues span { background:#ffffff; border-color:#ffffff; color:#0a1e3f; }
+      .btn-primary, #signInBtn, #submitBtn, .sum-load, .note-add { background:#0a1e3f; color:#ffffff; }
+      .btn-signout { border-color:#0a1e3f; color:#0a1e3f; }
+      .note-form select, .note-form input, .note-form textarea,
+      .sum-tools input, .sum-sort select, .sum-pass input, .ref-picker select {
+        background:#ffffff; color:#16213a; border-color:#c9d2e0; color-scheme:light; }
+      .note-form label, .sum-tools label, .sum-sort label, .ref-picker label { color:#2e7d0e; }
+      .notes-tools button, .notes-tools a, .back-btn { border-color:#0a1e3f; color:#0a1e3f; }
+      .ag-tabs button { border-color:#0a1e3f; color:#0a1e3f; }
+      .ag-tabs button.active { background:#0a1e3f; color:#ffffff; }
+      .ref-links a { background:#ffffff; color:#0a1e3f; border-color:#2e7d0e; }
+      .rank-num { background:#0a1e3f; color:#ffffff; }
+      .pct-green { color:#2e9e0e; } .pct-yellow { color:#b8860b; } .pct-red { color:#d92b2b; }
+      .score-good { color:#2e9e0e; } .score-improve { color:#b8860b; } .score-bad { color:#d92b2b; }
+      .cc-table th { color:#2e7d0e; }
+      .note-game { color:#2e7d0e; }
+      .sum-total div { border-color:#dde1ea; }
+      .roster-head { border-bottom-color:#4cbb17; }
+      footer { color:#0a1e3f; }
+
 </style>
   </head>
   <body>
     <header class="masthead">
       <p class="school">Ave Maria University</p>
-      <h1>Lady Gyrene Coaches Corner</h1>
+      <h1>Coaches Corner</h1>
       <p class="sub">Women's Basketball</p>
     </header>
     <div class="wrap">
-      <nav class="hub-nav" aria-label="Lady Gyrene app">
+      <nav class="hub-nav" aria-label="Coaches Corner app">
         <a href="https://jelaniakil21.github.io/ladygyrene/" id="checkinSwitch">Check-In</a>
         <a href="https://jelaniakil21.github.io/ladygyrene/film-study/" id="filmStudySwitch">Film Study</a>
         <a href="https://jelaniakil21.github.io/ladygyrene/scorecard/" id="scorecardSwitch">Scorecard</a>
@@ -633,10 +681,10 @@
         <div class="cc-section" id="sec-notes">
           <div class="card">
             <h2>Film Study Notes</h2>
-            <p class="muted">Coach notes by player, newest first. Date and time added are stamped automatically.</p>
+            <p class="muted">Coach notes by player or TEAM, newest first. Date and time added are stamped automatically.</p>
             <div class="note-form">
               <label>Player
-                <select id="notePlayer"><option value="#1 Juliette Nichols">#1 Juliette Nichols — Combo / Wing Guard</option><option value="#2 Madison Leo">#2 Madison Leo — Scoring Forward</option><option value="#3 Giavanna Rogers">#3 Giavanna Rogers — Lead Guard</option><option value="#4 Mylee Van De Wouw">#4 Mylee Van De Wouw — Scoring Forward</option><option value="#5 Juliette Sigurnjak">#5 Juliette Sigurnjak — Combo / Wing Guard</option><option value="#6 Lacey Dauses">#6 Lacey Dauses — Scoring Forward</option><option value="#8 Amelia Benjamin">#8 Amelia Benjamin — Combo / Wing Guard</option><option value="#10 Ava Zucco">#10 Ava Zucco — Scoring Forward</option><option value="#11 Elena Snyder">#11 Elena Snyder — Lead Guard</option><option value="#14 Francesca Santacroce">#14 Francesca Santacroce — Scoring Forward</option><option value="#15 Parker Straub">#15 Parker Straub — Combo / Wing Guard</option><option value="#21 Ashley Chilson">#21 Ashley Chilson — Scoring Forward</option><option value="#22 Claire Brugger">#22 Claire Brugger — Scoring Forward</option><option value="#25 Talia Pellegrini">#25 Talia Pellegrini — Combo / Wing Guard</option><option value="#31 Madelyn Laird">#31 Madelyn Laird — Post / Stretch 4</option></select>
+                <select id="notePlayer"><option value="#1 Juliette Nichols">#1 Juliette Nichols — Combo / Wing Guard</option><option value="#2 Madison Leo">#2 Madison Leo — Scoring Forward</option><option value="#3 Giavanna Rogers">#3 Giavanna Rogers — Lead Guard</option><option value="#4 Mylee Van De Wouw">#4 Mylee Van De Wouw — Scoring Forward</option><option value="#5 Juliette Sigurnjak">#5 Juliette Sigurnjak — Combo / Wing Guard</option><option value="#6 Lacey Dauses">#6 Lacey Dauses — Scoring Forward</option><option value="#8 Amelia Benjamin">#8 Amelia Benjamin — Combo / Wing Guard</option><option value="#10 Ava Zucco">#10 Ava Zucco — Scoring Forward</option><option value="#11 Elena Snyder">#11 Elena Snyder — Lead Guard</option><option value="#14 Francesca Santacroce">#14 Francesca Santacroce — Scoring Forward</option><option value="#15 Parker Straub">#15 Parker Straub — Combo / Wing Guard</option><option value="#21 Ashley Chilson">#21 Ashley Chilson — Scoring Forward</option><option value="#22 Claire Brugger">#22 Claire Brugger — Scoring Forward</option><option value="#25 Talia Pellegrini">#25 Talia Pellegrini — Combo / Wing Guard</option><option value="#31 Madelyn Laird">#31 Madelyn Laird — Post / Stretch 4</option><option value="TEAM">TEAM — whole team</option></select>
               </label>
               <label>Game
                 <select id="noteGame"><option>General / Practice</option><option>vs. Georgetown — Dec 18, 2026</option><option>vs. GSU East — Dec 17, 2026</option><option>vs. Rollins — Dec 15, 2026</option><option>vs. FLL — Dec 12, 2026</option><option>vs. Warner — Dec 5, 2026</option><option>vs. New College — Dec 2, 2026</option><option>vs. Flo Mo — Nov 21, 2026</option><option>vs. FGCU — Nov 11, 2026</option><option>vs. Tampa — Nov 9, 2026</option><option>vs. FNU — Nov 7, 2026</option><option>vs. FLL — Nov 2, 2026</option><option>vs. Florida National — Dec 22, 2026</option><option>vs. Webber — Jan 2, 2027</option></select>
@@ -660,7 +708,7 @@
             <h2 id="noteListTitle">All players — newest first</h2>
             <div class="note-form" style="margin-bottom:6px;">
               <label>Show
-                <select id="noteFilter"><option value="">All players</option><option value="#1 Juliette Nichols">#1 Juliette Nichols — Combo / Wing Guard</option><option value="#2 Madison Leo">#2 Madison Leo — Scoring Forward</option><option value="#3 Giavanna Rogers">#3 Giavanna Rogers — Lead Guard</option><option value="#4 Mylee Van De Wouw">#4 Mylee Van De Wouw — Scoring Forward</option><option value="#5 Juliette Sigurnjak">#5 Juliette Sigurnjak — Combo / Wing Guard</option><option value="#6 Lacey Dauses">#6 Lacey Dauses — Scoring Forward</option><option value="#8 Amelia Benjamin">#8 Amelia Benjamin — Combo / Wing Guard</option><option value="#10 Ava Zucco">#10 Ava Zucco — Scoring Forward</option><option value="#11 Elena Snyder">#11 Elena Snyder — Lead Guard</option><option value="#14 Francesca Santacroce">#14 Francesca Santacroce — Scoring Forward</option><option value="#15 Parker Straub">#15 Parker Straub — Combo / Wing Guard</option><option value="#21 Ashley Chilson">#21 Ashley Chilson — Scoring Forward</option><option value="#22 Claire Brugger">#22 Claire Brugger — Scoring Forward</option><option value="#25 Talia Pellegrini">#25 Talia Pellegrini — Combo / Wing Guard</option><option value="#31 Madelyn Laird">#31 Madelyn Laird — Post / Stretch 4</option></select>
+                <select id="noteFilter"><option value="">All players</option><option value="#1 Juliette Nichols">#1 Juliette Nichols — Combo / Wing Guard</option><option value="#2 Madison Leo">#2 Madison Leo — Scoring Forward</option><option value="#3 Giavanna Rogers">#3 Giavanna Rogers — Lead Guard</option><option value="#4 Mylee Van De Wouw">#4 Mylee Van De Wouw — Scoring Forward</option><option value="#5 Juliette Sigurnjak">#5 Juliette Sigurnjak — Combo / Wing Guard</option><option value="#6 Lacey Dauses">#6 Lacey Dauses — Scoring Forward</option><option value="#8 Amelia Benjamin">#8 Amelia Benjamin — Combo / Wing Guard</option><option value="#10 Ava Zucco">#10 Ava Zucco — Scoring Forward</option><option value="#11 Elena Snyder">#11 Elena Snyder — Lead Guard</option><option value="#14 Francesca Santacroce">#14 Francesca Santacroce — Scoring Forward</option><option value="#15 Parker Straub">#15 Parker Straub — Combo / Wing Guard</option><option value="#21 Ashley Chilson">#21 Ashley Chilson — Scoring Forward</option><option value="#22 Claire Brugger">#22 Claire Brugger — Scoring Forward</option><option value="#25 Talia Pellegrini">#25 Talia Pellegrini — Combo / Wing Guard</option><option value="#31 Madelyn Laird">#31 Madelyn Laird — Post / Stretch 4</option><option value="TEAM">TEAM — whole team</option></select>
               </label>
             </div>
             <div id="noteList"></div>
@@ -671,7 +719,7 @@
         <div class="cc-section" id="sec-summary">
           <div class="card">
             <h2>Check-In Summary</h2>
-            <p class="muted">Percentages are shown <b>separately</b> for each question, out of days submitted: <b>Check-In status</b> Green % · Yellow % · Red %; <b>SW</b> Yes % · No %; <b>DW</b> Yes % · No %. <b>Ultimate Avg</b> = average of Mood Avg (Green 100 · Yellow 50 · Red 0), SW Yes %, and DW Yes %.</p>
+            <p class="muted">Percentages are shown <b>separately</b> for each question, out of days submitted: <b>Check-In status</b> Green % · Yellow % · Red %; <b>SW</b> Yes % · No %; <b>DW</b> Yes % · No %.</p>
             <div class="sum-pass" id="sumPassWrap">
               <label style="display:block;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--kelly-soft);margin-top:12px;">Coach passcode (once per visit)
                 <input id="sumPass" type="password" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="off">
@@ -689,18 +737,17 @@
             </div>
           </div>
           <div class="card">
-            <h2>Ultimate player ranking</h2>
+            <h2>Roster — Check-in Results</h2>
             <div class="sum-sort">
               <label>Sort by
                 <select id="sumSort">
-                  <option value="avg">Ultimate Avg (ranking)</option>
-                  <option value="green">Green ratio</option>
+                  <option value="results">Check-in Results</option>
                   <option value="days">Most days submitted</option>
                   <option value="player">Player (jersey)</option>
                 </select>
               </label>
             </div>
-            <div id="sumList"><p class="muted">Enter your coach passcode and tap Load.</p></div>
+            <div id="sumList"></div>
           </div>
         </div>
 
@@ -1093,82 +1140,80 @@
             return p;
           });
         }
-        function renderSummary() {
-          if (!sumRows) return;
-          var players = aggregate(sumRows);
-          var mode = $("sumSort").value;
-          var ranked = players.slice().sort(function (a,b) {
-            if ((b.avg==null) !== (a.avg==null)) return a.avg==null ? 1 : -1;
-            return (b.avg||0)-(a.avg||0) || (b.moodAvg||0)-(a.moodAvg||0) ||
-                   (b.dwPct||0)-(a.dwPct||0) || (b.swPct||0)-(a.swPct||0) || a.jersey-b.jersey;
+        function rosterRow(p) {
+          var row=document.createElement("div"); row.className="roster-row";
+          var badge=document.createElement("div"); badge.className="jersey-badge";
+          badge.textContent="#"+p.jersey;
+          var mid=document.createElement("div");
+          var nm=document.createElement("div"); nm.className="rank-name"; nm.textContent=p.name;
+          var dy=document.createElement("div"); dy.className="rank-days";
+          dy.textContent=p.days==null ? "Not loaded yet" : p.days+(p.days===1?" day submitted":" days submitted");
+          var sub=document.createElement("div"); sub.className="status-sub";
+          sub.innerHTML='<span class="pct-green">Green '+pctText(p.gPct)+'</span> \u00b7 '+
+            '<span class="pct-yellow">Yellow '+pctText(p.yPct)+'</span> \u00b7 '+
+            '<span class="pct-red">Red '+pctText(p.rPct)+'</span>';
+          mid.appendChild(nm); mid.appendChild(dy); mid.appendChild(sub);
+          var bubble=document.createElement("div");
+          var dom = !p.days ? "none" : (p.g>=p.y && p.g>=p.r ? "g" : (p.y>=p.r ? "y" : "r"));
+          bubble.className="status-bubble "+dom;
+          bubble.textContent=pctText(p.gPct);
+          bubble.title="Green check-in %";
+          function yn(label, yesPct) {
+            var c=document.createElement("div"); c.className="yn-col";
+            var l=document.createElement("span"); l.className="yn-lab"; l.textContent=label;
+            var v=document.createElement("b"); v.className=pctClass(yesPct); v.textContent=pctText(yesPct);
+            var n=document.createElement("small"); n.className="pct-red";
+            n.textContent="No "+pctText(yesPct==null?null:100-yesPct);
+            c.appendChild(l); c.appendChild(v); c.appendChild(n); return c;
+          }
+          row.appendChild(badge); row.appendChild(mid); row.appendChild(bubble);
+          row.appendChild(yn("SW",p.swPct)); row.appendChild(yn("DW",p.dwPct));
+          return row;
+        }
+        function renderRosterPlaceholder() {
+          var wrap=$("sumList"); wrap.innerHTML="";
+          var head=document.createElement("div"); head.className="roster-head";
+          head.textContent="ROSTER:"; wrap.appendChild(head);
+          ROSTER.forEach(function(r){
+            wrap.appendChild(rosterRow({jersey:r[0],name:r[1],days:null,g:0,y:0,r:0,
+              gPct:null,yPct:null,rPct:null,swPct:null,dwPct:null}));
           });
-          var rankOf = {};
-          ranked.forEach(function (p,i) { rankOf[p.jersey] = p.days ? i+1 : null; });
-          var list = players.slice();
-          if (mode === "avg") list = ranked;
-          else if (mode === "green") list.sort(function(a,b){ return (b.gPct||-1)-(a.gPct||-1) || (b.avg||0)-(a.avg||0); });
-          else if (mode === "days") list.sort(function(a,b){ return b.days-a.days || (b.avg||0)-(a.avg||0); });
+        }
+        function renderSummary() {
+          if (!sumRows) { renderRosterPlaceholder(); return; }
+          var players=aggregate(sumRows);
+          var mode=$("sumSort").value;
+          var list=players.slice();
+          if (mode==="results") list.sort(function(a,b){
+            return (b.gPct||-1)-(a.gPct||-1) || (a.rPct||0)-(b.rPct||0) ||
+                   (b.swPct||-1)-(a.swPct||-1) || (b.dwPct||-1)-(a.dwPct||-1) || a.jersey-b.jersey; });
+          else if (mode==="days") list.sort(function(a,b){ return b.days-a.days || a.jersey-b.jersey; });
           else list.sort(function(a,b){ return a.jersey-b.jersey; });
-          var total = sumRows.length;
-          var tg=0,ty=0,tr=0,tsw=0,tdw=0;
+          var total=sumRows.length, tg=0,ty=0,tr=0,tsw=0,tdw=0;
           players.forEach(function(p){ tg+=p.g; ty+=p.y; tr+=p.r; tsw+=p.sw; tdw+=p.dw; });
-          var T = $("sumTotals"); T.classList.remove("hidden"); T.innerHTML = "";
+          var T=$("sumTotals"); T.classList.remove("hidden"); T.innerHTML="";
           [[total,"Total submissions"],
            [pctText(total?tg/total*100:null),"Status Green"],[pctText(total?ty/total*100:null),"Status Yellow"],[pctText(total?tr/total*100:null),"Status Red"],
            [pctText(total?tsw/total*100:null),"SW Yes"],[pctText(total?(total-tsw)/total*100:null),"SW No"],
            [pctText(total?tdw/total*100:null),"DW Yes"],[pctText(total?(total-tdw)/total*100:null),"DW No"]
-          ].forEach(function (pair) {
+          ].forEach(function(pair){
             var d=document.createElement("div");
             var b=document.createElement("b"); b.textContent=pair[0];
             var sp=document.createElement("span"); sp.textContent=pair[1];
             d.appendChild(b); d.appendChild(sp); T.appendChild(d);
           });
-          var wrap = $("sumList"); wrap.innerHTML = "";
-          list.forEach(function (p) {
-            var row = document.createElement("div"); row.className = "rank-row";
-            var num = document.createElement("div"); num.className = "rank-num";
-            num.textContent = rankOf[p.jersey] || "\u2013";
-            var mid = document.createElement("div");
-            var nm = document.createElement("div"); nm.className = "rank-name";
-            nm.textContent = "#" + p.jersey + " " + p.name;
-            var dy = document.createElement("div"); dy.className = "rank-days";
-            dy.textContent = p.days + (p.days === 1 ? " day submitted" : " days submitted");
-            mid.appendChild(nm); mid.appendChild(dy);
-            var avg = document.createElement("div"); avg.className = "rank-avg";
-            var ab = document.createElement("b"); ab.className = pctClass(p.avg); ab.textContent = pctText(p.avg);
-            var al = document.createElement("span"); al.textContent = "Ultimate Avg";
-            avg.appendChild(ab); avg.appendChild(al);
-            var chips = document.createElement("div"); chips.className = "rank-chips";
-            function chip(cls, dot, label) {
-              var c=document.createElement("span"); c.className="chip "+cls;
-              if (dot) { var d=document.createElement("span"); d.className="dot "+dot; c.appendChild(d); }
-              c.appendChild(document.createTextNode(label)); return c;
-            }
-            function pctLine(label, parts) {
-              var line=document.createElement("div"); line.className="pct-line";
-              var lab=document.createElement("span"); lab.className="pct-lab"; lab.textContent=label;
-              line.appendChild(lab);
-              parts.forEach(function(part){
-                var sp=document.createElement("span"); sp.className="pct-part "+part[1];
-                sp.textContent=part[0]; line.appendChild(sp);
-              });
-              return line;
-            }
-            var swNo = p.days ? 100-p.swPct : null, dwNo = p.days ? 100-p.dwPct : null;
-            chips.appendChild(pctLine("Check-In status", [
-              ["Green " + pctText(p.gPct) + " (" + p.g + ")", "pct-green"],
-              ["Yellow " + pctText(p.yPct) + " (" + p.y + ")", "pct-yellow"],
-              ["Red " + pctText(p.rPct) + " (" + p.r + ")", "pct-red"]]));
-            chips.appendChild(pctLine("SW", [
-              ["Yes " + pctText(p.swPct), "pct-green"],
-              ["No " + pctText(swNo), "pct-red"]]));
-            chips.appendChild(pctLine("DW", [
-              ["Yes " + pctText(p.dwPct), "pct-green"],
-              ["No " + pctText(dwNo), "pct-red"]]));
-            row.appendChild(num); row.appendChild(mid); row.appendChild(avg); row.appendChild(chips);
-            wrap.appendChild(row);
-          });
+          var wrap=$("sumList"); wrap.innerHTML="";
+          var head=document.createElement("div"); head.className="roster-head";
+          head.textContent="CHECKED IN:"; wrap.appendChild(head);
+          list.filter(function(p){return p.days>0;}).forEach(function(p){ wrap.appendChild(rosterRow(p)); });
+          var none=list.filter(function(p){return !p.days;});
+          if (none.length) {
+            var h2=document.createElement("div"); h2.className="roster-head";
+            h2.textContent="NOT CHECKED IN:"; wrap.appendChild(h2);
+            none.forEach(function(p){ wrap.appendChild(rosterRow(p)); });
+          }
         }
+        renderRosterPlaceholder();
         $("sumSort").addEventListener("change", renderSummary);
         $("sumLoad").addEventListener("click", function () {
           var code = $("sumPass").value.replace(/\D/g, "") || sumPasscode;
@@ -1217,7 +1262,7 @@
         $("checkinSwitch").addEventListener("click", function (e) {
           e.preventDefault();
           if (!isCoach(session)) { window.scrollTo(0, 0); return; }
-          showSection("summary"); window.scrollTo(0, 0);
+          showSection("summary"); window.scrollTo(0, 0); if (!sumRows) renderRosterPlaceholder(); if (sumPasscode && !sumRows) $("sumLoad").click();
         });
 
         /* ---------- Scorecard Rankings (AG) ---------- */
