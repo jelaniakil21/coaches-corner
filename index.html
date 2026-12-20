@@ -475,7 +475,7 @@
       /* BLUE-CONTRAST: pale-on-white fixes after white boxes */
       .off-day { color:#9a7400; }
       #noCheckins, #allIn { color:#5b6579; }
-      .key.util { color:#0a1e3f; }
+      .key.util { color:#ffffff; }
       #signinView .pin-dot { border-color:#2e7d0e; }
       @media (prefers-color-scheme: dark){
         .count-box.c-green .num { color:#2e9e0e; }
@@ -495,10 +495,10 @@
     </header>
     <div class="wrap">
       <nav class="hub-nav" aria-label="Coaches Corner app">
-        <a href="https://jelaniakil21.github.io/ladygyrene/" id="checkinSwitch">Check-In</a>
-        <a href="https://jelaniakil21.github.io/ladygyrene/film-study/" id="filmStudySwitch">Film Study</a>
-        <a href="https://jelaniakil21.github.io/ladygyrene/scorecard/" id="scorecardSwitch">Scorecard</a>
-        <a href="./" id="coachesSwitch">Practice Plan</a>
+        <a href="#check-in" id="checkinSwitch">Check-In</a>
+        <a href="#film-study" id="filmStudySwitch">Film Study</a>
+        <a href="#scorecard" id="scorecardSwitch">Scorecard</a>
+        <a href="#practice-plan" id="coachesSwitch" class="active" aria-current="page">Practice Plan</a>
       </nav>
       <div id="sessionBar" class="sessionbar hidden">
         <div><div class="who" id="sessionWho"></div><div class="until" id="sessionUntil"></div></div>
@@ -799,7 +799,7 @@
         <div class="card ref-card" id="ref-bigs"><h2>Early Rim Runs + Contact Finishing (Bigs)</h2><p class="clock-line"><b>⏱ 7-SECOND ACTION</b> — clock starts on rebound/outlet or entry pass. Checkpoints: 0-3 rim run, 3-5 seal, 5-7 finish / kick / put-back, outlet on board. <b>Teach/reps:</b> Teach 2 min · 10-14 live reps. Clock expires = turnover (offense) / stop point (defense). Reset, no continuation.</p><p class="ref-meta"><b>Individual / Small Group</b> · Installed · Moves: OREB/30 · DREB/30 · BLK/30</p><p class="say-it"><b>Say it:</b> “Sprint. Seal. Finish. Board. Outlet.” Call “Rebound!”</p><p><b>Purpose:</b> Chilson/Van De Wouw/Laird: seal, finish, rebound, outlet under fatigue.</p><p><b>Run it:</b> Early rim runs 7-10 sec window, post seals, short-clock moves, put-backs vs contact; defensive rebound + immediate outlet; 2-3 slides + contests.</p><p><b>Read:</b> Seal score, kick vs double, put-back vs box-out; outlet to handler in stride after every board.</p><p><b>Coach it:</b> Physicality and second effort. 8-10 sec max bursts: sprint → box-out → finish → sprint back. Call &#x27;Rebound!&#x27; — weak wing crashes long, tops rebound FT line/high arc.</p><p><b>Finish / standard:</b> Live 2-on-2/3-on-3 finish. Track OREB, DREB, outlet quality under fatigue.</p></div>
         </div>
       </section>
-      <footer>Coaches Corner &bull; Coach Plan 2026-27 &bull; Sundays always off</footer>
+      <footer>Coaches Corner &bull; Coach Plan 2026-27</footer>
     </div>
     <script>
       (function () {
@@ -829,14 +829,23 @@
           var keys = document.querySelectorAll("#keypad .key");
           for (var i = 0; i < keys.length; i++) keys[i].disabled = !on;
         }
+        var pendingSec = "today";
+        function highlightSwitch(sw) {
+          ["checkinSwitch","filmStudySwitch","scorecardSwitch","coachesSwitch"].forEach(function (id) {
+            $(id).classList.toggle("active", id === sw);
+            if (id === sw) $(id).setAttribute("aria-current","page"); else $(id).removeAttribute("aria-current");
+          });
+        }
+        function switchFor(sec) { return sec === "summary" ? "checkinSwitch" : sec === "notes" ? "filmStudySwitch" : sec === "rankings" ? "scorecardSwitch" : "coachesSwitch"; }
         function showSignin(msg) {
-          hide($("coachView")); hide($("sessionBar")); show($("signinView"));
+          hide($("coachView")); hide($("sessionBar")); show($("signinView")); highlightSwitch(switchFor(pendingSec));
           if (msg) { var e = $("signinError"); e.textContent = msg; show(e); }
         }
         function showCoach() {
           hide($("signinView")); show($("coachView")); show($("sessionBar"));
           $("sessionWho").textContent = session.name || "Coach";
           $("sessionUntil").textContent = "Signed in until " + new Date(session.expiresAt).toLocaleDateString();
+          showSection(pendingSec || "today");
         }
         function postJson(url, body) {
           return fetch(url, { method: "POST", headers: { "Content-Type": "application/json" },
@@ -871,7 +880,7 @@
         $("keyBack").addEventListener("click", function () { pin = pin.slice(0, -1); renderPin(); });
         $("signInBtn").addEventListener("click", doSignIn);
         $("signOutBtn").addEventListener("click", function () {
-          clearSession(); try { localStorage.removeItem("coaches_corner_pass_v1"); } catch(e){} session = null; pin = ""; renderPin(); showSignin();
+          clearSession(); try { localStorage.removeItem("coaches_corner_pass_v1"); } catch(e){} session = null; pin = ""; renderPin(); pendingSec = "today"; showSignin();
         });
         var currentSec = "today", returnSec = "today";
         var SEC_LABELS = { today: "Practice Plan", dec21:"Dec 21", "return":"Return", practice:"Practices",
@@ -880,12 +889,7 @@
           currentSec = sec;
           document.querySelectorAll(".cc-section").forEach(function (x) { x.classList.remove("active"); });
           $("sec-" + sec).classList.add("active");
-          var sw = sec === "summary" ? "checkinSwitch" : sec === "notes" ? "filmStudySwitch"
-                 : sec === "rankings" ? "scorecardSwitch" : "coachesSwitch";
-          ["checkinSwitch","filmStudySwitch","scorecardSwitch","coachesSwitch"].forEach(function (id) {
-            $(id).classList.toggle("active", id === sw);
-            if (id === sw) $(id).setAttribute("aria-current","page"); else $(id).removeAttribute("aria-current");
-          });
+          highlightSwitch(switchFor(sec));
           var coachHome = ["summary","notes","rankings"].indexOf(sec) === -1;
           $("ccControls").style.display = coachHome ? "" : "none";
           $("ccSecNav").style.display = coachHome ? "" : "none";
@@ -902,9 +906,10 @@
           });
         });
         $("coachesSwitch").addEventListener("click", function (e) {
-          if (!$("coachView").classList.contains("hidden")) {
-            e.preventDefault(); showSection("today"); window.scrollTo(0, 0);
-          }
+          e.preventDefault(); pendingSec = "today";
+          if (isCoach(session)) { showSection("today"); }
+          else { highlightSwitch("coachesSwitch"); showSignin(); }
+          window.scrollTo(0, 0);
         });
         function openRef(id) {
           if (currentSec !== "reference") returnSec = currentSec;
