@@ -1,4 +1,4 @@
-const CACHE = 'coaches-corner-v8';
+const CACHE = 'coaches-corner-v10';
 self.addEventListener('install', (event) => {
   self.skipWaiting();
 });

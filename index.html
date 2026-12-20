@@ -12,6 +12,7 @@
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
     <title>Coaches Corner</title>
+    <!-- Coaches Corner blue switch highlight -->
     <style>
       :root {
         --navy: #0a1e3f;
@@ -442,7 +443,7 @@
       body { background:linear-gradient(180deg,#57c91f 0%,#4cbb17 220px,#45ad14 100%); }
       .hub-nav { background:#ffffff; border-color:#ffffff; }
       .hub-nav a { color:#0a1e3f; }
-      .hub-nav a.active { background:#4cbb17; color:#0c2605; }
+      .hub-nav a.active { background:#0a1e3f; color:#ffffff; }
       .sessionbar, .card { background:#ffffff; color:#16213a; border-color:#ffffff; }
       #signinView .card { background:#ffffff; border-color:#ffffff; color:#16213a; }
       .cc-controls label { color:#0a1e3f; }
@@ -469,6 +470,20 @@
       .roster-head { border-bottom-color:#4cbb17; }
       footer { color:#0a1e3f; }
 
+
+      /* BLUE-CONTRAST: pale-on-white fixes after white boxes */
+      .off-day { color:#9a7400; }
+      #noCheckins, #allIn { color:#5b6579; }
+      .key.util { color:#0a1e3f; }
+      #signinView .pin-dot { border-color:#2e7d0e; }
+      @media (prefers-color-scheme: dark){
+        .count-box.c-green .num { color:#2e9e0e; }
+        .count-box.c-yellow .num { color:#9a7400; }
+        .count-box.c-red .num { color:#d92b2b; }
+        .vote-mark { color:#2e9e0e; } .vote-mark.no { color:#d92b2b; }
+        .checkin-item { border-bottom-color:#dde1ea; }
+        .hub-nav a { color:#0a1e3f; } .hub-nav a.active { background:#0a1e3f; color:#ffffff; }
+      }
 </style>
   </head>
   <body>
@@ -721,7 +736,7 @@
             <h2>Check-In Summary</h2>
             <p class="muted">Percentages are shown <b>separately</b> for each question, out of days submitted: <b>Check-In status</b> Green % · Yellow % · Red %; <b>SW</b> Yes % · No %; <b>DW</b> Yes % · No %.</p>
             <div class="sum-pass" id="sumPassWrap">
-              <label style="display:block;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--kelly-soft);margin-top:12px;">Coach passcode (once per visit)
+              <label style="display:block;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#2e7d0e;margin-top:12px;">Coach passcode (once per visit)
                 <input id="sumPass" type="password" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="off">
               </label>
             </div>
