@@ -273,14 +273,14 @@
       }
 
       .hub-nav { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin: 16px 0 4px; padding: 6px; background: var(--card); border: 1px solid var(--line); border-radius: 999px; box-shadow: var(--shadow); }
-      .hub-nav a, .hub-nav button { display: block; text-align: center; text-decoration: none; font-weight: 800; font-size: 14px; padding: 11px 4px; white-space: nowrap; border-radius: 999px; color: var(--navy); }
+      .hub-nav a, .hub-nav button { background:transparent; border:0; font:inherit; cursor:pointer; display: block; text-align: center; text-decoration: none; font-weight: 800; font-size: 14px; padding: 11px 4px; white-space: nowrap; border-radius: 999px; color: var(--navy); }
       .hub-nav a.active, .hub-nav button.active { background: var(--kelly); color: #0c2605; }
-      @media (prefers-color-scheme: dark) { .hub-nav a, .hub-nav button { color: var(--ink); } .hub-nav a.active, .hub-nav button.active { color: #0c2605; } }
+      @media (prefers-color-scheme: dark) { .hub-nav a, .hub-nav button { background:transparent; border:0; font:inherit; cursor:pointer; color: var(--ink); } .hub-nav a.active, .hub-nav button.active { color: #0c2605; } }
       #noCheckins, #allIn { color: #cdd7ee; }
       footer { text-align: center; color: #a7b0c4; font-size: 12.5px; margin-top: 26px; }
     
       .hub-nav { grid-template-columns: 1fr 1fr; border-radius: 18px; }
-      .hub-nav a, .hub-nav button { font-size: 13px; }
+      .hub-nav a, .hub-nav button { background:transparent; border:0; font:inherit; cursor:pointer; font-size: 13px; }
       .cc-nav { display:flex; flex-wrap:wrap; gap:8px; margin:14px 0; }
       .cc-nav button { flex:1 1 30%; padding:10px 6px; border-radius:10px; border:2px solid var(--kelly);
         background:transparent; color:#fff; font-weight:700; font-size:14px; }
@@ -392,7 +392,7 @@
       .masthead { background:linear-gradient(160deg,#0a1e3f 0%,#12295a 100%); border-bottom:4px solid #ffffff; }
       .masthead .school { color:#a9e68d; }
       .hub-nav { background:#0a1e3f; border-color:#0a1e3f; }
-      .hub-nav a, .hub-nav button { color:#ffffff; }
+      .hub-nav a, .hub-nav button { background:transparent; border:0; font:inherit; cursor:pointer; color:#ffffff; }
       .hub-nav a.active, .hub-nav button.active { background:#ffffff; color:#0a1e3f; }
       .sessionbar, .card { background:#0a1e3f; color:#ffffff; border-color:#0a1e3f; }
       .cc-controls { background:transparent; grid-template-columns:1fr; }
@@ -443,7 +443,7 @@
         --shadow:0 2px 10px rgba(6,40,4,.28); }
       body { background:linear-gradient(180deg,#57c91f 0%,#4cbb17 220px,#45ad14 100%); }
       .hub-nav { background:#ffffff; border-color:#ffffff; }
-      .hub-nav a, .hub-nav button { color:#0a1e3f; }
+      .hub-nav a, .hub-nav button { background:transparent; border:0; font:inherit; cursor:pointer; color:#0a1e3f; }
       .hub-nav a.active, .hub-nav button.active { background:#0a1e3f; color:#ffffff; }
       .sessionbar, .card { background:#ffffff; color:#16213a; border-color:#ffffff; }
       #signinView .card { background:#ffffff; border-color:#ffffff; color:#16213a; }
@@ -483,7 +483,7 @@
         .count-box.c-red .num { color:#d92b2b; }
         .vote-mark { color:#2e9e0e; } .vote-mark.no { color:#d92b2b; }
         .checkin-item { border-bottom-color:#dde1ea; }
-        .hub-nav a, .hub-nav button { color:#0a1e3f; } .hub-nav a.active, .hub-nav button.active { background:#0a1e3f; color:#ffffff; }
+        .hub-nav a, .hub-nav button { background:transparent; border:0; font:inherit; cursor:pointer; color:#0a1e3f; } .hub-nav a.active, .hub-nav button.active { background:#0a1e3f; color:#ffffff; }
       }
 </style>
   </head>
@@ -1083,8 +1083,9 @@
           var pick = PLAN_CAL[iso] ? iso : '2026-12-21';
           $('dateSelect').value = pick; renderPlan(pick);
         })();
-        document.querySelectorAll(".ref-jump").forEach(function (a) {
-          a.addEventListener("click", function (e) { e.preventDefault(); openRef(a.dataset.ref); });
+        document.addEventListener("click", function (e) {
+          var a = e.target.closest ? e.target.closest(".ref-jump") : null;
+          if (a) { e.preventDefault(); openRef(a.dataset.ref); }
         });
         $("refSelect").addEventListener("change", function () {
           if (this.value) openRef(this.value); else showRefIndex();
