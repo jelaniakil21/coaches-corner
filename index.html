@@ -491,6 +491,22 @@
 
       .scout-bar{display:block;width:100%;box-sizing:border-box;border:0;border-radius:8px;background:rgba(200,16,46,.45);color:#fff;text-align:center;padding:6px;margin:6px 0 0;font:inherit;font-size:13px;font-weight:800;letter-spacing:2px;cursor:pointer}
       .scout-bar.active{background:#C8102E}
+.gameday-bar{display:block;width:100%;box-sizing:border-box;border:0;border-radius:8px;background:rgba(0,61,165,.38);color:#fff;text-align:center;padding:6px;margin:6px 0 0;font:inherit;font-size:13px;font-weight:800;letter-spacing:2px;cursor:pointer}
+.gameday-bar.active{background:#003DA5}
+.gd-card{background:#fff;border:1px solid #c9d4e6;border-radius:14px;padding:14px;margin-top:12px;color:#10233f}
+.gd-card h3{margin:0 0 8px;color:#003DA5;font-size:17px}
+.gd-five{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:10px 0}
+.gd-spot{background:#e6f4ea;border:1.5px solid #1F9D4D;border-radius:10px;padding:8px 2px;text-align:center}
+.gd-spot b{display:block;font-size:19px;color:#0B2C4A}
+.gd-spot span{font-size:11px;font-weight:800;color:#1F9D4D;letter-spacing:.5px}
+.gd-row{border-top:1px solid #e3eaf3;padding:9px 0;line-height:1.45}
+.gd-row:first-of-type{border-top:0}
+.gd-row b{color:#0B2C4A}
+.gd-big{font-size:21px;font-weight:900;color:#0B2C4A;letter-spacing:.5px}
+.gd-warn{background:#fff3cd;border:1.5px solid #b8860b;border-radius:12px;padding:12px;margin-top:12px;line-height:1.5;color:#10233f}
+.gd-stop{background:#fdecec;border:1.5px solid #C1272D;border-radius:12px;padding:12px;margin-top:12px;line-height:1.5;color:#10233f}
+.gd-clock{background:#e6f4ea;border:2px solid #1F9D4D;border-radius:12px;padding:12px;margin-top:12px;line-height:1.5;color:#0B2C4A}
+
       .scout-toggle{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:14px 0 4px}
       .scout-toggle button{border:2px solid #123a6d;background:#fff;color:#123a6d;border-radius:12px;padding:12px 6px;font:inherit;font-weight:800;cursor:pointer}
       .scout-toggle button.active{background:#123a6d;color:#fff}
@@ -521,6 +537,7 @@
         <button type="button" id="coachesSwitch" class="active" aria-current="page">Practice Plan</button>
       </nav>
       <button type="button" id="scoutSwitch" class="scout-bar">SCOUT</button>
+      <button type="button" id="gamedaySwitch" class="gameday-bar">GAME DAY</button>
       <div id="sessionBar" class="sessionbar hidden">
         <div><div class="who" id="sessionWho"></div><div class="until" id="sessionUntil"></div></div>
         <button type="button" class="btn-signout" id="signOutBtn">Sign out</button>
@@ -716,6 +733,81 @@
           </div>
         </div>
 
+
+        <div class="cc-section" id="sec-gameday">
+          <div class="scout-toggle"><button type="button" id="gdDepthBtn" class="active">Depth Chart</button><button type="button" id="gdPlayBtn">Play Calls</button></div>
+          <div id="gdDepth">
+            <div class="gd-card"><h3>Starting Lineup — 2-3 Zone Spots</h3>
+              <div class="gd-five">
+                <div class="gd-spot"><span>X1 TOP</span><b>#11</b>Snyder</div>
+                <div class="gd-spot"><span>X2 TOP</span><b>#3</b>Rogers</div>
+                <div class="gd-spot"><span>X3 WING</span><b>#15</b>Straub</div>
+                <div class="gd-spot"><span>X4 WING</span><b>#8</b>Benjamin*</div>
+                <div class="gd-spot"><span>X5 MIDDLE</span><b>#21</b>Chilson</div>
+              </div>
+              <p><b>First subs:</b> #4 Van De Wouw → #25 Pellegrini → #14 Santacroce<br><b>Then:</b> #5 Sigurnjak → #10 Zucco<br><b style="color:#C1272D">Late game: no #10 / no #25.</b> Close with starters + #4 / #14 / #5.</p>
+              <p>#11 AVG 69.9 · 28.7 MPG · #3 AVG 54.6 · 38% 3PT · TOV% 9.4 · #15 AVG 48.8 · TOV% 13.1 · #8 OREB/30 2.73 · foul watch · #21 AVG 77.5 · DEF 84.7 · 16.6 PPG · 8.5 RPG</p>
+            </div>
+            <div class="gd-card"><h3>Sub by Spot — in this order</h3>
+              <div class="gd-row"><b>X1 Lead top</b><br>#11 Snyder → #3 Rogers → #25 Pellegrini → #15 Straub (emergency handle)</div>
+              <div class="gd-row"><b>X2 Top guard</b><br>#3 Rogers → #25 Pellegrini → #15 Straub slides up → #14 Santacroce, then #5</div>
+              <div class="gd-row"><b>X3 Wing</b><br>#15 Straub → #25 Pellegrini → #14 Santacroce → #5 Sigurnjak (defense)</div>
+              <div class="gd-row"><b>X4 Forward wing</b><br>#8 Benjamin* → #4 Van De Wouw → #14 Santacroce → #5, then #10 early/mid</div>
+              <div class="gd-row"><b>X5 Middle</b><br>#21 Chilson → #4 Van De Wouw → #10 Zucco early/mid → #22* / #31 · <b>late = #4</b></div>
+            </div>
+            <div class="gd-card"><h3>Situational Fives — call the box</h3>
+              <div class="gd-row"><b>Need points</b><br><span class="gd-big">#11 #3 #15 #4 #21</span><br>Late-safe. #4 pop 31% 3PT, #3 kick.</div>
+              <div class="gd-row"><b>Need stop + rebound</b><br><span class="gd-big">#11 #5 #14 #4 #21</span><br>No #25/#10 late. #5 DREB/30 4.88.</div>
+              <div class="gd-row"><b>Protect ball / FT late</b><br><span class="gd-big">#3 #11 #15 #14 #21</span><br>#3 primary; #14 inbound/release.</div>
+              <div class="gd-row"><b>Chilson out</b><br><span class="gd-big">#11 #3 #5 #14 #4</span><br>Late-safe: #4 to X5. #10 early/mid only.</div>
+            </div>
+            <div class="gd-card"><h3>Role Depth — all 15 (AVG / OFF / DEF · MPG)</h3>
+              <div class="gd-row"><b>Lead Guard</b><br>#11 Snyder 69.9/71.0/68.8 · 28.7 — core, close<br>#3 Rogers 54.6/70.3/39.0 · 19.2 — shoot/handle, DEF watch</div>
+              <div class="gd-row"><b>Combo / Wing Guard</b><br>#25 Pellegrini 53.1/50.6/55.6 · 20.6 — first-sub group, no late<br>#5 Sigurnjak 52.9/36.8/68.9 · 12.3 — then group, stop/rebound<br>#15 Straub 48.8/51.9/45.8 · 22.6 — start X3, low TOV<br>#1 Nichols* 56.0/38.0/74.0* · 7.5 — low volume, TOV% 35 (out of situational boxes)<br>#8 Benjamin* 37.5/40.2/34.7* · 11.0 — start X4, foul/TO watch</div>
+              <div class="gd-row"><b>Scoring Forward</b><br>#21 Chilson 77.5/70.3/84.7 · 27.6 — core, X5 anchor<br>#4 Van De Wouw 49.1/46.8/51.4 · 19.7 — FIRST sub, X4/X5 cover<br>#10 Zucco 49.2/46.6/51.9 · 16.8 — then group, no late<br>#2 Leo 50.8/57.3/44.4 · 8.0 — points spark, PF/30 4.69<br>#14 Santacroce 40.8/28.9/52.6 · 16.4 — first-sub group, late OK<br>#22 Brugger* 39.7/24.1/55.3* · 9.5 — def/reb burst<br>#6 Dauses 28.5/26.4/30.6 · 8.6 — emergency, PF/30 6.67</div>
+              <div class="gd-row"><b>Post / Stretch 4</b><br>#31 Laird 34.5/26.9/42.0 · 8.4 — only listed Post<br>Cover: #21 → #4 · #10 early/mid · late #4</div>
+              <div class="gd-row"><b>Handle order</b><br>#3 TOV% 9.4 · #15 13.1 · #25 15.0 early/mid · #11 22.9<br>Avoid primary: #5 31.0 · #1 35.1</div>
+              <div class="gd-row"><b>X5 cover</b><br>1 #21 (DEF 84.7) · 2 #4 first sub (BLK/30 1.41) · 3 #10 early/mid (DREB/30 4.07) · 4 #22* / #31 · <b>late: #4 only</b></div>
+            </div>
+            <div class="gd-warn"><b>Rotation checks:</b> never sit #11 + #21 together except fouls/emergency. Vs pressure late: #3 + #11 + #15, #21 release, #14 inbound.</div>
+            <div class="gd-stop"><b>Availability check today:</b> #1 Nichols, #22 Brugger, #31 Laird DNP vs. Georgetown; #2 Leo 0 min. Do not assume available. * Under 60 aggregate minutes — small sample. Basis: AG_OPPONENT, 14 opponent games through Georgetown, Dec 18. Rebuild after each game.</div>
+          </div>
+          <div id="gdPlay" style="display:none">
+            <div class="gd-clock"><b>CLOCK RULE</b><br>Seconds 0–7: first action finished — shot, paint touch, or foul. By second 12: possession finished. Two-second hold rule: pass, drive, or shoot — no surveying. Every call ends paint touch → kick / seal / crash.</div>
+            <div class="gd-card"><h3>Who Finishes</h3>
+              <div class="gd-row"><b>#21 Chilson — seal / roll / crash</b><br>16.6 PPG · OREB/30 4.09 · FT Rate% 26.1 · OFF 70.3</div>
+              <div class="gd-row"><b>#11 Snyder — downhill creator</b><br>OFF 71.0 · 2.8 AST · FT Rate% 25.0 · TOV% 22.9</div>
+              <div class="gd-row"><b>#3 Rogers — shooter + safe handle</b><br>eFG% 50.0 · 38% 3PT · TOV% 9.4 · OFF 70.3</div>
+              <div class="gd-row"><b>#15 Straub — spacer / corner</b><br>5.8 PPG · 1.4 3PM · TOV% 13.1 · OFF 51.9</div>
+              <div class="gd-row"><b>#8 Benjamin* — crash / short corner</b><br>OREB/30 2.73 · STL/30 2.73 · not handler: TOV% 27.1</div>
+            </div>
+            <div class="gd-card"><h3>1 · Transition — first look every stop / rebound</h3>
+              <div class="gd-row"><b>PUSH-PITCH</b><br>Outlet #11/#3, pitch ahead #15/#8 lane; #21 rim-run seal.<br>1 Layup lane · 2 Seal-and-feed #21 · 3 Kick corner #15/#3 if help collapses</div>
+              <div class="gd-row"><b>TRAIL 3</b><br>#11 attacks rim, #3 trails first, #15 corner, #21 rim-run.<br>1 Finish if help stays · 2 Kick #3 trail (38% 3PT) · 3 Swing #15 corner</div>
+              <div class="gd-row"><b>DRAG</b><br>#11/#3 handler, #21 drag screen + roll; #4 pop when in.<br>1 Turn corner · 2 Pocket #21 roll · 3 Skip #3/#15 if weak side helps</div>
+            </div>
+            <div class="gd-card"><h3>2 · Vs Man — Read &amp; React (base)</h3>
+              <div class="gd-row"><b>LAKER CUT</b><br>Wing entry #15/#14 to sealed #21; passer cuts hard; #3 weak side.<br>1 #21 scores 1-on-1 · 2 Double → kick #3 · 3 Fronted → reverse, re-post</div>
+              <div class="gd-row"><b>DRIBBLE HANDOFF</b><br>#11 ↔ #3 at wing; #15 corner; #8/#21 crash side.<br>1 Turn corner vs chase · 2 Reject vs overplay · 3 Pitch corner if help loads</div>
+              <div class="gd-row"><b>PASS &amp; CUT</b><br>Perimeter pass = hard cut, refill behind; #8 cuts to crash.<br>1 Cutter vs overplay · 2 Backdoor vs turned head · 3 Refill #3/#15 shot</div>
+            </div>
+            <div class="gd-card"><h3>3 · Vs 2-3 Zone — 1-3-1 answers</h3>
+              <div class="gd-row"><b>HIGH-POST FLASH</b><br>#3 splits top, #15/#14 gaps, #21 flashes FT line, #8 short corner.<br>1 #21 shoots if no step-up · 2 High-low #8 if middle rises · 3 Kick #3 if top collapses</div>
+              <div class="gd-row"><b>SHORT-CORNER</b><br>#8 runner (#10 early/mid) behind back line; #21 high post looks baseline first.<br>1 Finish if middle home · 2 Dump block if middle steps · 3 Kick corner if wing sinks</div>
+              <div class="gd-row"><b>GAP DRIVE + SKIP</b><br>#11/#3 drive seam, jump-stop; #3/#15 shot-ready weak side.<br>1 Pitch wing/corner · 2 Drop short corner · 3 Pull-up / foul if neither commits</div>
+            </div>
+            <div class="gd-card"><h3>If–Then — coach calls the situation</h3>
+              <div class="gd-row"><b>Need a 3</b><br>TRAIL 3 / LAKER kick — #3 first (38%), #15 second. No early #25/#8 three.</div>
+              <div class="gd-row"><b>Need foul / FT</b><br>DRAG #11+#21 or LAKER — paint touch first. #21/#11 FT Rate% 26/25.</div>
+              <div class="gd-row"><b>Vs pressure</b><br>PASS &amp; CUT + HANDOFF — #3 primary (TOV% 9.4), #11 second, #21 release.</div>
+              <div class="gd-row"><b>Chilson doubled</b><br>LAKER kick / re-post — kick before double sets → #3, then swing #15.</div>
+              <div class="gd-row"><b>Zone packed in</b><br>HIGH-POST FLASH — #21 at FT line, #8 short corner, skip to #3.</div>
+              <div class="gd-row"><b>Late clock</b><br>DRAG or HANDOFF — one action, by second 12. #11/#3 decide in 2 dribbles.</div>
+            </div>
+            <div class="gd-stop"><b>DO NOT CALL YET:</b> Horns / 1-4 and Fist / Elbow — in Coach Plan, confirm install before game use. Spain / Flare and Pin-and-Skip: <b>NOT installed</b>.<br>Bench sparks when in: #2 Leo points (OFF 57.3, foul watch), #4 pop (31% 3PT), #10 crash and #25 safe ball early/mid only — no #10/#25 late. First subs #4 #25 #14, then #5 #10.</div>
+          </div>
+        </div>
+
         <div class="cc-section" id="sec-summary">
           <div class="card">
             <h2>Check-In Summary</h2>
@@ -880,12 +972,12 @@
         }
         var pendingSec = "today";
         function highlightSwitch(sw) {
-          ["checkinSwitch","filmStudySwitch","scorecardSwitch","coachesSwitch","scoutSwitch"].forEach(function (id) {
+          ["checkinSwitch","filmStudySwitch","scorecardSwitch","coachesSwitch","scoutSwitch","gamedaySwitch"].forEach(function (id) {
             $(id).classList.toggle("active", id === sw);
             if (id === sw) $(id).setAttribute("aria-current","page"); else $(id).removeAttribute("aria-current");
           });
         }
-        function switchFor(sec) { return sec === "summary" ? "checkinSwitch" : sec === "notes" ? "filmStudySwitch" : sec === "rankings" ? "scorecardSwitch" : sec === "scout" ? "scoutSwitch" : "coachesSwitch"; }
+        function switchFor(sec) { return sec === "summary" ? "checkinSwitch" : sec === "notes" ? "filmStudySwitch" : sec === "rankings" ? "scorecardSwitch" : sec === "scout" ? "scoutSwitch" : sec === "gameday" ? "gamedaySwitch" : "coachesSwitch"; }
         function showSignin(msg) {
           hide($("coachView")); hide($("sessionBar")); show($("signinView")); highlightSwitch(switchFor(pendingSec));
           if (msg) { var e = $("signinError"); e.textContent = msg; show(e); }
@@ -939,11 +1031,14 @@
           document.querySelectorAll(".cc-section").forEach(function (x) { x.classList.remove("active"); });
           $("sec-" + sec).classList.add("active");
           highlightSwitch(switchFor(sec));
-          var coachHome = ["summary","notes","rankings","scout"].indexOf(sec) === -1;
+          var coachHome = ["summary","notes","rankings","scout","gameday"].indexOf(sec) === -1;
           $("ccControls").style.display = coachHome ? "" : "none";
           $("ccRefControls").style.display = coachHome ? "" : "none";
         }
         $("scoutSwitch").addEventListener("click", function (e) { e.preventDefault(); pendingSec = "scout"; if (isCoach(session)) { showSection("scout"); } else { highlightSwitch("scoutSwitch"); showSignin(); } window.scrollTo(0,0); });
+$("gamedaySwitch").addEventListener("click", function (e) { e.preventDefault(); pendingSec = "gameday"; if (isCoach(session)) { showSection("gameday"); } else { highlightSwitch("gamedaySwitch"); showSignin(); } window.scrollTo(0,0); });
+        $("gdDepthBtn").addEventListener("click", function () { $("gdDepth").style.display=""; $("gdPlay").style.display="none"; $("gdDepthBtn").classList.add("active"); $("gdPlayBtn").classList.remove("active"); });
+        $("gdPlayBtn").addEventListener("click", function () { $("gdPlay").style.display=""; $("gdDepth").style.display="none"; $("gdPlayBtn").classList.add("active"); $("gdDepthBtn").classList.remove("active"); });
         $("scoutGameBtn").addEventListener("click", function () { $("scoutGame").style.display=""; $("scoutPers").style.display="none"; $("scoutGameBtn").classList.add("active"); $("scoutPersBtn").classList.remove("active"); window.scrollTo(0,0); });
         $("scoutPersBtn").addEventListener("click", function () { $("scoutGame").style.display="none"; $("scoutPers").style.display=""; $("scoutPersBtn").classList.add("active"); $("scoutGameBtn").classList.remove("active"); window.scrollTo(0,0); });
         $("coachesSwitch").addEventListener("click", function (e) {
@@ -1166,6 +1261,9 @@
           try { return JSON.parse(localStorage.getItem(NOTES_KEY) || "[]"); } catch (e) { return []; }
         }
         function saveNotes(n) { try { localStorage.setItem(NOTES_KEY, JSON.stringify(n)); } catch (e) {} }
+        var CHECKED_KEY = "gyrene_coach_checked_v1";
+        function loadChecked() { try { return JSON.parse(localStorage.getItem(CHECKED_KEY) || "{}"); } catch (e) { return {}; } }
+        function saveChecked(m) { try { localStorage.setItem(CHECKED_KEY, JSON.stringify(m)); } catch (e) {} }
         function fmtWhen(ts) {
           var d = new Date(ts);
           return d.toLocaleDateString([], { weekday: "short", month: "short", day: "numeric", year: "numeric" }) +
@@ -1201,7 +1299,8 @@
           var body = { passcode: myPasscode(), action: action };
           if (note) body.note = { key: note.id, player: note.player, game: note.game, stamp: note.stamp || "",
             text: note.text, visibility: note.visibility || defaultVis(note.player),
-            audience: audienceFor(note) || "", createdAt: new Date(note.addedAt).toISOString() };
+            audience: audienceFor(note) || "", createdAt: new Date(note.addedAt).toISOString(),
+            readAt: note.readAt || ((remoteNotes.filter(function (x) { return x.id === note.id; })[0] || {}).readAt || "") };
           return fetch(COACH_NOTES_FLOW_URL, { method: "POST", headers: { "Content-Type": "application/json" },
             body: JSON.stringify(body) }).then(function (r) { return r.json(); });
         }
@@ -1225,7 +1324,7 @@
             remoteNotes = (data.notes || []).map(function (r) {
               return { id: r.NoteKey, addedAt: Date.parse(r.CreatedAt) || Date.now(), coach: r.Author,
                 player: r.Player, game: r.Game, stamp: r.Timestamp, text: r.Note,
-                visibility: r.Visibility, audience: r.Audience, shared: true,
+                visibility: r.Visibility, audience: r.Audience, shared: true, readAt: r.ReadAt || "",
                 editedAt: (Date.parse(r.UpdatedAt) > (Date.parse(r.CreatedAt)||0) + 60000) ? Date.parse(r.UpdatedAt) : null };
             });
             notesLoaded = true;
@@ -1284,6 +1383,29 @@
             var body = document.createElement("p"); body.className = "note-body";
             body.textContent = n.text;
             card.appendChild(when); card.appendChild(head); card.appendChild(game); card.appendChild(body);
+            var visNow = n.visibility || defaultVis(n.player);
+            if (visNow === "player" || visNow === "whole") {
+              var readLine = document.createElement("div"); readLine.className = "note-read";
+              if (n.readAt) { readLine.textContent = "\u2713 Read " + fmtWhen(Date.parse(n.readAt) || n.readAt); readLine.style.color = "#007A3D"; }
+              else { readLine.textContent = "Not read yet"; readLine.style.color = "#8a5a00"; }
+              readLine.style.fontWeight = "700"; readLine.style.fontSize = "14px"; readLine.style.margin = "4px 0";
+              card.appendChild(readLine);
+            }
+            var checkedMap = loadChecked();
+            var chkLabel = document.createElement("label");
+            chkLabel.style.cssText = "display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;margin:6px 0;min-height:36px";
+            var chk = document.createElement("input"); chk.type = "checkbox"; chk.className = "note-checkoff";
+            chk.style.cssText = "width:22px;height:22px;accent-color:#007A3D";
+            chk.checked = !!checkedMap[n.id];
+            if (chk.checked) { card.style.opacity = "0.55"; head.style.textDecoration = "line-through"; }
+            chk.addEventListener("change", function () {
+              var m = loadChecked();
+              if (chk.checked) m[n.id] = new Date().toISOString(); else delete m[n.id];
+              saveChecked(m); renderNotes();
+            });
+            chkLabel.appendChild(chk);
+            chkLabel.appendChild(document.createTextNode("Checked off"));
+            card.appendChild(chkLabel);
             if (mine) {
               var vis = document.createElement("select"); vis.className = "note-vis";
               vis.setAttribute("aria-label", "Who can see this note");
@@ -1398,10 +1520,10 @@
         $("noteExport").addEventListener("click", function () {
           var notes = mergedNotes();
           function esc(v) { return '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"'; }
-          var rows = [["Date added", "Time added", "Coach", "Player", "Game", "Timestamp", "General notes", "Visibility"]];
+          var rows = [["Date added", "Time added", "Coach", "Player", "Game", "Timestamp", "General notes", "Visibility", "ReadAt", "CheckedOff"]];
           notes.forEach(function (n) {
             var d = new Date(n.addedAt);
-            rows.push([d.toLocaleDateString(), d.toLocaleTimeString(), n.coach, n.player, n.game, n.stamp, n.text, visLabel(n)]);
+            rows.push([d.toLocaleDateString(), d.toLocaleTimeString(), n.coach, n.player, n.game, n.stamp, n.text, visLabel(n), n.readAt || "", loadChecked()[n.id] || ""]);
           });
           var blob = new Blob([rows.map(function (r) { return r.map(esc).join(","); }).join("\n")],
             { type: "text/csv" });
