@@ -488,6 +488,23 @@
         .checkin-item { border-bottom-color:#dde1ea; }
         .hub-nav a, .hub-nav button { background:transparent; border:0; font:inherit; cursor:pointer; color:#0a1e3f; } .hub-nav a.active, .hub-nav button.active { background:#0a1e3f; color:#ffffff; }
       }
+
+      .scout-bar{display:block;width:100%;box-sizing:border-box;border:0;border-radius:8px;background:rgba(200,16,46,.45);color:#fff;text-align:center;padding:6px;margin:6px 0 0;font:inherit;font-size:13px;font-weight:800;letter-spacing:2px;cursor:pointer}
+      .scout-bar.active{background:#C8102E}
+      .scout-toggle{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:14px 0 4px}
+      .scout-toggle button{border:2px solid #123a6d;background:#fff;color:#123a6d;border-radius:12px;padding:12px 6px;font:inherit;font-weight:800;cursor:pointer}
+      .scout-toggle button.active{background:#123a6d;color:#fff}
+      .scout-card h3{color:#123a6d;margin-top:16px}
+      .scout-card ul{margin:6px 0 10px;padding-left:20px;line-height:1.45}
+      .scout-card li{margin-bottom:7px}
+      .scout-keys{background:#eaf1f8;border:2px solid #123a6d;border-radius:12px;padding:12px;line-height:1.5}
+      .pers-card{border:1px solid #c9d4e6;border-radius:14px;padding:14px;margin-top:12px;background:#fff}
+      .pers-head{display:flex;gap:12px;align-items:center}
+      .pers-num{font-size:30px;font-weight:900;color:#123a6d;white-space:nowrap}
+      .pers-name{font-weight:900;color:#123a6d}
+      .pers-stat{line-height:1.5;margin:8px 0}
+      .pers-card ul{margin:6px 0;padding-left:20px;line-height:1.45}
+      .pers-card li{margin-bottom:5px}
 </style>
   </head>
   <body>
@@ -503,6 +520,7 @@
         <button type="button" id="scorecardSwitch">Scorecard</button>
         <button type="button" id="coachesSwitch" class="active" aria-current="page">Practice Plan</button>
       </nav>
+      <button type="button" id="scoutSwitch" class="scout-bar">SCOUT</button>
       <div id="sessionBar" class="sessionbar hidden">
         <div><div class="who" id="sessionWho"></div><div class="until" id="sessionUntil"></div></div>
         <button type="button" class="btn-signout" id="signOutBtn">Sign out</button>
@@ -664,6 +682,39 @@
           </div>
         </div>
 
+
+        
+        <div class="cc-section" id="sec-scout">
+          <div class="scout-toggle"><button type="button" id="scoutGameBtn" class="active">One-Page Game Scout</button><button type="button" id="scoutPersBtn">Personnel Scout</button></div>
+          <div class="card scout-card" id="scoutGame">
+            <h2>Florida National — Tue Dec 22, 2:00 p.m. (Home)</h2>
+            <p>Rematch: Florida National won 55–50 on Nov 7. They are 6–5, score 62.5 and allow 61.4, shoot 25.7% from three, turn it over 21.5 times a game, and get outrebounded by 6.9 a game. No star to erase — nobody averages over 8.4 points — so this is won on the glass, ball security, and paint touches.</p>
+            <h3>Keys to Victory</h3><ul>
+            <li><b>Win the glass big.</b> Opponents average 44.6 rebounds and 16.2 offensive rebounds against them. Finish second chances.</li>
+            <li><b>Take care of the ball.</b> They steal it 12.1 times a game. Ball security flips the rematch.</li>
+            <li><b>Make them score over the zone.</b> 25.7% from three as a team. Pack it in, protect the paint, live with contested threes.</li>
+            <li><b>Force their turnovers without gambling.</b> 21.5 a game — solid zone pressure and active hands; do not break shape chasing steals.</li></ul>
+            <h3>Offensive Focus</h3><ul>
+            <li>Paint first: Laker Cut, Pass &amp; Cut, dribble handoffs downhill. Opponents get 18.4 FTA/game against them — attack and get to the line.</li>
+            <li>Crash the weak side every shot. Their defensive rebounding is the weakness.</li>
+            <li>Strong with the ball vs. <b>#23 Vales</b> (2.5 steals/game) and <b>#12 Gonzalez</b> (1.9) — pass fake, meet passes, no lazy reversals.</li>
+            <li>Post touches and kick-outs; shoot threes off paint touches, not early-clock dribble threes.</li></ul>
+            <h3>Defensive Focus</h3><ul>
+            <li>2–3 zone, compact: top guards pinch at the nail on <b>#23 Vales</b> (8.4 ppg, 3.2 assists). Make her a scorer over length, not a passer.</li>
+            <li>X5 owns the paint vs. <b>#10 De Gracia</b> (8.0 ppg, 51% FG); box out <b>#33 Quintero</b> and <b>#14 Nguyen</b>.</li>
+            <li>Short closeouts, high hand: only <b>#1 Cifuentes</b> (<b>36%</b>) and <b>#13 Gonano</b> (<b>38%</b>, low volume) are above 33% from three.</li>
+            <li>Fight over ball screens near the three-point line; help from the nail, never off #1 Cifuentes/#13 Gonano. Finish possessions on the glass.</li></ul>
+            <div class="scout-keys"><b>Keys in numbers:</b> Ave Maria 15+ offensive rebounds • Ave Maria ≤16 turnovers • Florida National ≥20 turnovers • Florida National ≤5 made threes • Ave Maria 18+ FTA • #10 De Gracia ≤8 points</div>
+            <p>Stats: Florida National official cumulative through Dec 18 (11 games).</p>
+          </div>
+          <div class="card scout-card" id="scoutPers" style="display:none">
+            <h2>Florida National Personnel — Dec 22</h2>
+            <p>Top 5 contributors — nobody over 8.4. Driver = paint/FT scorer. Stay home on the shooters just below the cut: <b>#1 Cifuentes</b> (<b>36%</b> from three) and <b>#13 Gonano</b> (<b>38%</b>).</p>
+            <div class="pers-card"><div class="pers-head"><div class="pers-num">#23</div><div><div class="pers-name">#23 Samantha Vales · G</div><div>Driver (Threat)</div></div></div><p class="pers-stat">8.4 PPG · 2.8 RPG · 3.2 APG · FG 33% · 3FG 28% · FT 62%</p><ul><li>Creator — team-high assists and steals (2.5); most threes taken (13-47). 3.7 turnovers/game — pressure her decisions.</li><li><b>Keys to Defend (2-3 Zone):</b> X1/X2 fight over ball screens, pinch at the nail. Make #23 Vales a scorer over length, not a passer; concede contested pull-up three. Active hands.</li></ul></div><div class="pers-card"><div class="pers-head"><div class="pers-num">#10</div><div><div class="pers-name">#10 Maria De Gracia · F</div><div>Driver (Threat)</div></div></div><p class="pers-stat">8.0 PPG · 4.7 RPG · 0.8 APG · FG 51% · 3FG — · FT 78%</p><ul><li>Interior finisher — no three-point threat (0-1), 1.6 OREB/game. Efficient at rim and line in 18.2 MPG.</li><li><b>Keys to Defend (2-3 Zone):</b> X5/middle owns her — ball-side block, named box-out. Help off freely, pack paint; stunt on high-post catch, recover out. Wall up, no foul.</li></ul></div><div class="pers-card"><div class="pers-head"><div class="pers-num">#12</div><div><div class="pers-name">#12 Ziul Gonzalez · G</div><div>Driver (Impact)</div></div></div><p class="pers-stat">7.9 PPG · 2.1 RPG · 2.1 APG · FG 38% · 3FG 22% · FT 71%</p><ul><li>Second creator, 1.9 steals/game — strong with ball against her. Below-average three (7-32).</li><li><b>Keys to Defend (2-3 Zone):</b> Close short, contain drive; fight over screens. Help from the nail, concede her three. Meet passes — she jumps lanes.</li></ul></div><div class="pers-card"><div class="pers-head"><div class="pers-num">#21</div><div><div class="pers-name">#21 Adaya Montalvo · G</div><div>Driver (Impact)</div></div></div><p class="pers-stat">6.7 PPG · 4.4 RPG · 2.2 APG · FG 36% · 3FG 13% · FT 74%</p><ul><li>Rebounding guard, gets to line (17-23 FT). Will not punish help from three (3-24).</li><li><b>Keys to Defend (2-3 Zone):</b> Help off #21 Montalvo — pack the nail and paint. Box out — tops own FT-line rebounds. Wall up, no reach-in fouls.</li></ul></div><div class="pers-card"><div class="pers-head"><div class="pers-num">#33</div><div><div class="pers-name">#33 Karla Quintero · C</div><div>Driver (Impact)</div></div></div><p class="pers-stat">5.7 PPG · 3.5 RPG · 0.6 APG · FG 48% · 3FG — · FT 41%</p><ul><li>Bench interior scorer in 12.2 MPG, 1.3 OREB/game. Poor FT shooter — foul beats a layup.</li><li><b>Keys to Defend (2-3 Zone):</b> Be physical on box-out — X5 and wings find #33 Quintero first. Help off, pack paint; pinch only on cutters to rim.</li></ul></div>
+            <div class="scout-keys" style="margin-top:14px"><b>KEYS TO WIN</b><br>Balanced team, no star: win the glass, protect the ball vs #23 Vales/#12 Gonzalez, paint touches and 18+ FTA. Compact 2-3: X5/middle owns paint, nail help on #23 Vales, fight over screens, stunt and recover on high-post entry. Stay home only on #1 Cifuentes and #13 Gonano — help off everyone else, box out as five.</div>
+            <p>Stats: Florida National official cumulative through Dec 18, 2026 (11 games, 6-5).</p>
+          </div>
+        </div>
 
         <div class="cc-section" id="sec-summary">
           <div class="card">
@@ -829,12 +880,12 @@
         }
         var pendingSec = "today";
         function highlightSwitch(sw) {
-          ["checkinSwitch","filmStudySwitch","scorecardSwitch","coachesSwitch"].forEach(function (id) {
+          ["checkinSwitch","filmStudySwitch","scorecardSwitch","coachesSwitch","scoutSwitch"].forEach(function (id) {
             $(id).classList.toggle("active", id === sw);
             if (id === sw) $(id).setAttribute("aria-current","page"); else $(id).removeAttribute("aria-current");
           });
         }
-        function switchFor(sec) { return sec === "summary" ? "checkinSwitch" : sec === "notes" ? "filmStudySwitch" : sec === "rankings" ? "scorecardSwitch" : "coachesSwitch"; }
+        function switchFor(sec) { return sec === "summary" ? "checkinSwitch" : sec === "notes" ? "filmStudySwitch" : sec === "rankings" ? "scorecardSwitch" : sec === "scout" ? "scoutSwitch" : "coachesSwitch"; }
         function showSignin(msg) {
           hide($("coachView")); hide($("sessionBar")); show($("signinView")); highlightSwitch(switchFor(pendingSec));
           if (msg) { var e = $("signinError"); e.textContent = msg; show(e); }
@@ -888,10 +939,13 @@
           document.querySelectorAll(".cc-section").forEach(function (x) { x.classList.remove("active"); });
           $("sec-" + sec).classList.add("active");
           highlightSwitch(switchFor(sec));
-          var coachHome = ["summary","notes","rankings"].indexOf(sec) === -1;
+          var coachHome = ["summary","notes","rankings","scout"].indexOf(sec) === -1;
           $("ccControls").style.display = coachHome ? "" : "none";
           $("ccRefControls").style.display = coachHome ? "" : "none";
         }
+        $("scoutSwitch").addEventListener("click", function (e) { e.preventDefault(); pendingSec = "scout"; if (isCoach(session)) { showSection("scout"); } else { highlightSwitch("scoutSwitch"); showSignin(); } window.scrollTo(0,0); });
+        $("scoutGameBtn").addEventListener("click", function () { $("scoutGame").style.display=""; $("scoutPers").style.display="none"; $("scoutGameBtn").classList.add("active"); $("scoutPersBtn").classList.remove("active"); window.scrollTo(0,0); });
+        $("scoutPersBtn").addEventListener("click", function () { $("scoutGame").style.display="none"; $("scoutPers").style.display=""; $("scoutPersBtn").classList.add("active"); $("scoutGameBtn").classList.remove("active"); window.scrollTo(0,0); });
         $("coachesSwitch").addEventListener("click", function (e) {
           e.preventDefault(); pendingSec = "today";
           if (isCoach(session)) { showSection("today"); }
@@ -1104,10 +1158,10 @@
 
         /* ---------- Film Study Notes (private + shared Coach Notes) ---------- */
         // ===== PASTE THE "Gyrene - Coach Notes" FLOW URL ON THE NEXT LINE =====
-        const COACH_NOTES_FLOW_URL = "https://default7f4bc07bd9b543c4a1d6bce6601879.73.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/16/w";
+        const https://default7f4bc07bd9b543c4a1d6bce6601879.73.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/16/workflows/96269e085e354b2a9204a4ad6404ee01/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=5khUsD8BUeo_hGkAI9GTWaIXFQKaxWEMuOlMjXJw88c = "https://default7f4bc07bd9b543c4a1d6bce6601879.73.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/16/w";
         var NOTES_KEY = "gyrene_coach_notes_v1";
         var remoteNotes = [], notesLoaded = false, editingNoteId = null;
-        function notesConnected() { return COACH_NOTES_FLOW_URL && COACH_NOTES_FLOW_URL.indexOf("PASTE_") !== 0; }
+        function notesConnected() { return https://default7f4bc07bd9b543c4a1d6bce6601879.73.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/16/workflows/96269e085e354b2a9204a4ad6404ee01/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=5khUsD8BUeo_hGkAI9GTWaIXFQKaxWEMuOlMjXJw88c && https://default7f4bc07bd9b543c4a1d6bce6601879.73.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/16/workflows/96269e085e354b2a9204a4ad6404ee01/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=5khUsD8BUeo_hGkAI9GTWaIXFQKaxWEMuOlMjXJw88c.indexOf("PASTE_") !== 0; }
         function loadNotes() {
           try { return JSON.parse(localStorage.getItem(NOTES_KEY) || "[]"); } catch (e) { return []; }
         }
@@ -1148,7 +1202,7 @@
           if (note) body.note = { key: note.id, player: note.player, game: note.game, stamp: note.stamp || "",
             text: note.text, visibility: note.visibility || defaultVis(note.player),
             audience: audienceFor(note) || "", createdAt: new Date(note.addedAt).toISOString() };
-          return fetch(COACH_NOTES_FLOW_URL, { method: "POST", headers: { "Content-Type": "application/json" },
+          return fetch(https://default7f4bc07bd9b543c4a1d6bce6601879.73.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/16/workflows/96269e085e354b2a9204a4ad6404ee01/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=5khUsD8BUeo_hGkAI9GTWaIXFQKaxWEMuOlMjXJw88c, { method: "POST", headers: { "Content-Type": "application/json" },
             body: JSON.stringify(body) }).then(function (r) { return r.json(); });
         }
         function setShareStatus(msg) { var el = $("noteShareStatus"); if (el) el.textContent = msg; }
