@@ -1158,10 +1158,10 @@
 
         /* ---------- Film Study Notes (private + shared Coach Notes) ---------- */
         // ===== PASTE THE "Gyrene - Coach Notes" FLOW URL ON THE NEXT LINE =====
-        const https://default7f4bc07bd9b543c4a1d6bce6601879.73.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/16/workflows/96269e085e354b2a9204a4ad6404ee01/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=5khUsD8BUeo_hGkAI9GTWaIXFQKaxWEMuOlMjXJw88c = "https://default7f4bc07bd9b543c4a1d6bce6601879.73.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/16/w";
+        const COACH_NOTES_FLOW_URL = "https://default7f4bc07bd9b543c4a1d6bce6601879.73.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/16/workflows/96269e085e354b2a9204a4ad6404ee01/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=5khUsD8BUeo_hGkAI9GTWaIXFQKaxWEMuOlMjXJw88c";
         var NOTES_KEY = "gyrene_coach_notes_v1";
         var remoteNotes = [], notesLoaded = false, editingNoteId = null;
-        function notesConnected() { return https://default7f4bc07bd9b543c4a1d6bce6601879.73.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/16/workflows/96269e085e354b2a9204a4ad6404ee01/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=5khUsD8BUeo_hGkAI9GTWaIXFQKaxWEMuOlMjXJw88c && https://default7f4bc07bd9b543c4a1d6bce6601879.73.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/16/workflows/96269e085e354b2a9204a4ad6404ee01/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=5khUsD8BUeo_hGkAI9GTWaIXFQKaxWEMuOlMjXJw88c.indexOf("PASTE_") !== 0; }
+        function notesConnected() { return COACH_NOTES_FLOW_URL && COACH_NOTES_FLOW_URL.indexOf("PASTE_") !== 0; }
         function loadNotes() {
           try { return JSON.parse(localStorage.getItem(NOTES_KEY) || "[]"); } catch (e) { return []; }
         }
@@ -1202,7 +1202,7 @@
           if (note) body.note = { key: note.id, player: note.player, game: note.game, stamp: note.stamp || "",
             text: note.text, visibility: note.visibility || defaultVis(note.player),
             audience: audienceFor(note) || "", createdAt: new Date(note.addedAt).toISOString() };
-          return fetch(https://default7f4bc07bd9b543c4a1d6bce6601879.73.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/16/workflows/96269e085e354b2a9204a4ad6404ee01/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=5khUsD8BUeo_hGkAI9GTWaIXFQKaxWEMuOlMjXJw88c, { method: "POST", headers: { "Content-Type": "application/json" },
+          return fetch(COACH_NOTES_FLOW_URL, { method: "POST", headers: { "Content-Type": "application/json" },
             body: JSON.stringify(body) }).then(function (r) { return r.json(); });
         }
         function setShareStatus(msg) { var el = $("noteShareStatus"); if (el) el.textContent = msg; }
