@@ -635,14 +635,18 @@
               <label>General notes
                 <textarea id="noteText" placeholder="What did you see? What do we tell her / work on next?"></textarea>
               </label>
+              <label>Who can see this note
+                <select id="noteVisibility"></select>
+              </label>
               <button type="button" class="note-add" id="noteAdd">Add note</button>
+              <p class="muted small" id="noteShareStatus"></p>
               <p class="muted small" id="noteMsg"></p>
             </div>
             <div class="notes-tools">
               <a href="https://jelaniakil21.github.io/ladygyrene/film-study/">Player Film Study ↗</a>
               <button type="button" id="noteExport">Export notes (CSV)</button>
             </div>
-            <p class="muted small">Notes save on this device. Export before switching phones; a shared coach-to-coach version needs one backend flow.</p>
+            <p class="muted small">Private notes save on this device only and are never uploaded. Shared notes sync through the Coach Notes backend; a player-shared note appears in her Lady Gyrene Film Study.</p>
           </div>
           <div class="card">
             <h2 id="noteListTitle">All players — newest first</h2>
@@ -1093,8 +1097,12 @@
           label.appendChild(box); label.appendChild(span); list.appendChild(label);
         });
 
-        /* ---------- Film Study Notes ---------- */
+        /* ---------- Film Study Notes (private + shared Coach Notes) ---------- */
+        // ===== PASTE THE "Gyrene - Coach Notes" FLOW URL ON THE NEXT LINE =====
+        const COACH_NOTES_FLOW_URL = "https://default7f4bc07bd9b543c4a1d6bce6601879.73.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/16/w";
         var NOTES_KEY = "gyrene_coach_notes_v1";
+        var remoteNotes = [], notesLoaded = false;
+        function notesConnected() { return COACH_NOTES_FLOW_URL && COACH_NOTES_FLOW_URL.indexOf("PASTE_") !== 0; }
         function loadNotes() {
           try { return JSON.parse(localStorage.getItem(NOTES_KEY) || "[]"); } catch (e) { return []; }
         }
@@ -1104,9 +1112,97 @@
           return d.toLocaleDateString([], { weekday: "short", month: "short", day: "numeric", year: "numeric" }) +
             " \u00b7 " + d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
         }
+        function plainName(player) { return String(player || "").replace(/^#\d+\s+/, ""); }
+        function defaultVis(player) { return player === "TEAM" ? "author" : "private"; }
+        function visOptions(player) {
+          return player === "TEAM"
+            ? [["author", "Author only (just me)"], ["coaches", "Coaches (both coaches)"], ["whole", "Whole team (every player, Lady Gyrene app)"]]
+            : [["private", "Private (this phone only)"], ["coaches", "Coaches (both coaches)"], ["player", "Player (coaches + her, Lady Gyrene app)"]];
+        }
+        function visLabel(n) {
+          var v = n.visibility || defaultVis(n.player);
+          var map = { private: "Private", author: "Author only", coaches: "Coaches", player: "Player", whole: "Whole team" };
+          return map[v] || v;
+        }
+        function audienceFor(n) {
+          var v = n.visibility || defaultVis(n.player);
+          if (v === "private") return null;
+          if (v === "coaches") return "Coaches";
+          if (v === "whole") return "Whole Team";
+          if (v === "player") return "Player:" + plainName(n.player);
+          if (v === "author") return "Author:" + n.coach;
+          return null;
+        }
+        function myPasscode() {
+          try { var sp = JSON.parse(localStorage.getItem("coaches_corner_pass_v1") || "null");
+            if (sp && sp.expiresAt > Date.now() && /^\d{4}$/.test(sp.code || "")) return sp.code; } catch (e) {}
+          return "";
+        }
+        function notesApi(action, note) {
+          var body = { passcode: myPasscode(), action: action };
+          if (note) body.note = { key: note.id, player: note.player, game: note.game, stamp: note.stamp || "",
+            text: note.text, visibility: note.visibility || defaultVis(note.player),
+            audience: audienceFor(note) || "", createdAt: new Date(note.addedAt).toISOString() };
+          return fetch(COACH_NOTES_FLOW_URL, { method: "POST", headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(body) }).then(function (r) { return r.json(); });
+        }
+        function setShareStatus(msg) { var el = $("noteShareStatus"); if (el) el.textContent = msg; }
+        function mergedNotes() {
+          var byId = {};
+          loadNotes().forEach(function (n) { byId[n.id] = n; });
+          remoteNotes.forEach(function (n) {
+            var local = byId[n.id];
+            byId[n.id] = Object.assign({}, local || {}, n, { shared: true });
+          });
+          return Object.keys(byId).map(function (k) { return byId[k]; })
+            .sort(function (a, b) { return b.addedAt - a.addedAt; });
+        }
+        function loadSharedNotes() {
+          if (!notesConnected()) { setShareStatus("Shared notes are not connected yet \u2014 notes work on this phone only."); return; }
+          if (!myPasscode()) { setShareStatus("Sign in again to load shared notes."); return; }
+          setShareStatus("Loading shared notes\u2026");
+          notesApi("list").then(function (data) {
+            if (!data || !data.found) { setShareStatus("Shared notes could not load (passcode not accepted). Private notes still work."); return; }
+            remoteNotes = (data.notes || []).map(function (r) {
+              return { id: r.NoteKey, addedAt: Date.parse(r.CreatedAt) || Date.now(), coach: r.Author,
+                player: r.Player, game: r.Game, stamp: r.Timestamp, text: r.Note,
+                visibility: r.Visibility, audience: r.Audience, shared: true };
+            });
+            notesLoaded = true;
+            setShareStatus("Shared notes connected \u00b7 " + remoteNotes.length + " shared note(s) loaded.");
+            renderNotes();
+            // upload any locally toggled shared notes the backend does not have yet
+            var remoteIds = {}; remoteNotes.forEach(function (n) { remoteIds[n.id] = 1; });
+            loadNotes().filter(function (n) { return audienceFor(n) && !remoteIds[n.id] && n.coach === (session && session.name); })
+              .forEach(function (n) { notesApi("save", n).catch(function () {}); });
+          }).catch(function () { setShareStatus("Shared notes could not load (no connection). Private notes still work."); });
+        }
+        function syncNote(n) {
+          if (!notesConnected() || !myPasscode()) {
+            if (audienceFor(n)) setShareStatus("Saved on this phone. Shared notes are not connected yet, so it has not uploaded.");
+            return Promise.resolve();
+          }
+          var action = audienceFor(n) ? "save" : "delete";
+          return notesApi(action, n).then(function (data) {
+            if (data && data.found) {
+              if (action === "save") { n.shared = true;
+                remoteNotes = remoteNotes.filter(function (x) { return x.id !== n.id; }); remoteNotes.push(Object.assign({}, n)); }
+              else remoteNotes = remoteNotes.filter(function (x) { return x.id !== n.id; });
+              setShareStatus(action === "save" ? "Shared note saved." : "Note is private now \u2014 removed from the shared backend.");
+            } else setShareStatus("Shared save was not accepted. Note is safe on this phone.");
+            renderNotes();
+          }).catch(function () { setShareStatus("Could not reach shared notes. Note is safe on this phone."); });
+        }
+        function fillVisSelect(sel, player, value) {
+          sel.innerHTML = "";
+          visOptions(player).forEach(function (o) {
+            var opt = document.createElement("option"); opt.value = o[0]; opt.textContent = o[1]; sel.appendChild(opt);
+          });
+          sel.value = value || defaultVis(player);
+        }
         function renderNotes() {
           var filter = $("noteFilter").value;
-          var notes = loadNotes().slice().sort(function (a, b) { return b.addedAt - a.addedAt; });
+          var notes = mergedNotes();
           if (filter) notes = notes.filter(function (n) { return n.player === filter; });
           $("noteListTitle").textContent = (filter || "All players") + " \u2014 newest first (" + notes.length + ")";
           var list = $("noteList"); list.innerHTML = "";
@@ -1116,49 +1212,72 @@
             list.appendChild(empty); return;
           }
           notes.forEach(function (n) {
+            var mine = !n.shared || n.coach === (session && session.name);
             var card = document.createElement("div"); card.className = "note-card";
             var when = document.createElement("div"); when.className = "note-when";
-            when.textContent = fmtWhen(n.addedAt) + (n.coach ? " \u00b7 " + n.coach : "");
+            when.textContent = fmtWhen(n.addedAt) + (n.coach ? " \u00b7 " + n.coach : "") + " \u00b7 " + visLabel(n);
             var head = document.createElement("div"); head.className = "note-head";
             head.textContent = n.player;
             var game = document.createElement("div"); game.className = "note-game";
             game.textContent = n.game + (n.stamp ? " \u00b7 " + n.stamp : "");
             var body = document.createElement("p"); body.className = "note-body";
             body.textContent = n.text;
-            var del = document.createElement("button"); del.type = "button"; del.className = "note-del";
-            del.textContent = "Delete";
-            del.addEventListener("click", function () {
-              if (!confirm("Delete this note on " + n.player + "?")) return;
-              saveNotes(loadNotes().filter(function (x) { return x.id !== n.id; }));
-              renderNotes();
-            });
-            card.appendChild(when); card.appendChild(head); card.appendChild(game);
-            card.appendChild(body); card.appendChild(del);
+            card.appendChild(when); card.appendChild(head); card.appendChild(game); card.appendChild(body);
+            if (mine) {
+              var vis = document.createElement("select"); vis.className = "note-vis";
+              vis.setAttribute("aria-label", "Who can see this note");
+              fillVisSelect(vis, n.player, n.visibility || defaultVis(n.player));
+              vis.addEventListener("change", function () {
+                var all = loadNotes(); var local = null;
+                all.forEach(function (x) { if (x.id === n.id) local = x; });
+                if (!local) { local = Object.assign({}, n); delete local.shared; all.push(local); }
+                local.visibility = vis.value;
+                saveNotes(all);
+                syncNote(local);
+                renderNotes();
+              });
+              card.appendChild(vis);
+              var del = document.createElement("button"); del.type = "button"; del.className = "note-del";
+              del.textContent = "Delete";
+              del.addEventListener("click", function () {
+                if (!confirm("Delete this note on " + n.player + "?" + (n.shared ? " It will also be removed for everyone it was shared with." : ""))) return;
+                saveNotes(loadNotes().filter(function (x) { return x.id !== n.id; }));
+                if (n.shared && notesConnected() && myPasscode()) {
+                  notesApi("delete", n).then(function () {
+                    remoteNotes = remoteNotes.filter(function (x) { return x.id !== n.id; }); renderNotes();
+                  }).catch(function () { renderNotes(); });
+                } else { remoteNotes = remoteNotes.filter(function (x) { return x.id !== n.id; }); }
+                renderNotes();
+              });
+              card.appendChild(del);
+            }
             list.appendChild(card);
           });
         }
+        $("notePlayer").addEventListener("change", function () { fillVisSelect($("noteVisibility"), $("notePlayer").value); });
+        fillVisSelect($("noteVisibility"), $("notePlayer").value);
         $("noteAdd").addEventListener("click", function () {
           var text = $("noteText").value.trim();
           if (!text) { $("noteMsg").textContent = "Write the note first, then tap Add note."; return; }
-          var notes = loadNotes();
-          notes.push({ id: Date.now() + "-" + Math.random().toString(36).slice(2, 8),
+          var note = { id: Date.now() + "-" + Math.random().toString(36).slice(2, 8),
             addedAt: Date.now(), coach: (session && session.name) || "Coach",
             player: $("notePlayer").value, game: $("noteGame").value,
-            stamp: $("noteStamp").value.trim(), text: text });
-          saveNotes(notes);
+            stamp: $("noteStamp").value.trim(), text: text, visibility: $("noteVisibility").value };
+          var notes = loadNotes(); notes.push(note); saveNotes(notes);
           $("noteFilter").value = $("notePlayer").value;
           $("noteText").value = ""; $("noteStamp").value = "";
-          $("noteMsg").textContent = "Saved \u00b7 " + fmtWhen(Date.now());
+          $("noteMsg").textContent = "Saved \u00b7 " + fmtWhen(Date.now()) + " \u00b7 " + visLabel(note);
           renderNotes();
+          if (audienceFor(note)) syncNote(note);
         });
         $("noteFilter").addEventListener("change", renderNotes);
         $("noteExport").addEventListener("click", function () {
-          var notes = loadNotes().slice().sort(function (a, b) { return b.addedAt - a.addedAt; });
+          var notes = mergedNotes();
           function esc(v) { return '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"'; }
-          var rows = [["Date added", "Time added", "Coach", "Player", "Game", "Timestamp", "General notes"]];
+          var rows = [["Date added", "Time added", "Coach", "Player", "Game", "Timestamp", "General notes", "Visibility"]];
           notes.forEach(function (n) {
             var d = new Date(n.addedAt);
-            rows.push([d.toLocaleDateString(), d.toLocaleTimeString(), n.coach, n.player, n.game, n.stamp, n.text]);
+            rows.push([d.toLocaleDateString(), d.toLocaleTimeString(), n.coach, n.player, n.game, n.stamp, n.text, visLabel(n)]);
           });
           var blob = new Blob([rows.map(function (r) { return r.map(esc).join(","); }).join("\n")],
             { type: "text/csv" });
@@ -1169,9 +1288,10 @@
         $("filmStudySwitch").addEventListener("click", function (e) {
           e.preventDefault();
           if (!isCoach(session)) { window.scrollTo(0, 0); return; }
-          showSection("notes"); renderNotes(); window.scrollTo(0, 0);
+          showSection("notes"); renderNotes(); loadSharedNotes(); window.scrollTo(0, 0);
         });
         renderNotes();
+        loadSharedNotes();
 
         /* ---------- Check-In Summary ---------- */
         var FLOW_COACH = "https://default7f4bc07bd9b543c4a1d6bce6601879.73.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/14/workflows/6723db8c7b5b458fb536a916f98da524/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=pxjc5Ct8NCHcTCEMxK54e-qsty_Zx1OcdzbstKgx5yk";
