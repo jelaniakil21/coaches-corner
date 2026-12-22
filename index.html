@@ -341,6 +341,9 @@
       .note-head { font-size:17px; font-weight:800; margin:3px 0 2px; }
       .note-game { font-weight:700; color:var(--kelly-soft); }
       .note-body { margin:6px 0 8px; white-space:pre-wrap; }
+      .note-edit, .note-cancel { border:1.5px solid var(--kelly); background:transparent; color:var(--ink);
+        border-radius:9px; padding:7px 12px; font-weight:700; font-size:13px; margin-right:8px; }
+      .note-cancel { width:100%; min-height:46px; margin-top:10px; }
       .note-del { border:1.5px solid var(--line); background:transparent; color:var(--muted);
         border-radius:9px; padding:7px 12px; font-weight:700; font-size:13px; }
       .notes-tools { display:flex; gap:8px; margin-top:14px; }
@@ -638,7 +641,9 @@
               <label>Who can see this note
                 <select id="noteVisibility"></select>
               </label>
+              <p class="muted small hidden" id="noteEditLabel"></p>
               <button type="button" class="note-add" id="noteAdd">Add note</button>
+              <button type="button" class="note-cancel hidden" id="noteCancel">Cancel edit</button>
               <p class="muted small" id="noteShareStatus"></p>
               <p class="muted small" id="noteMsg"></p>
             </div>
@@ -1101,7 +1106,7 @@
         // ===== PASTE THE "Gyrene - Coach Notes" FLOW URL ON THE NEXT LINE =====
         const COACH_NOTES_FLOW_URL = "https://default7f4bc07bd9b543c4a1d6bce6601879.73.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/16/w";
         var NOTES_KEY = "gyrene_coach_notes_v1";
-        var remoteNotes = [], notesLoaded = false;
+        var remoteNotes = [], notesLoaded = false, editingNoteId = null;
         function notesConnected() { return COACH_NOTES_FLOW_URL && COACH_NOTES_FLOW_URL.indexOf("PASTE_") !== 0; }
         function loadNotes() {
           try { return JSON.parse(localStorage.getItem(NOTES_KEY) || "[]"); } catch (e) { return []; }
@@ -1166,7 +1171,8 @@
             remoteNotes = (data.notes || []).map(function (r) {
               return { id: r.NoteKey, addedAt: Date.parse(r.CreatedAt) || Date.now(), coach: r.Author,
                 player: r.Player, game: r.Game, stamp: r.Timestamp, text: r.Note,
-                visibility: r.Visibility, audience: r.Audience, shared: true };
+                visibility: r.Visibility, audience: r.Audience, shared: true,
+                editedAt: (Date.parse(r.UpdatedAt) > (Date.parse(r.CreatedAt)||0) + 60000) ? Date.parse(r.UpdatedAt) : null };
             });
             notesLoaded = true;
             setShareStatus("Shared notes connected \u00b7 " + remoteNotes.length + " shared note(s) loaded.");
@@ -1212,10 +1218,11 @@
             list.appendChild(empty); return;
           }
           notes.forEach(function (n) {
-            var mine = !n.shared || n.coach === (session && session.name);
+            var mine = n.coach ? n.coach === (session && session.name) : !n.shared;
             var card = document.createElement("div"); card.className = "note-card";
             var when = document.createElement("div"); when.className = "note-when";
-            when.textContent = fmtWhen(n.addedAt) + (n.coach ? " \u00b7 " + n.coach : "") + " \u00b7 " + visLabel(n);
+            when.textContent = fmtWhen(n.addedAt) + (n.coach ? " \u00b7 " + n.coach : "") + " \u00b7 " + visLabel(n) +
+              (n.editedAt ? " \u00b7 edited " + fmtWhen(n.editedAt) : "");
             var head = document.createElement("div"); head.className = "note-head";
             head.textContent = n.player;
             var game = document.createElement("div"); game.className = "note-game";
@@ -1237,6 +1244,10 @@
                 renderNotes();
               });
               card.appendChild(vis);
+              var edit = document.createElement("button"); edit.type = "button"; edit.className = "note-edit";
+              edit.textContent = "Edit";
+              edit.addEventListener("click", function () { startEditNote(n); });
+              card.appendChild(edit);
               var del = document.createElement("button"); del.type = "button"; del.className = "note-del";
               del.textContent = "Delete";
               del.addEventListener("click", function () {
@@ -1254,11 +1265,70 @@
             list.appendChild(card);
           });
         }
-        $("notePlayer").addEventListener("change", function () { fillVisSelect($("noteVisibility"), $("notePlayer").value); });
+        function startEditNote(n) {
+          editingNoteId = n.id;
+          $("notePlayer").value = n.player;
+          if ($("notePlayer").value !== n.player) $("notePlayer").selectedIndex = 0;
+          var gameSel = $("noteGame"); gameSel.value = n.game;
+          if (gameSel.value !== n.game) {
+            var opt = document.createElement("option"); opt.textContent = n.game; gameSel.appendChild(opt); gameSel.value = n.game;
+          }
+          $("noteStamp").value = n.stamp || "";
+          $("noteText").value = n.text || "";
+          fillVisSelect($("noteVisibility"), $("notePlayer").value, n.visibility || defaultVis(n.player));
+          $("noteAdd").textContent = "Save changes";
+          $("noteCancel").classList.remove("hidden");
+          var lbl = $("noteEditLabel"); lbl.classList.remove("hidden");
+          lbl.textContent = "Editing your note on " + n.player + " \u2014 Save changes keeps the same note, Cancel leaves it as-is.";
+          $("noteMsg").textContent = "";
+          $("sec-notes").scrollIntoView({ behavior: "smooth", block: "start" });
+          $("noteText").focus();
+        }
+        function endEditNote(clearForm) {
+          editingNoteId = null;
+          $("noteAdd").textContent = "Add note";
+          $("noteCancel").classList.add("hidden");
+          $("noteEditLabel").classList.add("hidden");
+          if (clearForm) { $("noteText").value = ""; $("noteStamp").value = ""; }
+        }
+        $("noteCancel").addEventListener("click", function () {
+          endEditNote(true);
+          $("noteMsg").textContent = "Edit cancelled \u2014 note unchanged.";
+        });
+        $("notePlayer").addEventListener("change", function () {
+          var cur = $("noteVisibility").value;
+          fillVisSelect($("noteVisibility"), $("notePlayer").value,
+            visOptions($("notePlayer").value).some(function (o) { return o[0] === cur; }) ? cur : undefined);
+        });
         fillVisSelect($("noteVisibility"), $("notePlayer").value);
         $("noteAdd").addEventListener("click", function () {
           var text = $("noteText").value.trim();
-          if (!text) { $("noteMsg").textContent = "Write the note first, then tap Add note."; return; }
+          if (!text) { $("noteMsg").textContent = editingNoteId ? "Write the note first, then tap Save changes." : "Write the note first, then tap Add note."; return; }
+          if (editingNoteId) {
+            var all = loadNotes(), local = null;
+            all.forEach(function (x) { if (x.id === editingNoteId) local = x; });
+            var remote = null;
+            remoteNotes.forEach(function (x) { if (x.id === editingNoteId) remote = x; });
+            var base = local || remote;
+            if (!base || (base.coach && base.coach !== (session && session.name))) {
+              endEditNote(true); $("noteMsg").textContent = "That note is not yours to edit."; renderNotes(); return;
+            }
+            var updated = Object.assign({}, base, {
+              player: $("notePlayer").value, game: $("noteGame").value,
+              stamp: $("noteStamp").value.trim(), text: text,
+              visibility: $("noteVisibility").value, editedAt: Date.now() });
+            delete updated.shared; delete updated.audience;
+            if (local) { all[all.indexOf(local)] = updated; } else { all.push(updated); }
+            saveNotes(all);
+            remoteNotes = remoteNotes.map(function (x) {
+              return x.id === updated.id ? Object.assign({}, x, updated, { shared: true }) : x; });
+            $("noteFilter").value = updated.player;
+            endEditNote(true);
+            $("noteMsg").textContent = "Changes saved \u00b7 " + fmtWhen(Date.now()) + " \u00b7 " + visLabel(updated);
+            renderNotes();
+            syncNote(updated);
+            return;
+          }
           var note = { id: Date.now() + "-" + Math.random().toString(36).slice(2, 8),
             addedAt: Date.now(), coach: (session && session.name) || "Coach",
             player: $("notePlayer").value, game: $("noteGame").value,
